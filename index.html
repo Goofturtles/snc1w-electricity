@@ -110,6 +110,8 @@ svg.epa{max-width:190px}
 .lt{flex:1;font-weight:600;display:flex;flex-direction:column;line-height:1.35}.lt small{font-weight:400;color:var(--mute);font-size:14px}
 .due{margin-top:12px;background:var(--badb);border-radius:8px;padding:10px 12px;font-weight:600}
 .duep{background:var(--badb);color:var(--bad);font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.lesson{flex-wrap:wrap}.lt{min-width:150px}.btn.sm{padding:7px 14px;font-size:14px}
+.resume{border-color:var(--acc)}
 .lgo{color:var(--acc);font-weight:600;font-size:14px;white-space:nowrap}
 .rule{font-size:19px;line-height:1.65}.kw{color:var(--acc)}.kw.ok{color:var(--ok)}
 .slot{display:inline-block;min-width:64px;border-bottom:2px solid var(--line);text-align:center;color:var(--mute);line-height:1.4}.slot.on{border-color:var(--acc);color:var(--acc)}
@@ -761,11 +763,18 @@ const LV=$('#learn');let LP=load('snc1w:learn')||{},L=null;
 const lparts=x=>x.split(/\[\[(.*?)\]\]/),lfull=x=>lparts(x).map((p,i)=>i%2?`<b class="kw">${p.split('|')[0]}</b>`:p).join(''),lblanks=x=>lparts(x).filter((_,i)=>i%2);
 const DAY=864e5,GAPS=[1,3,7,14],lp=i=>{const v=LP[i];return v==null?null:typeof v=='number'?{b:v,t:0,n:1}:v},due=i=>{const v=lp(i);return!!v&&Date.now()-v.t>=GAPS[Math.min(v.n-1,3)]*DAY};
 const lrule=()=>L.mix?LESSONS[L.mix[L.ri][0]].r[L.mix[L.ri][1]]:L.st=='recap'?LESSONS[L.li].r[L.rq[L.ri]]:LESSONS[L.li].r[L.ri];
-function lHome(){L=null;const dueL=LESSONS.map((_,i)=>i).filter(due),doneN=LESSONS.filter((_,i)=>lp(i)).length;
- LV.innerHTML=`<div class="card"><h2>Learn it fast</h2><p>About 3 minutes per lesson. For each rule: <b>read it</b> → <b>fill in the key words</b> → <b>answer one question</b>. Each lesson ends with a recap from memory.</p>
+/* in-progress lessons, one saved state per lesson (and one for quick review) */
+let CUR=load('snc1w:cur')||{};
+function lSave(){if(!L)return;CUR[L.mix?'mix':String(L.li)]={...L,ts:Date.now()};save('snc1w:cur',CUR)}
+function lDrop(k){delete CUR[k];save('snc1w:cur',CUR)}
+function lResume(k){const st=CUR[k];if(!st)return lHome();L={...st};delete L.ts;if(L.st=='use'&&L.done)lNext();else{L.done=false;lRender()}}
+const lProg=st=>{const n=st.mix?st.mix.length:st.st=='recap'?st.rq.length:LESSONS[st.li].r.length;return(st.mix||st.st=='recap'?'recap ':'rule ')+(st.ri+1)+' of '+n};
+const resumeCard=([k,st])=>`<div class="card resume"><h2>Pick up where you left off</h2><p><b>${k=='mix'?'Quick review':`Lesson ${+k+1}: ${LESSONS[k].t}`}</b> · ${lProg(st)}</p><div class="row"><button class="btn" data-res="${k}">Continue</button>${k=='mix'?'<button class="btn ghost" id="lmix">Start a new quick review</button>':`<button class="btn ghost" data-l="${k}">Start this lesson over</button>`}</div></div>`;
+function lHome(){L=null;const recent=Object.entries(CUR).sort((a,b)=>b[1].ts-a[1].ts)[0],dueL=LESSONS.map((_,i)=>i).filter(due),doneN=LESSONS.filter((_,i)=>lp(i)).length;
+ LV.innerHTML=`${recent?resumeCard(recent):''}<div class="card"><h2>Learn it fast</h2><p>About 3 minutes per lesson. For each rule: <b>read it</b> → <b>fill in the key words</b> → <b>answer one question</b>. Each lesson ends with a recap from memory.</p>
  ${dueL.length?`<div class="due">Review today: ${dueL.map(i=>`Lesson ${i+1}`).join(', ')}. Redoing a lesson when it is due is what makes it stick.</div>`:''}
  <div class="row mt"><button class="btn${doneN?'':' ghost'}" id="lmix">Quick review · 2 min</button><span class="sub">${doneN?`Mixed recap from the ${doneN} lesson${doneN>1?'s':''} you've done`:'Mixed recap from every lesson'}</span></div></div>
- ${LESSONS.map((l,i)=>{const v=lp(i);return`<button class="lesson" data-l="${i}"><span class="ln">${i+1}</span><span class="lt">${l.t}<small>${l.r.length} rules${v?` · best ${v.b}%`:''}</small></span>${due(i)?'<span class="duep">Review due</span>':''}<span class="lgo">${v?'Again':'Start'} →</span></button>`}).join('')}`}
+ ${LESSONS.map((l,i)=>{const v=lp(i);if(CUR[i])return`<div class="lesson"><span class="ln">${i+1}</span><span class="lt">${l.t}<small>In progress · ${lProg(CUR[i])}${v?` · best ${v.b}%`:''}</small></span><button class="btn sm" data-res="${i}">Continue</button><button class="lnk" data-l="${i}">Start over</button></div>`;return`<button class="lesson" data-l="${i}"><span class="ln">${i+1}</span><span class="lt">${l.t}<small>${l.r.length} rules${v?` · best ${v.b}%`:''}</small></span>${due(i)?'<span class="duep">Review due</span>':''}<span class="lgo">${v?'Again':'Start'} →</span></button>`}).join('')}`}
 function lMix(){const done=LESSONS.map((_,i)=>i).filter(i=>lp(i)),from=done.length?done:LESSONS.map((_,i)=>i),pairs=[];from.forEach(li=>LESSONS[li].r.forEach((_,ri)=>pairs.push([li,ri])));
  L={mix:shuf(pairs).slice(0,8),ri:0,st:'recap',bi:0,right:0,tot:0,miss:false};lRender()}
 function lStart(i){L={li:i,ri:0,st:'see',bi:0,right:0,tot:0,miss:false};lRender()}
@@ -777,7 +786,7 @@ function lRender(){if(L.st=='end')return lEnd();const les=L.mix?{t:'Quick review
  else{const B=lblanks(r.x);let j=0;const txt=lparts(r.x).map((p,i)=>{if(i%2==0)return p;const k=j++;return k<L.bi?`<b class="kw ok">${p.split('|')[0]}</b>`:`<span class="slot${k==L.bi?' on':''}">?</span>`}).join('');
   L.opts=L.opts||shuf(B[L.bi].split('|'));body=`<h2>${r.h}</h2>${fig}<p class="rule">${txt}</p><p class="sub">Pick the missing word (keys 1–3):</p><div class="chips">${L.opts.map((o,i)=>`<button class="chip big" data-o="${o}">${i+1}. ${o}</button>`).join('')}</div>`}
  const step=L.st=='see'?0:L.st=='use'?2:1;
- LV.innerHTML=`<div class="card"><div class="qtop"><span>${les.t}${rec?' · recap from memory':''}</span><span>${L.ri+1} / ${n}</span></div><div class="bar"><i style="width:${(L.ri+(rec?0:step/3))/n*100}%"></i></div>${body}</div><button class="lnk" id="lquit">Back to lessons</button>`}
+ LV.innerHTML=`<div class="card"><div class="qtop"><span>${les.t}${rec?' · recap from memory':''}</span><span>${L.ri+1} / ${n}</span></div><div class="bar"><i style="width:${(L.ri+(rec?0:step/3))/n*100}%"></i></div>${body}</div><button class="lnk" id="lquit">Back to lessons (your place is saved)</button>`;lSave()}
 function lPick(o,btn){const rec=L.st=='recap',r=lrule(),B=lblanks(r.x),ans=B[L.bi].split('|')[0];
  if(o!==ans){btn.classList.add('bad');btn.disabled=true;L.miss=true;return}
  L.tot++;if(!L.miss)L.right++;L.miss=false;L.bi++;L.opts=null;
@@ -785,15 +794,15 @@ function lPick(o,btn){const rec=L.st=='recap',r=lrule(),B=lblanks(r.x),ans=B[L.b
  L.bi=0;if(rec){L.ri++;if(L.ri>=(L.mix||L.rq).length)L.st='end'}else L.st='use';lRender()}
 function lUse(oi){const les=LESSONS[L.li],r=les.r[L.ri],ok=oi===0;if(L.done)return;L.done=true;L.tot++;if(ok)L.right++;
  LV.querySelectorAll('.opt').forEach(b=>{const v=+b.dataset.u;if(v===0)b.classList.add('ok');else if(v===oi)b.classList.add('bad')});
- $('#lfb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Correct':'Not quite'}</b><p>${lfull(r.x)}</p>${r.k?`<div class="hook">Memory hook: ${r.k}</div>`:''}</div><div class="row mt"><button class="btn" id="lnext">${L.ri+1<les.r.length?'Next rule':'Recap from memory'} (Enter)</button></div>`}
+ $('#lfb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Correct':'Not quite'}</b><p>${lfull(r.x)}</p>${r.k?`<div class="hook">Memory hook: ${r.k}</div>`:''}</div><div class="row mt"><button class="btn" id="lnext">${L.ri+1<les.r.length?'Next rule':'Recap from memory'} (Enter)</button></div>`;lSave()}
 function lNext(){const les=LESSONS[L.li];if(L.st=='see'){L.st='fill';return lRender()}
  if(L.st=='use'&&L.done){L.done=false;L.ord=null;L.ri++;if(L.ri<les.r.length){L.st='see'}else{L.st='recap';L.ri=0;L.rq=shuf(les.r.map((_,i)=>i))}lRender()}}
-function lEnd(){const p=Math.round(L.right/Math.max(1,L.tot)*100),i=L.li;
+function lEnd(){const p=Math.round(L.right/Math.max(1,L.tot)*100),i=L.li;lDrop(L.mix?'mix':String(i));
  if(L.mix){LV.innerHTML=`<div class="card"><h2>Quick review: ${p}%</h2><p>${L.right} of ${L.tot} key words right from memory.</p><div class="row mt"><button class="btn" id="lmix">Another quick review</button><button class="lnk" id="lquit">All lessons</button></div></div>`;L=null;return}
  const v=lp(i);LP[i]={b:Math.max(v?v.b:0,p),t:Date.now(),n:p>=80?(v?v.n:0)+1:1};save('snc1w:learn',LP);
  LV.innerHTML=`<div class="card"><h2>${LESSONS[i].t}: ${p}%</h2><p>${L.right} of ${L.tot} right on the first try.</p><p class="sub">${p<80?'Do it once more now. The second time is where it sticks.':`Nice. It will say Review due in ${GAPS[Math.min(LP[i].n-1,3)]} day${GAPS[Math.min(LP[i].n-1,3)]>1?'s':''}. Do it again then so it stays.`}</p><div class="row mt">${i+1<LESSONS.length?`<button class="btn" data-l="${i+1}">Next lesson →</button>`:''}<button class="btn ghost" data-l="${i}">Repeat</button><button class="lnk" id="lquit">All lessons</button></div></div>`;L=null}
 LV.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.l!=null)return lStart(+d.l);if(b.id=='lquit')return lHome();if(b.id=='lmix')return lMix();if(!L)return;
+ if(d.res!=null)return lResume(d.res);if(d.l!=null)return lStart(+d.l);if(b.id=='lquit')return lHome();if(b.id=='lmix')return lMix();if(!L)return;
  if(d.o!=null)return lPick(d.o,b);if(d.u!=null)return lUse(+d.u);if(b.id=='lnext')return lNext()};
 document.addEventListener('keydown',e=>{if(LV.hidden||!L||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key=='Enter'){e.preventDefault();return lNext()}
