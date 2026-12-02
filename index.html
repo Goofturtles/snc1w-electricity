@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SNC1W Electricity Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f5f2;--card:#fff;--ink:#16181d;--mute:#5d6370;--line:#e2e2dc;--acc:#2451d6;--acc2:#e9eefc;--ok:#13804b;--okb:#e5f4ec;--bad:#c2362b;--badb:#fbeae8;--pos:#c2362b;--neg:#2451d6;--glass:rgba(120,160,200,.08);--metal:#8a8f98;--metal-l:#ecedef;--stop:#7a5a40;--leaf:#c9a227;--rod:#dcdcd5;--skin:#ebc9ad}
+@media (prefers-color-scheme:dark){:root{--bg:#111214;--card:#1b1c1f;--ink:#ececea;--mute:#9a9ea8;--line:#2e3035;--acc:#86a2ff;--acc2:#1e2540;--ok:#4fc58a;--okb:#13281d;--bad:#ff7a6e;--badb:#331a18;--pos:#ff7a6e;--neg:#86a2ff;--metal-l:#3a3d44;--on-acc:#0b1020;--rod:#3a3c42;--skin:#8a6a55;--stop:#9a7656}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:24px 16px 80px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:22px;margin:0;letter-spacing:-.01em;line-height:1.3}
+h2{font-size:18px;margin:0 0 10px;line-height:1.35}
+h3{font-size:16px;margin:0 0 8px}
+.sub{color:var(--mute);font-size:14px}
+nav{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:20px;position:sticky;top:8px;z-index:2}
+nav button{flex:1;border:0;background:none;padding:9px 8px;border-radius:7px;font:inherit;font-size:15px;color:var(--mute);cursor:pointer}
+nav button.on{background:var(--acc2);color:var(--acc);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+.chips,.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg{margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;line-height:1.4}
+.chip.on{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
+.chip small{color:var(--mute);margin-left:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mt{margin-top:14px}
+.btn{border:0;background:var(--acc);color:var(--on-acc,#fff);border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.btn.ghost{background:none;color:var(--acc);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.lnk{border:0;background:none;color:var(--acc);font:inherit;font-size:14px;cursor:pointer;padding:4px 2px}
+.qtop{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;margin-bottom:8px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.q{font-size:18px;font-weight:500;margin:0 0 14px;line-height:1.45}
+.opts{display:grid;gap:8px}
+.opts.grid{grid-template-columns:1fr 1fr}
+.opt{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:11px 14px;font:inherit;color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.opt:hover{border-color:var(--acc)}
+.opt .k{color:var(--mute);font-weight:600;min-width:1.2em}
+.opt svg{width:100%;max-width:200px;height:auto}
+.opt.ok{border-color:var(--ok);background:var(--okb)}
+.opt.bad{border-color:var(--bad);background:var(--badb)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:8px;font-size:15px}
+.fb p{margin:4px 0}
+.fb.ok{background:var(--okb)}.fb.bad{background:var(--badb)}
+.fb>b{display:block;margin-bottom:2px}
+.num{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.num input,.ct input{font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.num input{font-size:17px;padding:9px 12px;width:200px}
+input.ok{border-color:var(--ok)!important;background:var(--okb)!important}
+input.bad{border-color:var(--bad)!important;background:var(--badb)!important}
+.grasp{margin-top:6px}.grasp div{margin:3px 0}.grasp b{display:inline-block;width:1.4em;color:var(--acc)}
+.fig{display:flex;justify-content:center;margin:4px 0 14px}
+.fig svg{max-width:100%;height:auto;color:var(--ink)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.ct th,.ct td,.nt th,.nt td{border:1px solid var(--line);padding:7px 8px;text-align:center;line-height:1.4}
+.nt td,.nt th{text-align:left}
+.nt th{background:var(--bg)}
+.ct td.g{font-weight:600;background:var(--acc2)}
+.ct input{width:100%;min-width:72px;max-width:110px;padding:6px 8px;text-align:center}
+.fix{display:block;font-size:13px;color:var(--bad)}
+.ser{background:var(--bg);border-radius:8px;padding:10px 14px;width:100%;max-width:340px}
+.ser ol{margin:6px 0;padding-left:24px;columns:2;font-size:15px}
+.p{color:var(--pos)}.n{color:var(--neg)}
+.tl{display:grid;gap:6px}
+.tr{display:grid;grid-template-columns:1fr 110px 86px;gap:10px;align-items:center;font-size:15px}
+.tr .bar{margin:0}
+.tr span:last-child{text-align:right;color:var(--mute)}
+.tr .bad{color:var(--bad)}
+.cap{font-size:16px;min-height:4.8em}
+.key{background:var(--acc2);border-radius:8px;padding:10px 14px;margin:14px 0 0;font-weight:500}
+.parts{display:grid;grid-template-columns:minmax(0,262px) 1fr;gap:16px;align-items:center}
+.parts ol{margin:0;padding-left:20px}.parts li{margin:6px 0}
+.syms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.syms div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;text-align:center}
+.big{font-size:18px;font-weight:600}
+.miss li{margin:6px 0}
+svg text{font-family:Inter,system-ui,sans-serif}
+.es .c{font-size:16px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.cp{fill:var(--pos)}.cn{fill:var(--neg)}
+.lb{font-size:12px;fill:var(--mute)}
+.nm circle{fill:var(--acc)}.nm text{fill:var(--on-acc,#fff);font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+.ld{stroke:var(--mute);stroke-width:1}
+.cc text,.sym text,.mtr text{fill:currentColor;stroke:none;font-size:15px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+.sym text{font-size:20px}
+.cc .s{font-size:12px;font-weight:500;fill:var(--mute)}
+.chip.sm{padding:3px 11px}
+.rodq{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:8px;background:var(--bg);font-size:15px}
+.epg{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin-top:10px}
+.epw{display:flex;flex-direction:column;align-items:center}
+svg.ep,svg.epa{width:100%;height:auto;color:var(--ink);user-select:none;-webkit-user-select:none}
+svg.ep{max-width:300px;cursor:crosshair;border-radius:8px;touch-action:manipulation}
+svg.ep.ok{background:var(--okb)}svg.ep.bad{background:var(--badb)}
+svg.epa{max-width:190px}
+.ep .c,.epa .c{font-size:19px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pn{font-size:13px;fill:var(--mute)}
+.msg{font-size:14px;margin:4px 0;align-self:stretch;text-align:center}.msg.ok{color:var(--ok);font-weight:600}
+.fb ol{margin:6px 0;padding-left:20px}
+.hook{display:block;margin-top:10px;background:var(--acc2);border-radius:8px;padding:8px 12px;font-weight:600}
+.grp{margin-top:16px}
+.lesson{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;font:inherit;color:var(--ink);cursor:pointer}
+.lesson:hover{border-color:var(--acc)}
+.ln{width:34px;height:34px;border-radius:50%;background:var(--acc2);color:var(--acc);display:grid;place-items:center;font-weight:700;flex:none}
+.lt{flex:1;font-weight:600;display:flex;flex-direction:column;line-height:1.35}.lt small{font-weight:400;color:var(--mute);font-size:14px}
+.due{margin-top:12px;background:var(--badb);border-radius:8px;padding:10px 12px;font-weight:600}
+.duep{background:var(--badb);color:var(--bad);font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.lgo{color:var(--acc);font-weight:600;font-size:14px;white-space:nowrap}
+.rule{font-size:19px;line-height:1.65}.kw{color:var(--acc)}.kw.ok{color:var(--ok)}
+.slot{display:inline-block;min-width:64px;border-bottom:2px solid var(--line);text-align:center;color:var(--mute);line-height:1.4}.slot.on{border-color:var(--acc);color:var(--acc)}
+.chip.big{font-size:16px;padding:9px 16px}.chip:disabled{opacity:.6;cursor:default}.gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}.gh h3{margin:0;font-size:15px}
+.ws{border:1px solid var(--line);border-radius:10px;padding:18px}
+.wsh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.wsb{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:start}
+.wss{text-align:center}.wss ol{list-style:none;padding:0;margin:8px 0;font-size:15px;line-height:1.75}.arr{font-size:13px;color:var(--mute);font-style:italic;line-height:1.4}
+.wsq{margin:0;padding-left:22px}.wsq li{margin:0 0 16px;line-height:1.5}
+.bl{display:inline-flex;align-items:baseline;gap:6px;margin:6px 18px 0 0}
+input.blank{border:0;border-bottom:2px solid var(--ink);background:transparent;width:90px;font:inherit;padding:2px 4px;color:var(--ink);border-radius:0}
+input.blank.wide{width:170px}input.blank:focus{outline:none;border-bottom-color:var(--acc)}
+.fixi{color:var(--bad);font-size:15px;margin-left:6px;font-weight:700}
+.msg2{font-size:14px;margin-top:6px;padding:6px 10px;border-radius:6px;background:var(--bg)}.msg2.ok b{color:var(--ok)}
+@media (max-width:600px){.wsb{grid-template-columns:1fr}}
+@media (max-width:600px){.parts{grid-template-columns:1fr}.opts.grid{grid-template-columns:1fr}.tr{grid-template-columns:1fr 70px 70px}.q{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>Electricity unit practice</h1><div class="sub">SNC1W · Grade 9 Science · Physics: the characteristics of electricity</div></div><div class="sub" id="tot"></div></header>
+<nav><button data-v="learn" class="on">Learn</button><button data-v="practice">Practice</button><button data-v="scopev">Electroscope</button><button data-v="notes">Notes</button></nav>
+<main id="learn"></main><main id="practice" hidden></main><main id="scopev" hidden></main><main id="notes" hidden></main>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const sp=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+function fmt(x,n=3){if(!isFinite(x))return'?';if(x===0)return'0';const e=Math.floor(Math.log10(Math.abs(x)));
+ if(Math.abs(x)>=1e7||Math.abs(x)<1e-3)return(x/10**e).toFixed(n-1)+' × 10<sup>'+e+'</sup>';
+ const d=n-1-e,s=(Math.round(x*10**d)/10**d).toFixed(Math.max(0,d));const[i,f]=s.split('.');return f?sp(i)+'.'+f:sp(i)}
+function nice(x){if(Math.abs(x)>=1e7){const e=Math.floor(Math.log10(Math.abs(x)));return +(x/10**e).toPrecision(4)+' × 10<sup>'+e+'</sup>'}
+ const s=String(+x.toPrecision(6)),[i,f]=s.split('.');return f?sp(i)+'.'+f:sp(i)}
+const f=x=>fmt(x,3);
+function parseNum(s){s=String(s).trim().replace(/−/g,'-').replace(/[\s,]/g,'').replace(/^\$/,'');
+ s=s.replace(/[×xX*]10\^?\(?([-+]?\d+)\)?/,'e$1').replace(/[^\d.eE+-]+$/,'');const v=Number(s);return s===''||isNaN(v)?null:v}
+const close=(v,a,t)=>Math.abs(v-a)<=Math.abs(a)*t+1e-9;
+function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const grasp=(g,r,a,s,p)=>`<div class="grasp"><div><b>G</b>Given: ${g}</div><div><b>R</b>Required: ${r}</div><div><b>A</b>Analysis: ${a}</div><div><b>S</b>Solution: ${s}</div><div><b>P</b>Paraphrase: ${p}</div></div>`;
+const mc=(q,o,e,fig,x={})=>({type:'mc',q,o,a:0,e,fig,...x});
+const num=(q,ans,unit,sol,x={})=>({type:'num',q,ans,unit,sol,...x});
+
+const TOP={static:'Charges & law of charges',charging:'Charging methods',scope:'Electroscope parts',diagram:'Electroscope diagram question (#7)',tribo:'Electrostatic series',sheet:'Electrostatic series worksheet',cond:'Conductors, insulators, discharging',apps:'Static in real life',vir:'V, I, R: definitions & units',charge:'Charge & energy (C, J)',meter:'Reading meters (lab test)',circ:'Series & parallel',read:'Reading & designing circuits',sym:'Circuit symbols',ohm:"Ohm's law (GRASP)",table:'Solve the circuit table',society:'Energy sources (CO₂, nuclear, MW)',terms:'Key terms (definitions)'};
+const WEAK=['static','charging','scope','diagram','tribo','sheet','society'];
+
+/* ---------- diagrams ---------- */
+const METAL=[['Metal ball (knob)','Conductor at the top. This is where the charged rod touches or comes near.'],['Insulating stopper','Insulator (rubber or cork). Holds the rod in place and stops charge leaking away.'],['Metal rod (stem)','Conductor. Carries charge between the ball and the leaves.'],['Glass flask (case)','Protects the leaves from air currents and lets you see them.'],['Metal leaves','Very thin gold or aluminium foil. They spread apart when charged, because like charges repel.']];
+const PITH=[['Support stand','Holds the pith ball up so it can swing freely.'],['Insulating thread','Silk or nylon. An insulator, so charge cannot leak up into the stand.'],['Pith ball','Very light ball coated with metal paint or graphite, so charge can move over it.']];
+function scope(o={}){const a=(o.spread?28:5)*Math.PI/180,H=200,cx=130,bn=o.bn||4,ln=o.ln||2;
+ const C=(x,y,q)=>`<text class="c ${q=='+'?'cp':'cn'}" x="${x}" y="${y}">${q=='+'?'+':'−'}</text>`;
+ let s=`<svg class="es" viewBox="0 0 262 262" width="262" role="img" aria-label="Metal leaf electroscope">`;
+ s+=`<path d="M112 88V112Q50 126 50 186V250H210V186Q210 126 148 112V88" fill="var(--glass)" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>`;
+ s+=`<line x1="${cx}" y1="56" x2="${cx}" y2="${H+2}" stroke="var(--metal)" stroke-width="4"/><rect x="110" y="86" width="40" height="26" rx="3" fill="var(--stop)"/><circle cx="${cx}" cy="40" r="18" fill="var(--metal-l)" stroke="var(--metal)" stroke-width="2"/>`;
+ [-1,1].forEach(d=>s+=`<rect x="${cx-2.5}" y="${H}" width="5" height="46" rx="2" fill="var(--leaf)" transform="rotate(${-d*a*180/Math.PI} ${cx} ${H})"/>`);
+ if(o.ball)(bn==4?[[122,33],[138,33],[122,47],[138,47]]:[[122,40],[138,40]]).forEach(p=>s+=C(p[0],p[1],o.ball));
+ if(o.leaves)[-1,1].forEach(d=>(ln==1?[30]:[20,38]).forEach(r=>s+=C(cx+d*(r*Math.sin(a)+12),H+r*Math.cos(a),o.leaves)));
+ if(o.rod){const e=o.rod=='touch'?112:92;s+=`<rect x="${e-120}" y="31" width="120" height="18" rx="5" fill="var(--rod)"/>`;if(o.rq)for(let k=0;k<4;k++)s+=C(e-14-k*24,40,o.rq);s+=`<text class="lb" x="${e-60}" y="66" text-anchor="middle">${o.rn||(o.rq=='-'?'negative':'positive')+' rod'}</text>`}
+ if(o.finger)s+=`<rect x="148" y="30" width="130" height="20" rx="10" fill="var(--skin)"/><text class="lb" x="205" y="66" text-anchor="middle">finger → ground</text>`;
+ if(o.nums)[[148,40],[150,99],[133,145],[209,175],[140,228]].forEach(([x,y],i)=>s+=`<line class="ld" x1="${x}" y1="${y}" x2="238" y2="${y}"/><g class="nm"><circle cx="248" cy="${y}" r="10"/><text x="248" y="${y}">${i+1}</text></g>`);
+ return s+'</svg>'}
+const chg=(x,y,q)=>`<text class="c ${q=='+'?'cp':'cn'}" x="${x}" y="${y}">${q=='+'?'+':'−'}</text>`;
+/* pith ball: a = side facing the rod, b = far side. It swings by itself from the charges you set. */
+function pith(o={}){const cy=130,val=x=>x=='+'?1:x=='-'?-1:0,r=val(o.rq);let cx=150;
+ if(o.rod=='touch')cx=138;else if(o.rod=='near'&&r){const net=val(o.a)+val(o.b);cx=net*r>0?172:(net*r<0||val(o.a)==-r)?136:150}
+ let s=`<svg class="es" viewBox="0 0 262 200" width="262" role="img" aria-label="Pith ball electroscope"><rect x="186" y="184" width="76" height="8" rx="2" fill="var(--metal)"/><rect x="226" y="20" width="6" height="166" fill="var(--metal)"/><rect x="146" y="20" width="86" height="6" fill="var(--metal)"/><line x1="150" y1="26" x2="${cx}" y2="${cy-16}" stroke="currentColor" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="16" fill="var(--metal-l)" stroke="var(--metal)" stroke-width="2"/>`;
+ if(o.a)s+=chg(cx-7,cy,o.a);if(o.b)s+=chg(cx+7,cy,o.b);
+ if(o.rod){const e=o.rod=='touch'?cx-16:96;s+=`<rect x="${e-120}" y="${cy-9}" width="120" height="18" rx="5" fill="var(--rod)"/>`;if(o.rq)for(let k=0;k<4;k++)s+=chg(e-14-k*24,cy,o.rq);s+=`<text class="lb" x="${e-60}" y="${cy+26}" text-anchor="middle">${o.rn||'charged rod'}</text>`}
+ if(o.finger)s+=`<rect x="${cx+16}" y="${cy-9}" width="120" height="18" rx="9" fill="var(--skin)"/><text class="lb" x="${cx+62}" y="${cy+26}" text-anchor="middle">finger → ground</text>`;
+ if(o.nums)[[200,188],[149,70],[134,130]].forEach(([x,y],i)=>s+=`<line class="ld" x1="${x}" y1="${y}" x2="24" y2="${y}"/><g class="nm"><circle cx="14" cy="${y}" r="10"/><text x="14" y="${y}">${i+1}</text></g>`);
+ return s+'</svg>'}
+const pithSVG=n=>pith({nums:n});
+/* the #7 test question, drawn like the worksheet. Click = +, click a + = −, click a − = erase. Right-click = rod, right-click again = ground. */
+const EB={cx:120,cy:62,r:30,bar:150,th:42},PG={cx:120,cy:122,r:20,th:36,px:120,py:22,L:100},dist=(a,b,x,y)=>Math.hypot(a-x,b-y);
+function segD(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(px-ax-t*dx,py-ay-t*dy)}
+/* a rod or ground starts at the click and points away from the ball; it snaps onto the ball (or the electroscope stem) when close */
+function place(x,y,len,gap=7,G=EB){let dx=x-G.cx,dy=y-G.cy;const d=Math.hypot(dx,dy);if(d<1){dx=-1;dy=0}else{dx/=d;dy/=d}let touch=false;
+ if(d<=G.th){touch=true;x=G.cx+dx*(G.r+gap);y=G.cy+dy*(G.r+gap)}
+ else if(G===EB&&Math.abs(x-EB.cx)<=12&&y>EB.cy+EB.r&&y<=EB.bar){touch=true;dx=x<EB.cx?-1:1;dy=0;x=EB.cx+dx*(gap>3?6:2)}
+ return{x,y,ex:x+dx*len,ey:y+dy*len,dx,dy,touch}}
+function zone(p,c){if(c.b)return'ball';if(p.dev!='pith'&&dist(c.x,c.y,EB.cx,EB.cy)<=EB.r+5)return'ball';if(p.rod&&segD(c.x,c.y,p.rod.x,p.rod.y,p.rod.ex,p.rod.ey)<=11)return'rod';return p.dev!='pith'&&c.y>=EB.bar-4?'leaves':'stray'}
+const netOf=(p,z)=>p.items.filter(c=>zone(p,c)==z).reduce((s,c)=>s+(c.k=='+'?1:-1),0);
+/* pith ball: its charges are stored relative to its centre. It hangs still while you draw; the answer drawings show it swinging toward or away from the rod. */
+function pinfo(p,swing){const rs=Math.sign(netOf(p,'rod')),side=p.rod?(Math.sign(p.rod.x-PG.cx)||-1):-1,v=c=>c.k=='+'?1:-1,b=p.items.filter(c=>c.b),sum=f=>b.filter(f).reduce((s,c)=>s+v(c),0),net=sum(()=>1),near=sum(c=>Math.sign(c.lx)==side),far=sum(c=>Math.sign(c.lx)==-side);
+ let th=0;if(swing&&p.rod&&!p.rod.touch&&!(p.gnd&&p.gnd.touch)&&rs){if(net*rs>0)th=-side*18;else if(net*rs<0||near*rs<0)th=side*8}
+ const t=th*Math.PI/180;return{cx:PG.px+PG.L*Math.sin(t),cy:PG.py+PG.L*Math.cos(t),t,net,near,far}}
+const pos=(p,c,I)=>c.b?[I.cx+c.lx,I.cy+c.ly]:[c.x,c.y];
+function rodG(p){let s='';if(p.rod){const r=p.rod;s+=`<line x1="${r.x}" y1="${r.y}" x2="${r.ex}" y2="${r.ey}" stroke="var(--rod)" stroke-width="16" stroke-linecap="round"/>`}
+ if(p.gnd){const g=p.gnd,px=-g.dy,py=g.dx;let d=`M${g.x} ${g.y}L${g.ex} ${g.ey}`;[16,10,4].forEach((w,k)=>{const cx=g.ex+g.dx*k*5,cy=g.ey+g.dy*k*5;d+=`M${cx-px*w/2} ${cy-py*w/2}L${cx+px*w/2} ${cy+py*w/2}`});s+=`<path d="${d}" stroke="currentColor" stroke-width="2.5" fill="none"/>`}return s}
+function epanel(p,n,cls='ep'){let s=`<svg class="${cls}" data-n="${n}" viewBox="0 0 240 230" role="img" aria-label="Diagram ${n}"><text class="pn" x="6" y="16">${n}</text>${rodG(p)}`;
+ if(p.dev=='pith'){const I=pinfo(p,cls=='epa'),tx=I.cx-PG.r*Math.sin(I.t),ty=I.cy-PG.r*Math.cos(I.t);
+  s+=`<path d="M200 22V212" stroke="currentColor" stroke-width="2"/><path d="M118 22H201M172 212H228" stroke="currentColor" stroke-width="4"/><line x1="120" y1="22" x2="${tx}" y2="${ty}" stroke="currentColor" stroke-width="1.5"/><circle cx="${I.cx}" cy="${I.cy}" r="20" fill="none" stroke="currentColor" stroke-width="2"/>`;
+  return s+p.items.map(c=>chg(...pos(p,c,I),c.k)).join('')+'</svg>'}
+ const show=n==1||p.items.length||p.rod||p.gnd,a=netOf(p,'leaves')?26*Math.PI/180:0;
+ s+=`<circle cx="120" cy="62" r="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M120 92V150" stroke="currentColor" stroke-width="2"/><path d="M85 150H155" stroke="currentColor" stroke-width="4"/>`;
+ if(show)[[87,-1],[153,1]].forEach(([x,d])=>s+=`<line x1="${x}" y1="152" x2="${x+d*62*Math.sin(a)}" y2="${152+62*Math.cos(a)}" stroke="currentColor" stroke-width="2"/>`);
+ return s+p.items.map(c=>chg(c.x,c.y,c.k)).join('')+'</svg>'}
+function drawQ(){const dev=Math.random()<.5?'leaf':'pith',method=pick(['contact','ground']),[rod,rub,rq]=pick(RODS),s=rq=='-'?-1:1,named=Math.random()<.6;
+ const ex=dev=='pith'?(method=='contact'?[{rod:'none',gnd:0,net:0},{rod:'near',gnd:0,sep:[-s,s]},{rod:'touch',gnd:0,net:s},{rod:'none',gnd:0,net:s}]
+   :[{rod:'none',gnd:0,net:0},{rod:'near',gnd:0,sep:[-s,s]},{rod:'near',gnd:1,sep:[-s,0]},{rod:'none',gnd:0,net:-s}])
+  :(method=='contact'?[{rod:'none',gnd:0,ball:0,leaves:0},{rod:'near',gnd:0,ball:-s,leaves:s},{rod:'touch',gnd:0,ball:s,leaves:s},{rod:'none',gnd:0,ball:s,leaves:s}]
+   :[{rod:'none',gnd:0,ball:0,leaves:0},{rod:'near',gnd:0,ball:-s,leaves:s},{rod:'near',gnd:1,ball:-s,leaves:0},{rod:'none',gnd:0,ball:-s,leaves:-s}]);
+ return{type:'draw',dev,method,rod,rub,rq,s,named,ex,tool:'charge',panels:ex.map(()=>({dev,items:[],rod:null,gnd:null})),
+  q:`Use the diagrams below to show how ${dev=='pith'?'a pith ball electroscope':'an electroscope'} is charged by <b>${method=='contact'?'contact':'induction (grounding)'}</b> using ${named?`an <b>${rod}</b> rod rubbed with ${rub}`:`a <b>${rq=='-'?'negatively':'positively'}</b> charged rod`}.`}}
+function drawHTML(q){return`<div class="rodq"><span><b>Click</b> = + &nbsp;·&nbsp; click a + = − &nbsp;·&nbsp; click a − = erase</span><span><b>Right-click</b> = rod &nbsp;·&nbsp; right-click again = ground (finger) &nbsp;·&nbsp; right-click a rod or ground = remove</span></div>
+ <div class="seg">${[['charge','Tap: charges'],['rod','Tap: rod'],['gnd','Tap: ground']].map(([k,l])=>`<button class="chip sm ${q.tool==k?'on':''}" data-tool="${k}">${l}</button>`).join('')}<span class="sub">for touch screens</span></div>
+ <div class="epg">${q.panels.map((p,i)=>`<div class="epw">${epanel(p,i+1)}<button class="lnk" data-clr="${i}">Clear</button></div>`).join('')}</div>
+ <div class="row mt"><button class="btn" id="chk">Check my diagrams</button></div>`}
+function ansPanel(e,s,n,dev){const pb=dev=='pith',p={dev,items:[],rod:null,gnd:null},k=v=>v>0?'+':'-',add=(v,pts)=>v&&pts.forEach(([lx,ly])=>p.items.push({k:k(v),b:1,lx,ly}));
+ if(e.rod!='none'){p.rod=pb?place(e.rod=='touch'?95:60,122,110,7,PG):(e.rod=='touch'?place(84,48,110):place(64,40,110));[18,40,62].forEach(t=>p.items.push({k:k(s),x:p.rod.x+p.rod.dx*t,y:p.rod.y+p.rod.dy*t}))}
+ if(e.gnd)p.gnd=pb?place(150,122,34,1,PG):place(150,62,34,1);
+ if(pb){if(e.sep){add(e.sep[0],[[-9,-7],[-9,7]]);add(e.sep[1],[[9,-7],[9,7]])}else add(e.net,[[-8,-6],[8,-6],[0,8]])}
+ else{if(e.ball)[[110,52],[130,52],[120,72]].forEach(([x,y])=>p.items.push({k:k(e.ball),x,y}));if(e.leaves)[[60,180],[54,202],[180,180],[186,202]].forEach(([x,y])=>p.items.push({k:k(e.leaves),x,y}))}
+ return epanel(p,n,'epa')}
+function drawExpl(q){const N=q.rq=='-',pb=q.dev=='pith',T=q.method=='contact'?['Start','Rod near','Rod touches','Rod removed']:['Start','Rod near','Finger (ground) touches, rod still near','Finger removed, THEN rod removed'];
+ const start=pb?'Neutral: equal + and −. The ball hangs straight down.':'Neutral: equal + and −. Leaves hang down.';
+ const near=pb?(N?'The negative rod pushes electrons to the far side: near side +, far side −. The ball is pulled toward the rod.':'The positive rod pulls electrons to the near side: near side −, far side +. The ball is pulled toward the rod.')
+  :(N?'The negative rod pushes electrons down: ball +, leaves −. Leaves spread.':'The positive rod pulls electrons up: ball −, leaves +. Leaves spread.');
+ const L=q.method=='contact'?[start,near,pb?(N?'Electrons flow from the rod onto the ball. The protons stay put, so the ball now has more electrons than protons: it is −.':'Electrons flow from the ball onto the rod. The protons stay put, so the ball now has fewer electrons than protons: it is +.'):(N?'Electrons flow from the rod onto the electroscope. The protons stay put, so the ball and leaves have extra electrons: they are −.':'Electrons flow from the electroscope onto the rod. The protons stay put, so the ball and leaves are short of electrons: they are +.'),`It keeps the SAME charge as the rod (${N?'−':'+'}).${pb?' Bring the rod back and the ball is pushed away.':' Leaves stay apart.'}`]
+  :[start,near,pb?(N?'Touch the far side with your finger (ground). Electrons escape into the ground, so the far side is now neutral.':'Touch the far side with your finger (ground). Electrons come up from the ground, so the far side is now neutral.'):(N?'Electrons escape through your finger into the ground. The leaves are now neutral and fall. The ball stays +.':'Electrons come up from the ground through your finger. The leaves are now neutral and fall. The ball stays −.'),`Remove the finger first, so no electrons can get back. The ${pb?'ball':'electroscope'} is the OPPOSITE charge to the rod (${N?'+':'−'})${pb?'':', spread over the ball and leaves'}.`];
+ return`${q.named?`<p>${cap(q.rod)} rubbed with ${q.rub} becomes <b>${N?'negative':'positive'}</b>: it is ${N?'lower':'higher'} on the electrostatic series than ${q.rub}.</p>`:''}<ol>${L.map((l,i)=>`<li><b>${T[i]}.</b> ${l}</li>`).join('')}</ol>`}
+const bulb=(x,y,r=14)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--card)"/><path d="M${x-r*.7} ${y-r*.7}L${x+r*.7} ${y+r*.7}M${x+r*.7} ${y-r*.7}L${x-r*.7} ${y+r*.7}"/>`;
+const meterSym=(x,y,l,r=14)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--card)"/><text x="${x}" y="${y}">${l}</text>`;
+function circuit(k){let s=`<svg class="cc" viewBox="0 0 340 210" width="340" fill="none" stroke="currentColor" stroke-width="2.2" role="img" aria-label="${k} circuit">`;
+ s+=k=='series'?`<path d="M40 102V50H300V170H40V118"/>`+bulb(170,50)+bulb(300,110)+bulb(170,170)+`<text x="170" y="24">1</text><text x="326" y="110">2</text><text x="170" y="196">3</text>`
+  :`<path d="M40 102V50H300M40 118V170H300M120 50V170M210 50V170M300 50V170"/>`+bulb(120,110)+bulb(210,110)+bulb(300,110)+`<text x="146" y="110">1</text><text x="236" y="110">2</text><text x="326" y="110">3</text>`;
+ return s+`<path d="M24 102H56"/><path d="M32 118H48" stroke-width="5"/></svg>`}
+/* the review sheet's circuit: voltmeter across a variable source, one switch, fuse + bulb 1 || bulb 2 + motor + ammeter */
+function docCircuit(){return `<svg class="cc" viewBox="0 0 400 240" width="400" fill="none" stroke="currentColor" stroke-width="2.2" role="img" aria-label="Circuit from the review sheet">
+<path d="M20 40H110M160 40H360M20 200H360M20 40V106M20 134V200M90 40V112M90 128V200M240 40V70M240 100V136M240 164V200M360 40V56M360 84V106M360 134V156M360 184V200"/>
+${meterSym(20,120,'V')}<path d="M74 112H106"/><path d="M82 128H98" stroke-width="5"/><path d="M68 142L110 100M110 100l-9 1M110 100l-1 9" stroke-width="1.6"/>
+<circle cx="110" cy="40" r="3" fill="currentColor"/><circle cx="160" cy="40" r="3" fill="currentColor"/><path d="M110 40L152 22"/>
+<rect x="232" y="70" width="16" height="30" fill="var(--card)"/><path d="M240 70V100"/>${bulb(240,150)}${meterSym(360,70,'A')}${meterSym(360,120,'M')}${bulb(360,170)}
+<text class="s" x="135" y="58">switch</text><text class="s" x="270" y="85">fuse</text><text class="s" x="272" y="150">bulb 1</text><text class="s" x="327" y="170">bulb 2</text><text class="s" x="128" y="160">variable</text><text class="s" x="128" y="174">source</text></svg>`}
+/* 2 cells + 2 bulbs, cells series/parallel x bulbs series/parallel */
+function mini(cp,bp){let p='',xl=cp?20:30;
+ p+=cp?'M20 20V56M20 64V100M50 20V56M50 64V100M8 56H32M38 56H62':'M30 20V38M30 46V72M30 80V100M18 38H42M18 72H42';
+ const th=cp?'M14 64H26M44 64H56':'M24 46H36M24 80H36';
+ p+=`M${xl} 20H180M${xl} 100H180`;p+=bp?'M120 20V100M180 20V100':'M180 20V100';
+ const b=bp?bulb(120,60,10)+bulb(180,60,10):bulb(95,20,10)+bulb(145,20,10);
+ return `<svg viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="2"><path d="${p}"/><path d="${th}" stroke-width="5"/>${b}</svg>`}
+/* analog meter */
+function meter(u,max,v){const cx=130,cy=150,R=110,ang=x=>(150-x/max*120)*Math.PI/180,P=(x,r)=>[cx+r*Math.cos(ang(x)),cy-r*Math.sin(ang(x))];
+ let s=`<svg class="mtr" viewBox="0 0 260 180" width="300" role="img" aria-label="Analog meter"><rect x="2" y="2" width="256" height="176" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>`;
+ for(let k=0;k<=50;k++){const x=max*k/50,l=k%10==0?14:k%5==0?10:6,[x1,y1]=P(x,R),[x2,y2]=P(x,R-l);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${k%10?1:1.8}"/>`;
+  if(k%10==0){const[tx,ty]=P(x,R-28);s+=`<text x="${tx}" y="${ty}" style="font-size:13px">${+x.toPrecision(4)}</text>`}}
+ const[nx,ny]=P(v,R-4);s+=`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="var(--bad)" stroke-width="2.4"/><circle cx="${cx}" cy="${cy}" r="6" fill="currentColor"/><text x="${cx+40}" y="${cy+12}" style="font-size:18px">${u}</text>`;
+ return s+'</svg>'}
+const SYM=[['Cell','<path d="M0 30H62M78 30H140M62 12V48"/><path d="M78 21V39" stroke-width="6"/>','The long line is the + terminal, the short thick line is −.'],
+['Battery (2+ cells)','<path d="M0 30H40M52 30H78M90 30H140M40 12V48M78 12V48"/><path d="M52 21V39M90 21V39" stroke-width="6"/>','A battery is two or more cells joined together.'],
+['Lamp (light bulb)','<path d="M0 30H50M90 30H140"/><circle cx="70" cy="30" r="20"/><path d="M56 16L84 44M84 16L56 44"/>','A load that changes electrical energy into light.'],
+['Resistor','<path d="M0 30H34L40 16L52 44L64 16L76 44L88 16L100 44L106 30H140"/>','Adds resistance to the circuit.'],
+['Open switch','<path d="M0 30H46M94 30H140M46 30L88 12"/><circle cx="46" cy="30" r="3.5" fill="currentColor"/><circle cx="94" cy="30" r="3.5" fill="currentColor"/>','Open means the path is broken, so no current flows.'],
+['Ammeter','<path d="M0 30H50M90 30H140"/><circle cx="70" cy="30" r="20"/><text x="70" y="31">A</text>','Measures current. Connect it in series.'],
+['Voltmeter','<path d="M0 30H50M90 30H140"/><circle cx="70" cy="30" r="20"/><text x="70" y="31">V</text>','Measures potential difference. Connect it in parallel.'],
+['Motor','<path d="M0 30H50M90 30H140"/><circle cx="70" cy="30" r="20"/><text x="70" y="31">M</text>','Changes electrical energy into motion.'],
+['Fuse','<path d="M0 30H140"/><rect x="45" y="20" width="50" height="20"/>','Melts and breaks the circuit if the current gets too high.'],
+['Variable power source','<path d="M0 30H62M78 30H140M62 12V48"/><path d="M78 21V39" stroke-width="6"/><path d="M50 52L92 8M92 8l-9 1M92 8l-1 9" stroke-width="1.8"/>','A power supply you can turn up or down. The arrow means variable.']];
+const symSVG=d=>`<svg class="sym" viewBox="-4 0 148 60" width="180" fill="none" stroke="currentColor" stroke-width="2.5">${d}</svg>`;
+const SER=['human skin','acetate','glass','wool','cat fur','human hair','silk','cotton','wood','amber','plastic','rubber','ebonite'];
+const serFig=one=>`<div class="ser${one?' one':''}"><div class="sub">Holds electrons loosely → becomes <b class="p">+</b></div><ol>${SER.map(s=>`<li>${s}</li>`).join('')}</ol><div class="sub">Holds electrons tightly → becomes <b class="n">−</b></div></div>`;
+
+/* ---------- question bank: [question, options (correct first unless index given), explanation, fixed answer index] ---------- */
+const BANK={
+static:[
+["A piece of cotton is positively charged when it:",["has a deficiency (shortage) of electrons","has a surplus of electrons","has positive nuclei that moved in","has positively charged electrons"],"Positive = fewer electrons than protons. Only electrons move; protons stay in the nucleus."],
+["Which particles move from one object to another when objects become charged?",["Electrons","Protons","Neutrons","Whole nuclei"],"Electrons are on the outside of atoms and can be transferred. Protons stay in the nucleus."],
+["The law of electric charges states that:",["negative charges repel positive charges","neutral charges repel positive charges","neutral charges repel negative charges","none of the above"],"Opposite charges ATTRACT, like charges repel, and charged objects attract neutral objects. None of the choices say that.",3],
+["Which statement is the law of electric charges?",["Opposite charges attract, like charges repel, and charged objects attract neutral objects","Like charges attract and opposite charges repel","Only negative charges can attract","Neutral objects repel all charged objects"],"Learn all three parts: opposites attract, likes repel, charged attracts neutral."],
+["An object has more electrons than protons. Its charge is:",["negative","positive","neutral","it depends on the neutrons"],"Extra electrons = negative."],
+["A neutral object has:",["equal numbers of protons and electrons","no charges at all","only neutrons","more protons than electrons"],"Neutral does not mean no charges. It means + and − are balanced."],
+["Two balloons are both rubbed on your hair and become negative. Held close together they:",["repel each other","attract each other","do nothing","stick together"],"Like charges repel."],
+["A negatively charged rod is brought near a small neutral piece of paper. The paper is:",["attracted to the rod","repelled by the rod","not affected","made negative forever"],"Charged objects attract neutral ones. The rod pushes the paper's electrons to the far side, so the near side is slightly positive."],
+["Static electricity is:",["electric charge that builds up and stays on the surface of an object","a steady flow of electrons around a closed circuit","electricity made only by batteries","the charge of a neutron"],"Static = charges at rest. Current electricity = charges flowing in a closed path."],
+["Why can only electrons be transferred when charging an object?",["Protons are held tightly in the nucleus; electrons are on the outside of the atom","Protons have no charge","Electrons are heavier than protons","Friction destroys protons"],"Protons are in the nucleus. Electrons are in the outer part of the atom and can be pulled off."],
+["A glass rod is rubbed with silk and becomes positive. The silk becomes:",["negative, with the same amount of charge","positive","neutral","negative, but with much less charge"],"Charge is not created, only moved. The electrons the glass lost went onto the silk."]],
+charging:[
+["When a metal leaf electroscope is charged positively by contact:",["electrons move from the metal ball to the charged rod","electrons move from the charged rod to the metal ball","protons move from the metal ball to the charged rod","protons move from the charged rod to the metal ball"],"Only electrons move. A positive rod is short of electrons, so it pulls electrons off the electroscope.",0],
+["To put a POSITIVE charge on a pith ball electroscope, you could use:",["a negative rod and the induction (grounding) method","a positive rod and the induction (grounding) method","a negative rod and the contact method","both B and C"],"Induction gives the OPPOSITE charge (negative rod → positive). Contact gives the SAME charge, so a negative rod would make it negative.",0],
+["Charging by contact gives the object:",["the same charge as the charging rod","the opposite charge to the rod","no charge","a random charge"],"Contact = same. Induction with grounding = opposite."],
+["Charging by induction with grounding gives the object:",["the opposite charge to the rod","the same charge as the rod","no charge","twice the rod's charge"],"The ground supplies or removes electrons, leaving the opposite charge."],
+["A negative rod is brought NEAR (not touching) a neutral electroscope. The leaves:",["spread apart because electrons are pushed down into the leaves","stay together because nothing touched","spread apart because protons move to the leaves","collapse"],"The rod repels electrons from the ball down into the leaves. Both leaves are negative, so they repel."],
+["The negative rod is then moved away without grounding. The electroscope ends up:",["neutral, with the leaves falling back together","negative","positive","charged, with leaves still apart"],"Induction alone is temporary. The electrons spread back out evenly."],
+["A negative rod is held near an electroscope and you touch the ball with your finger. Electrons:",["flow from the electroscope through you into the ground","flow from the ground into the electroscope","flow from the rod into your finger","do not move"],"The rod repels electrons, so they escape through the ground connection (you)."],
+["A positive rod is held near an electroscope and you touch the ball with your finger. Electrons:",["flow from the ground into the electroscope","flow from the electroscope into the ground","flow from the rod into the electroscope","do not move"],"The positive rod attracts electrons, so they are pulled up from the ground."],
+["When charging by induction with grounding, what do you remove FIRST?",["Your finger (the ground)","The charged rod","The leaves","Both at the same time"],"If you take the rod away first, electrons flow back through the ground and the electroscope ends up neutral."],
+["A negatively charged electroscope has its leaves apart. An unknown rod is brought near and the leaves spread FURTHER apart. The rod is:",["negative","positive","neutral","impossible to tell"],"Leaves spread more = the rod has the SAME charge. It pushes more electrons down into the leaves."],
+["A positively charged electroscope has its leaves apart. A rod is brought near and the leaves move CLOSER together. The rod is most likely:",["negative","positive","definitely neutral","a magnet"],"Leaves falling = opposite charge (most likely). A neutral object can also make them fall a little, so only extra spreading proves a charge for sure."],
+["To find out the charge on an unknown rod, you need:",["an electroscope that already has a known charge","a neutral electroscope","an ammeter","a magnet"],"A neutral electroscope only shows THAT something is charged. A charged one tells you WHICH charge."],
+["A neutral pith ball is touched by a negative rod. Right after touching, the pith ball:",["is pushed away, because now both are negative","sticks to the rod forever","becomes positive","is pulled closer"],"Contact gives it the same charge, then like charges repel."],
+["A neutral pith ball is first pulled TOWARD a charged rod. Why?",["Charges in the ball separate, so the side near the rod gets the opposite charge","The ball already had the opposite charge","Protons jump into the ball","Neutral objects repel charged ones"],"This is induced charge separation. It is why charged objects attract neutral ones."],
+["Why is a pith ball coated with metal paint or graphite?",["So charge can move over its surface (it conducts)","To make it heavier","So it cannot be charged","To make it easier to see"],"A conducting coating lets charge spread and move, which induction and grounding need."],
+["A positive rod is used with the induction (grounding) method. The electroscope's final charge is:",["negative","positive","neutral","it depends on the leaves"],"Grounding gives the opposite charge."],
+["What does an electroscope do?",["Detects whether an object is electrically charged","Measures current","Measures voltage","Stores electricity"],"Leaves spread = charge is present."],
+["Charging by friction happens when:",["two different materials are rubbed, and electrons move from one to the other","a charged rod touches a neutral object","a charged rod is held near an object","an object is connected to the ground"],"The material that holds electrons more tightly takes them and becomes negative."]],
+scope:[
+["Which part of a metal leaf electroscope must be an INSULATOR?",["The stopper","The metal ball","The metal rod","The leaves"],"The stopper holds the rod and stops charge escaping to the case."],
+["Why is the stopper of an electroscope an insulator?",["So the charge cannot leak away","So the leaves can move","To make it lighter","So electrons can flow out faster"],"If it conducted, the charge would drain away."],
+["What is the job of the glass flask (case)?",["It protects the leaves from air currents and lets you see them","It conducts charge to the leaves","It charges the leaves","It grounds the electroscope"],"Tiny foil leaves would blow around without it."],
+["The leaves of an electroscope are made of:",["very thin metal foil (gold or aluminium)","thick copper plates","plastic","rubber"],"They must conduct AND be light enough to move when they repel."],
+["Which parts of a metal leaf electroscope are conductors?",["Ball, rod and leaves","Stopper and flask","Only the leaves","Only the flask"],"Charge must travel from the ball, down the rod, into the leaves."],
+["Why do the leaves spread apart when the electroscope is charged?",["Both leaves get the same charge, and like charges repel","The leaves become magnetic","Each leaf gets the opposite charge","Air pushes them"],"Same charge on both leaves → they repel."],
+["A pith ball hangs from a thread. The thread should be:",["an insulator, like silk or nylon","a copper wire","a conductor so charge flows","wet"],"An insulating thread stops the charge leaking into the stand."],
+["On a metal leaf electroscope, where do you touch or bring the charged rod?",["The metal ball (knob) at the top","The leaves","The glass flask","The stopper"],"The ball is the contact point at the top."]],
+cond:[
+["A conductor is a material that:",["lets electrons move through it easily","holds electrons tightly so they cannot move","always has a positive charge","cannot be charged"],"Metals, graphite, salt water and the human body are conductors."],
+["Which is the best INSULATOR?",["Rubber","Copper","Salt water","Aluminium"],"Insulators: rubber, plastic, glass, dry wood, silk."],
+["Which is a CONDUCTOR?",["Graphite (pencil lead)","Plastic","Glass","Dry wood"],"Graphite is a form of carbon that conducts."],
+["Why are electrical wires coated in plastic?",["Plastic is an insulator, so it stops shocks and short circuits","Plastic makes the current faster","Plastic is a conductor","To make the wire heavier"],"The copper inside conducts; the plastic outside insulates."],
+["Discharging an object means:",["removing its extra charge so it becomes neutral","giving it more charge","making it a conductor","turning off a circuit"],"Grounding, humid air and sparks all discharge objects."],
+["Grounding is:",["connecting an object to Earth so electrons can flow to or from it","charging an object by friction","putting an object on the floor to cool it","making an object an insulator"],"Earth is so big it can take or give electrons without changing."],
+["Static shocks are much more common in winter because:",["dry air does not carry charge away, so it builds up","cold air makes more electrons","humid air is an insulator","snow is charged"],"In humid air, water molecules slowly carry charge away."],
+["You rub one end of a plastic rod. Where does the charge stay?",["Only on the rubbed area, because plastic is an insulator","Spread evenly over the whole rod","It flows into your hand","It disappears"],"On insulators, charge stays where it was put. On conductors, it spreads out."],
+["Why is it hard to charge a metal spoon by rubbing it while you hold it?",["The charge flows through the metal and your body to the ground","Metal cannot gain electrons","Rubbing metal moves protons","Metal is an insulator"],"Holding it grounds it. Give it an insulating handle and it can be charged."],
+["A spark jumping from your finger to a doorknob is:",["a sudden discharge: electrons jumping across the air gap","current in a closed circuit","protons moving","a magnetic effect"],"Electric discharge = a quick flow of charge that neutralizes an object."],
+["Charge placed on a metal sphere will:",["spread out over the whole surface","stay in one spot","move to the centre","leak away even on an insulating stand"],"Conductors let charges move, and like charges spread as far apart as they can."]],
+apps:[
+["What does a lightning rod do?",["Gives lightning a safe conducting path into the ground","Makes lightning louder","Stores lightning","Repels clouds"],"It is a grounded metal rod, so charge flows into the ground instead of through the building."],
+["An electrostatic precipitator in a factory smokestack:",["charges smoke and dust particles so they stick to oppositely charged plates","cools the smoke","burns the dust","adds water to the smoke"],"It cleans exhaust before it reaches the air."],
+["In a photocopier or laser printer, toner sticks to the drum because:",["parts of the drum are charged and attract the toner","the toner is glue","the drum is wet","the paper is magnetic"],"Light removes charge from parts of the drum; the charged image attracts toner."],
+["Car factories use electrostatic spray painting because:",["charged paint drops are attracted to the oppositely charged car, so less paint is wasted","it dries paint faster","it makes the car magnetic","it removes rust"],"Drops even wrap around to the back of parts."],
+["Why do fuel trucks connect a ground wire before pumping fuel?",["To discharge built-up static so a spark does not ignite the fuel","To make fuel flow faster","To measure the fuel","To charge the fuel"],"Moving fuel builds up charge. A spark near fumes could start a fire."],
+["Computer technicians wear anti-static wrist straps to:",["stay grounded so static does not damage computer chips","charge the computer","stay warm","make their hands conduct less"],"A static spark can destroy tiny circuits."],
+["Dryer sheets reduce static cling because they:",["coat the fabric so less charge builds up from rubbing","add electrons","make clothes magnetic","make the dryer hotter"],"Less charge separation means less cling."],
+["Lightning happens when:",["charges separate in a storm cloud and a huge discharge jumps to the ground or another cloud","the sun heats the ground","magnets in clouds attract","two clouds touch"],"The bottom of the cloud usually becomes negative."],
+["Dust sticks to a TV or computer screen because:",["the screen is charged and attracts neutral dust","dust is always negative","the screen is sticky","the screen is magnetic"],"Charged objects attract neutral ones."],
+["Where is the safest place to be in a lightning storm?",["Inside a building or a hard-top car","Under a tall tree","In an open field","In a lake"],"Never shelter under a tree. It is the tallest path to the ground."],
+["Plastic wrap clings to a bowl because:",["pulling it off the roll charges it, and it attracts the neutral bowl","it is coated in glue","the bowl is magnetic","plastic is a conductor"],"Charged objects attract neutral ones."]],
+vir:[
+["The device used to measure current is a(n):",["ammeter","ohmmeter","voltmeter","thermometer"],"Ammeter → amperes.",0],
+["The symbol (variable) for resistance is:",["I","Ω","V","R"],"R is the variable. Ω (ohm) is the UNIT. Do not mix them up.",3],
+["A measure of the energy per unit of charge between two points in a circuit is called:",["charge","current","voltage (potential difference)","resistance"],"1 V = 1 J of energy for each coulomb of charge.",2],
+["The unit of potential difference is the:",["volt (V)","ampere (A)","ohm (Ω)","watt (W)"],"Potential difference = voltage, measured in volts."],
+["The unit of current is the:",["ampere (A)","volt (V)","ohm (Ω)","coulomb (C)"],"Current is measured in amperes (amps)."],
+["The unit of resistance is the:",["ohm (Ω)","ampere (A)","volt (V)","joule (J)"],"Resistance is measured in ohms."],
+["The variable (symbol) for current is:",["I","C","A","V"],"I is the variable for current. A (amperes) is its unit."],
+["How is a voltmeter connected to measure the voltage of a light bulb?",["In parallel, across the bulb","In series, in line with the bulb","Anywhere in the circuit","It replaces the bulb"],"Voltmeter = parallel. It compares two points."],
+["How is an ammeter connected?",["In series, so all the current flows through it","In parallel, across the load","Across the battery only","It is not connected"],"Ammeter = series."],
+["Electric current is:",["the rate at which electric charge flows past a point","the energy per charge","how much a material opposes current","the amount of charge stored"],"I = Q ÷ t. 1 A = 1 C/s."],
+["Resistance is:",["how much a material opposes the flow of current","the speed of electrons","the energy per charge","the push from the battery"],"More resistance → less current for the same voltage."],
+["1 volt is equal to:",["1 joule per coulomb","1 coulomb per second","1 joule per second","1 ohm per ampere"],"Voltage = energy ÷ charge."],
+["Which change INCREASES the resistance of a wire?",["Making it longer","Making it thicker","Cooling it down","Switching nichrome to copper"],"Longer, thinner, hotter wires and poorer conductors like nichrome have more resistance."],
+["Resistance is measured with a(n):",["ohmmeter (or multimeter)","ammeter","voltmeter","barometer"],"Ohmmeter → ohms."],
+["In a circuit, a load is:",["a device that changes electrical energy into another form, like a bulb or motor","the battery","the wires","the switch"],"The four parts of a circuit: energy source, conductor (wires), load, control (switch)."],
+["What are the four basic parts of an electric circuit?",["Energy source, conducting wires, load, switch (control)","Ammeter, voltmeter, ohmmeter, fuse","Protons, neutrons, electrons, nucleus","Battery, magnet, motor, fuse"],"Source gives energy, wires carry it, load uses it, switch controls it."],
+["What is the purpose of a fuse?",["It melts and breaks the circuit if the current gets too high","It stores extra energy","It measures current","It increases voltage"],"A safety device. A circuit breaker does the same job but can be reset."],
+["Electrons flow out of a battery from its:",["negative terminal, through the circuit, to the positive terminal","positive terminal to the negative terminal","middle","they do not flow"],"Electron flow: − to +."]],
+circ:[
+["In a series circuit, the current is:",["the same everywhere","largest at the first bulb","split between the bulbs","zero at the last bulb"],"One path, so all the charge goes through everything."],
+["In a parallel circuit, the voltage across each branch is:",["the same, and equal to the source voltage","shared out between branches","zero","largest in the first branch"],"V<sub>T</sub> = V<sub>1</sub> = V<sub>2</sub> = V<sub>3</sub>"],
+["In a series circuit, the voltages across the loads:",["add up to the source voltage","are each equal to the source voltage","are all zero","multiply together"],"V<sub>T</sub> = V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub>"],
+["In a parallel circuit, the total current:",["equals the sum of the branch currents","is the same in every branch","is smaller than each branch current","is always zero"],"I<sub>T</sub> = I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub>"],
+["You add more bulbs in SERIES. The bulbs get:",["dimmer, because total resistance goes up and current goes down","brighter","the same brightness","turned off"],"More resistance in one path → less current."],
+["You add more identical bulbs in PARALLEL. Each bulb:",["stays the same brightness, but the battery runs out faster","gets dimmer","gets brighter","turns off"],"Each branch still gets the full voltage, but the total current goes up."],
+["In a SERIES circuit, one bulb burns out. The others:",["all go out","stay lit","get brighter","flicker"],"The only path is broken."],
+["In a PARALLEL circuit, one bulb burns out. The others:",["stay lit","all go out","get dimmer","explode"],"The other branches are still complete paths."],
+["Two 1.5 V cells are connected in SERIES. Total voltage:",["3.0 V","1.5 V","0.75 V","2.25 V"],"Cells in series add their voltages."],
+["Two 1.5 V cells are connected in PARALLEL. Total voltage:",["1.5 V, but the battery lasts longer","3.0 V","0.75 V","0 V"],"Parallel cells share the load, so they last longer."],
+["Homes are wired in parallel because:",["each device gets full voltage and can be switched on or off by itself","it uses fewer wires","it makes lights dimmer","one switch then controls everything"],"If houses were in series, one burnt bulb would shut off everything."],
+["Total resistance of a parallel circuit is:",["less than the smallest branch resistance","more than the largest resistance","the sum of all resistances","always zero"],"Each new branch adds another path for current."],
+["Three identical bulbs are in series with a 12.0 V battery. Voltage across each bulb:",["4.00 V","12.0 V","36.0 V","3.00 V"],"12.0 V ÷ 3 = 4.00 V"],
+["Three identical bulbs are in parallel. Each draws 0.50 A. Total current from the battery:",["1.5 A","0.50 A","0.17 A","0.75 A"],"Add the branch currents: 0.50 + 0.50 + 0.50 = 1.5 A"],
+["Where do you put a switch so it controls only ONE bulb in a parallel circuit?",["In that bulb's branch","Next to the battery","In the main line","Anywhere"],"A switch in the main line would control every branch."]],
+read:[
+["Use the diagram. If the fuse burns out, what happens to the motor?",["It keeps running, because it is on the other branch","It stops","It speeds up a lot","It runs backwards"],"The fuse only breaks bulb 1's branch. Bulb 2 and the motor still have a complete path.",null,"doc"],
+["Use the diagram. If the fuse burns out, what happens to bulb 1?",["It goes out","It stays lit","It gets brighter","Nothing"],"The fuse is in series with bulb 1, so its path is broken.",null,"doc"],
+["Use the diagram. If the switch is opened, what happens to the loads?",["Every load turns off","Only bulb 1 turns off","Only the motor stops","Nothing changes"],"The switch is in the main line, so it controls both branches.",null,"doc"],
+["Use the diagram. The switch is opened. What does the voltmeter read?",["Still the source voltage, because it is connected right across the source","Zero","Double the source voltage","The current"],"The voltmeter is in parallel with the power source, on the source side of the switch.",null,"doc"],
+["Use the diagram. Bulb 2 burns out. What happens?",["The motor stops but bulb 1 stays lit","Everything stops","Bulb 1 goes out but the motor runs","Nothing"],"Bulb 2 and the motor are in series on the same branch.",null,"doc"],
+["Use the diagram. Bulb 1 and bulb 2 are connected:",["in parallel","in series","to nothing","to the voltmeter only"],"They are on separate branches.",null,"doc"],
+["Use the diagram. The motor and bulb 2 are connected:",["in series","in parallel","not at all","through the fuse"],"They are on the same branch, one after the other.",null,"doc"],
+["Use the diagram. What does the ammeter measure?",["The current going into the motor (the same as through bulb 2)","The voltage of the source","The current through bulb 1","The resistance of the fuse"],"It is in series with the motor on branch 2.",null,"doc"],
+["Use the diagram. The variable power source is turned UP. What happens?",["The bulbs get brighter, the motor speeds up and the ammeter reading rises","Nothing changes","Everything turns off","Only the voltmeter changes"],"More voltage pushes more current through every load (I = V ÷ R).",null,"doc"],
+["Use the diagram. How is the voltmeter connected?",["In parallel with the power source","In series with the motor","In series with the switch","In series with bulb 1"],"Voltmeters always go in parallel.",null,"doc"]],
+society:[
+["Which is a RENEWABLE source of electrical energy?",["Hydroelectric (moving water)","Coal","Natural gas","Uranium (nuclear)"],"Renewables: hydro, wind, solar, geothermal, biomass. Uranium gets used up, so nuclear is non-renewable."],
+["Which is a NON-renewable source of electrical energy?",["Uranium (nuclear)","Wind","Solar","Hydroelectric"],"Non-renewable: coal, oil, natural gas and uranium. Once used, they are gone."],
+["Most of Ontario's electricity comes from:",["nuclear power","coal","oil","wind"],"Nuclear is the biggest source, then hydro. Ontario closed its last coal plant in 2014."],
+["Burning fossil fuels to make electricity:",["releases carbon dioxide (CO<sub>2</sub>), a greenhouse gas","has no effect on the environment","is renewable","makes radioactive waste"],"Coal, oil and natural gas all release CO<sub>2</sub> when burned."],
+["Why is CO<sub>2</sub> a problem?",["It is a greenhouse gas: it traps heat in the atmosphere and adds to climate change","It is radioactive","It makes electricity harder to measure","It blocks sunlight from solar panels"],"More CO<sub>2</sub> in the air means more heat trapped, which warms the planet."],
+["Which of these releases CO<sub>2</sub> while generating electricity?",["A natural gas generating station","A nuclear generating station","A wind farm","A hydroelectric dam"],"Natural gas is a fossil fuel, so burning it releases CO<sub>2</sub>."],
+["Why did Ontario stop burning coal for electricity?",["To cut CO<sub>2</sub> and air pollution","Coal stopped producing electricity","Coal is radioactive","Coal is a renewable source"],"Coal releases the most CO<sub>2</sub> and smog of any fuel. The last coal plant closed in 2014."],
+["What fuel do Ontario's nuclear generating stations use?",["Uranium","Coal","Natural gas","Hydrogen"],"Ontario's nuclear stations (Bruce, Darlington, Pickering) use uranium."],
+["In a nuclear reactor, the energy comes from:",["fission: uranium-235 atoms splitting apart","burning uranium like coal","the uranium melting","uranium reacting with oxygen"],"When a U-235 nucleus is hit by a neutron, it splits and releases a lot of heat."],
+["Which uranium isotope splits to release energy in a reactor?",["Uranium-235","Uranium-238","Both split equally easily","Neither; uranium is burned"],"U-235 is the one that splits (fissions) when hit by a neutron."],
+["How are uranium-235 and uranium-238 different?",["They have different numbers of neutrons (143 and 146), but both have 92 protons","They have different numbers of protons","U-238 is not really uranium","U-235 has more electrons"],"Isotopes of an element have the same number of protons but different numbers of neutrons. 235 − 92 = 143 and 238 − 92 = 146."],
+["Most of the uranium found in nature is:",["uranium-238 (less than 1% is uranium-235)","uranium-235","half U-235 and half U-238","uranium-240"],"About 99% of natural uranium is U-238. Only a tiny fraction is the U-235 that splits easily."],
+["What is a nuclear chain reaction?",["Neutrons released when one atom splits go on to split more atoms","Atoms burning one after another","Electrons flowing through a chain of wires","Fuel being added in a chain"],"Each U-235 nucleus that splits releases 2 or 3 neutrons, which can split more nuclei."],
+["Why does a nuclear station release almost no CO<sub>2</sub> while running?",["Nothing is burned: the heat comes from splitting atoms","Uranium soaks up CO<sub>2</sub>","It runs on wind","Its CO<sub>2</sub> is radioactive, so it is not counted"],"No burning means no CO<sub>2</sub> from the fuel."],
+["What is the biggest downside of nuclear power?",["Radioactive waste that must be stored safely for a very long time","It releases a lot of CO<sub>2</sub>","It only works when the wind blows","It is renewable"],"Used fuel stays radioactive for thousands of years."],
+["In nuclear, coal and natural gas stations, the heat is used to:",["boil water into steam, which spins a turbine connected to a generator","charge batteries directly","make CO<sub>2</sub>","melt metal for wires"],"Heat → steam → turbine → generator → electrical energy."],
+["Which way of making electricity does NOT use a spinning turbine?",["Solar panels","Hydroelectric dams","Wind turbines","Nuclear generating stations"],"Solar panels turn sunlight straight into electrical energy."],
+["A downside of wind and solar power is:",["they only make electricity when the wind blows or the sun shines","they create radioactive waste","they release CO<sub>2</sub> while running","they cannot be built in Ontario"],"That is why they are paired with other sources."],
+["A downside of large hydroelectric dams is:",["they flood land and change habitats for fish and wildlife","they make radioactive waste","they burn coal","they only run at night"],"Hydro is renewable and makes no CO<sub>2</sub> while running, but it still changes the land and rivers."],
+["The unit of energy is the:",["joule (J)","watt (W)","volt (V)","ampere (A)"],"Energy is measured in joules (J)."],
+["The unit of power is the:",["watt (W)","joule (J)","volt (V)","ohm (Ω)"],"Generating stations are rated in watts, kilowatts or megawatts."],
+["1 megawatt (MW) is:",["1 000 000 W","1000 W","1 000 000 000 W","0.001 W"],"mega = million (10<sup>6</sup>)."],
+["A generating station is rated at 500 MW. That means it delivers:",["500 million joules of electrical energy every second","500 joules every second","500 MW of energy in total, ever","500 million volts"],"1 W = 1 J every second, so 500 MW = 500 000 000 J each second."]]};
+
+/* ---------- generators ---------- */
+function pair(){let i,j;do{i=Math.floor(Math.random()*SER.length);j=Math.floor(Math.random()*SER.length)}while(Math.abs(i-j)<2);return i<j?[SER[i],SER[j]]:[SER[j],SER[i]]}
+const RS='Series rules: I<sub>T</sub> = I<sub>1</sub> = I<sub>2</sub> = I<sub>3</sub> · V<sub>T</sub> = V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub> · R<sub>T</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> · each load: V = I × R';
+const RP='Parallel rules: V<sub>T</sub> = V<sub>1</sub> = V<sub>2</sub> = V<sub>3</sub> · I<sub>T</sub> = I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub> · R<sub>T</sub> = V<sub>T</sub> ÷ I<sub>T</sub> · each branch: I = V ÷ R';
+const DESIGN=[[1,0,'Two cells and two bulbs. The bulbs must last as long as possible. Brightness does not matter.','Cells in parallel last longer. Bulbs in series draw less current, so the energy is used more slowly.'],
+[0,1,'Two cells and two bulbs. The bulbs must be as bright as possible, and if one bulb breaks the other must stay on.','Cells in series give the most voltage. Bulbs in parallel each get that full voltage and work on their own.'],
+[0,0,'Two cells and two bulbs. Use the most voltage you can, and both bulbs share one single path.','Cells in series add voltage. One single path means the bulbs are in series.'],
+[1,1,'Two cells and two bulbs. Each bulb must work on its own, and the cells must last as long as possible.','Parallel bulbs work on their own. Parallel cells last longer.']];
+const RODS=[['ebonite','cat fur','-'],['ebonite','wool','-'],['acetate','silk','+'],['acetate','cotton','+']],sg=q=>q=='-'?'negative':'positive',op=q=>q=='-'?'+':'-',PNN=['positive','negative','neutral'];
+const rodWhy=(r,w,q)=>`${cap(r)} rubbed with ${w} becomes ${sg(q)}, and the ${w} becomes ${sg(op(q))}.`;
+const DEF=[['potential difference (voltage)','V','volt (V)','voltmeter','the energy per unit of charge between two points in a circuit'],['current','I','ampere (A)','ammeter','the rate at which electric charge flows past a point'],['resistance','R','ohm (Ω)','ohmmeter','how much a material opposes the flow of current'],['electric charge','Q','coulomb (C)','','the amount of electricity carried by electrons or protons'],['electrical energy','E','joule (J)','','the energy carried by moving charges']];
+/* electrostatic series worksheet: same layout and sentences as the class handout, with blanks you type into */
+const KEY=m=>m.split(' ').pop(),an=w=>/^[aeiou]/i.test(w)?'an':'a';
+const OBJ={ebonite:'ebonite rod',glass:'glass rod',acetate:'acetate strip',plastic:'plastic rod',amber:'amber rod',wood:'wooden ruler',rubber:'rubber balloon'};
+const CLOTH={silk:'silk cloth',cotton:'cotton shirt',wool:'wool sweater','cat fur':'piece of cat fur'};
+const hi=(a,b)=>SER.indexOf(a)<SER.indexOf(b)?a:b,lo=(a,b)=>hi(a,b)==a?b:a;
+const signPart=(text,a,la,b,lb)=>({text,blanks:[{label:la,kind:'sign',ans:hi(a,b)==a?'+':'-'},{label:lb,kind:'sign',ans:hi(a,b)==b?'+':'-'}],why:`${cap(lo(a,b))} is lower on the series (holds electrons more tightly), so it takes electrons from the ${hi(a,b)}. ${cap(hi(a,b))} +, ${lo(a,b)} −.`});
+const negPart=(text,a,b)=>({text,blanks:[{label:'',kind:'pick',ans:lo(a,b),other:hi(a,b)}],why:`${cap(lo(a,b))} is lower on the series, so it gains electrons and has the more negative charge.`});
+const posPart=(text,a,b)=>({text,blanks:[{label:'',kind:'pick',ans:hi(a,b),other:lo(a,b)}],why:`${cap(hi(a,b))} is higher on the series, so it loses electrons and keeps a positive charge.`});
+const rodPart=(text,r1,r2,c)=>({text,blanks:[{label:'',kind:'pick',ans:lo(r1,r2),other:hi(r1,r2)}],why:`Both rods are below ${c}, so both become negative. ${cap(lo(r1,r2))} is farther from ${c}, so it gains more electrons.`});
+const ORIGINAL=()=>[signPart('An ebonite rod is rubbed against human skin, what charge do each pick up?','ebonite','Ebonite rod','human skin','Human skin'),
+ signPart('A silk cloth is brushed over a cotton shirt, what charge do they pick up?','silk','Silk','cotton','Cotton'),
+ signPart('A rubber balloon is rubbed on your hair, what charge do they pick up?','rubber','Rubber balloon','human hair','human hair'),
+ negPart('A piece of amber is rubbed with cat fur, which one has a more negative charge?','amber','cat fur'),
+ posPart('Which would keep a positive charge plastic or wood?','plastic','wood'),
+ rodPart('Which rod would be more negatively charged a plastic rod rubbed with cat fur or an ebonite rod rubbed with cat fur?','plastic','ebonite','cat fur')];
+function sheetQ(){const orig=Math.random()<.25,two=(A,B)=>{let a,b;do{a=pick(A);b=pick(B)}while(a==b);return[a,b]};let parts;
+ if(orig)parts=ORIGINAL();else{
+  const[x1,y1]=two(Object.keys(OBJ),['human skin','wool','cat fur','silk','cotton','human hair']);
+  const[x2,y2]=two(Object.keys(CLOTH),Object.keys(CLOTH));
+  const x3=pick(Object.keys(OBJ).filter(k=>k!=x1)),y3=pick(['human hair','human skin']);
+  const[a4,b4]=two(['amber','wood','glass','plastic','rubber','ebonite','acetate'],['cat fur','wool','silk','cotton','human hair']);
+  const[a5,b5]=two(['plastic','wood','glass','amber','rubber','ebonite','acetate'],['plastic','wood','glass','amber','rubber','ebonite','acetate']);
+  const c6=pick(['cat fur','wool','silk','cotton','human hair','human skin']),[r1,r2]=shuf(['plastic','ebonite','rubber','amber','wood','glass'].filter(r=>SER.indexOf(r)>SER.indexOf(c6))).slice(0,2),rn=r=>r=='wood'?'wooden':r;
+  parts=[signPart(`${cap(an(OBJ[x1]))} ${OBJ[x1]} is rubbed against ${y1}, what charge do each pick up?`,x1,cap(OBJ[x1]),y1,cap(y1)),
+   signPart(`${cap(an(CLOTH[x2]))} ${CLOTH[x2]} is brushed over ${an(CLOTH[y2])} ${CLOTH[y2]}, what charge do they pick up?`,x2,cap(x2),y2,cap(y2)),
+   signPart(`${cap(an(OBJ[x3]))} ${OBJ[x3]} is rubbed on your ${KEY(y3)}, what charge do they pick up?`,x3,cap(OBJ[x3]),y3,y3),
+   negPart(`A piece of ${a4} is rubbed with ${b4}, which one has a more negative charge?`,a4,b4),
+   posPart(`Which would keep a positive charge ${a5} or ${b5}?`,a5,b5),
+   rodPart(`Which rod would be more negatively charged ${an(rn(r1))} ${rn(r1)} rod rubbed with ${c6} or ${an(rn(r2))} ${rn(r2)} rod rubbed with ${c6}?`,r1,r2,c6)]}
+ return{type:'sheet',parts,orig,q:'Use the electrostatic series to answer the following questions.'}}
+function sheetHTML(q){return`<div class="ws"><div class="wsh"><b>Electrostatic Series Worksheet</b><span>Name: ______________</span></div><div class="wsb">
+ <div class="wss"><div class="arr">Increasing ability to hold onto electrons ↓</div><ol>${SER.map(s=>`<li>${cap(s)}</li>`).join('')}</ol><div class="arr">↑ Increasing ability to lose electrons</div></div>
+ <ol class="wsq">${q.parts.map((p,i)=>`<li data-pi="${i}"><div>${p.text}</div><div>${p.blanks.map((b,j)=>`<label class="bl">${b.label}<input class="blank${b.label?'':' wide'}" data-bi="${j}" autocomplete="off" aria-label="${b.label||'answer'} for question ${i+1}"></label>`).join('')}</div></li>`).join('')}</ol></div></div>
+ <p class="sub mt">Type + or − (or positive / negative) for charges, and the material's name for "which one" questions. Enter jumps to the next blank.${q.orig?' These are the original worksheet questions.':''}</p>
+ <div class="row"><button class="btn" id="chk">Check all</button></div>`}
+const GEN={
+sheet:[()=>sheetQ()],
+diagram:[()=>drawQ()],
+charging:[
+()=>{const[r,w,q]=pick(RODS),dev=pick(['metal leaf electroscope','pith ball electroscope']),m=pick(['contact','induction with grounding','induction without grounding']),fin=m=='contact'?sg(q):m=='induction with grounding'?sg(op(q)):'neutral';return mc(`An ${r} rod is rubbed with ${w}. It is used to charge a neutral ${dev} by ${m}. What is the final charge on the ${dev}?`,[fin,...PNN.filter(x=>x!=fin)],`${rodWhy(r,w,q)} ${m=='contact'?'Contact gives the SAME charge as the rod.':m=='induction with grounding'?'Induction with grounding gives the OPPOSITE charge.':'Induction without grounding is temporary, so it ends up neutral.'}`)},
+()=>{const[r,w,q]=pick(RODS),t=Math.random()<.5,c=t?sg(q):sg(op(q));return mc(`An ${r} rod is rubbed with ${w}. What charge does the ${t?r:w} get?`,[c,...PNN.filter(y=>y!=c)],`${cap(r)} is ${q=='-'?'lower':'higher'} on the electrostatic series than ${w}, so it ${q=='-'?'takes electrons from':'gives electrons to'} the ${w}. ${rodWhy(r,w,q)}`)},
+()=>{const[r,w,q]=pick(RODS),a='From the rod onto the electroscope',b='From the electroscope onto the rod';return mc(`An ${r} rod rubbed with ${w} touches the ball of a neutral electroscope. Which way do electrons move?`,[q=='-'?a:b,q=='-'?b:a,'Protons move from the rod to the electroscope','No charges move'],`${rodWhy(r,w,q)} ${q=='-'?'The rod has extra electrons, so some move onto the electroscope.':'The rod is short of electrons, so it pulls some off the electroscope.'} Only electrons ever move.`)},
+()=>{const[r,w,q]=pick(RODS),a='From the electroscope, through your finger, into the ground',b='From the ground, through your finger, into the electroscope';return mc(`A charged ${r} rod (rubbed with ${w}) is held near an electroscope while you touch the ball with your finger. Which way do electrons move?`,[q=='-'?a:b,q=='-'?b:a,'From the rod into the electroscope','Protons move into the ground'],q=='-'?'The ebonite rod is negative, so it pushes electrons away, out through your finger.':'The acetate rod is positive, so it pulls electrons up from the ground through your finger.')},
+()=>{const[r,w,q]=pick(RODS),o=op(q);return mc(`A charged ${r} rod (rubbed with ${w}) is brought NEAR the ball of a neutral electroscope, without touching. What charges do the ball and the leaves get?`,[`Ball ${sg(o)}, leaves ${sg(q)}`,`Ball ${sg(q)}, leaves ${sg(o)}`,'Both positive','Both stay neutral'],`The ${r} rod is ${sg(q)}. ${q=='-'?'It pushes electrons down into the leaves.':'It pulls electrons up into the ball.'} The ball gets the opposite charge to the rod, and the leaves get the same charge.`)},
+()=>{const[r,w,q]=pick(RODS);return mc(`A charged ${r} rod (rubbed with ${w}) is brought near a neutral pith ball. The ball swings over and touches the rod. What happens next?`,['It is pushed away, because it now has the same charge as the rod','It sticks to the rod forever','It gets the opposite charge and stays attached','Nothing happens'],`It is first pulled in because charges separate. When it touches, it takes the rod's ${sg(q)} charge, and like charges repel.`)},
+()=>{const[r,w,q]=pick(RODS),more=Math.random()<.5,c=more?sg(q):sg(op(q));return mc(`An electroscope was charged by contact with an ${r} rod (rubbed with ${w}). A mystery rod is brought near and the leaves ${more?'spread further apart':'move closer together'}. The mystery rod is most likely:`,[c,...PNN.filter(x=>x!=c)],`Contact made the electroscope ${sg(q)}. ${more?'Leaves spreading more means the SAME charge.':'Leaves falling means the OPPOSITE charge.'}`)},
+()=>{const[r,w,q]=pick(RODS);return mc(`You want to give an electroscope a ${sg(op(q))} charge using a charged ${r} rod. Which order of steps works?`,['Rod near → touch ball with finger → remove finger → remove rod','Rod near → touch ball with finger → remove rod → remove finger','Touch ball with rod → remove rod → touch with finger → remove finger','Touch ball with finger → remove finger → rod near → remove rod'],`The ${r} rod is ${sg(q)}. To get the OPPOSITE charge, use induction with grounding, and remove your finger before the rod.`)},
+()=>{const want=pick(['+','-']),m=pick(['contact','induction with grounding']),need=m=='contact'?want:op(want),E='an ebonite rod rubbed with fur',A='an acetate rod rubbed with silk';return mc(`You need to give an electroscope a ${sg(want).toUpperCase()} charge by ${m}. Which rod should you use?`,[need=='-'?E:A,need=='-'?A:E,'Either rod works','Neither rod works'],`Ebonite + fur → negative rod. Acetate + silk → positive rod. ${m=='contact'?'Contact gives the same charge,':'Induction with grounding gives the opposite charge,'} so you need a ${sg(need)} rod.`)}],
+vir:[()=>{const i=Math.floor(Math.random()*DEF.length),d=DEF[i],ty=pick(i<3?[0,0,1,2,3,4,5]:[0,0,1,2,3,5]),oth=k=>[d[k],...shuf(DEF.filter((x,j)=>j!=i).map(x=>x[k])).slice(0,3)];
+ const T=[[`A measure of ${d[4]} is called:`,oth(0)],[`The unit of ${d[0]} is the:`,oth(2)],[`In a formula, the letter (variable) for ${d[0]} is:`,oth(1)],[`In a formula, the letter ${d[1]} stands for:`,oth(0)],[`${cap(d[0])} is measured with a(n):`,[d[3],...shuf(['ammeter','voltmeter','ohmmeter','thermometer'].filter(x=>x!=d[3])).slice(0,3)]],[`The ${d[2]} is the unit of:`,oth(0)]][ty];
+ return mc(T[0],T[1],`${cap(d[0])}: ${d[4]}. Variable ${d[1]}, unit ${d[2]}${d[3]?`, measured with ${/^[aeiou]/.test(d[3])?'an':'a'} ${d[3]}`:''}.`)}],
+tribo:[
+()=>{const[A,B]=pair(),[x,y]=Math.random()<.5?[A,B]:[B,A];return mc(`Use the electrostatic series. ${cap(x)} is rubbed with ${y}. What happens?`,[`${cap(B)} becomes negative and ${A} becomes positive`,`${cap(A)} becomes negative and ${B} becomes positive`,'Both become negative','Neither one gets charged'],`${cap(B)} is lower on the list, so it holds electrons more tightly. It takes electrons from ${A}.`,serFig())},
+()=>{const[A,B]=pair();return mc(`Use the electrostatic series. ${cap(A)} is rubbed with ${B}. Which way do electrons move?`,[`From ${A} to ${B}`,`From ${B} to ${A}`,'Protons move instead','No charges move'],`Electrons move DOWN the list, to the material that holds them more tightly (${B}).`,serFig())},
+()=>{const ps=[],used=new Set();while(ps.length<4){const[A,B]=pair(),d=SER.indexOf(B)-SER.indexOf(A);if(used.has(d))continue;used.add(d);ps.push([A,B,d])}ps.sort((a,b)=>b[2]-a[2]);return mc('Use the electrostatic series. Which pair builds up the LARGEST charge when rubbed together?',ps.map(p=>`${p[0]} and ${p[1]}`),'The farther apart two materials are on the list, the more electrons move.',serFig())},
+()=>{const[A,B]=pair();return mc(`Use the electrostatic series. ${cap(A)} is rubbed with ${B}. Then the ${A} is brought near a negatively charged pith ball. The pith ball is:`,[`attracted, because the ${A} is positive`,`repelled, because the ${A} is negative`,'not affected',`attracted, because the ${A} is negative`],`${cap(A)} is higher on the list, so it loses electrons and becomes positive. Opposites attract.`,serFig())}],
+scope:[()=>{const pith=Math.random()<.35,P=pith?PITH:METAL,i=Math.floor(Math.random()*P.length),fig=pith?pithSVG(1):scope({nums:1}),v=Math.random(),others=k=>shuf(P.map((p,j)=>[p,j]).filter(x=>x[1]!=i)).slice(0,3).map(x=>k(x[0],x[1]));
+ if(v<.4)return mc(`What is part ${i+1} of this ${pith?'pith ball':'metal leaf'} electroscope?`,[P[i][0],...others(p=>p[0])],`${P[i][0]}: ${P[i][1]}`,fig);
+ if(v<.7)return mc(`Which number points to the ${P[i][0].toLowerCase()}?`,[String(i+1),...others((p,j)=>String(j+1))],`${P[i][0]}: ${P[i][1]}`,fig);
+ return mc(`What is the job of part ${i+1}?`,[P[i][1],...others(p=>p[1])],`Part ${i+1} is the ${P[i][0].toLowerCase()}.`,fig)}],
+sym:[()=>{const i=Math.floor(Math.random()*SYM.length);return mc('What does this circuit symbol stand for?',[SYM[i][0],...shuf(SYM.filter((_,k)=>k!=i).map(s=>s[0])).slice(0,3)],SYM[i][2],symSVG(SYM[i][1]))},
+ ()=>{const i=Math.floor(Math.random()*SYM.length),o=[i,...shuf(SYM.map((_,k)=>k).filter(k=>k!=i)).slice(0,3)];return mc(`Which symbol is the ${SYM[i][0].toLowerCase()}?`,o.map(k=>symSVG(SYM[k][1])),SYM[i][2],null,{grid:1})}],
+meter:[()=>{const[u,max,name]=pick([['V',5,'voltmeter'],['V',10,'voltmeter'],['V',15,'voltmeter'],['A',1,'ammeter'],['A',5,'ammeter']]),st=max/50,k=3+Math.floor(Math.random()*45),v=+(k*st).toPrecision(6);
+ return num(`Read this ${name}. It is on the 0 to ${max} ${u} scale. What is the reading?`,v,u,`<p>Each big division is ${nice(max/5)} ${u}, and each small tick is ${nice(st)} ${u}. Count the small ticks past the last big number.</p><p>Always write the unit, and read the needle straight on.</p>`,{fig:meter(u,max,v),show:nice(v),tol:0,abs:st*.55})}],
+read:[()=>{const[cp,bp,q,e]=pick(DESIGN),opts=[[cp,bp],...shuf([[0,0],[0,1],[1,0],[1,1]].filter(x=>x[0]!=cp||x[1]!=bp))];return mc(`Which circuit fits? ${q}`,opts.map(o=>mini(o[0],o[1])),e,null,{grid:1})}],
+ohm:[()=>{const Rv=pick([2.5,4,5,8,10,12,15,20,25,40,48,60]),I=pick([0.25,0.5,0.75,1.2,1.5,2,2.5,3,4.5,6,10]),V=Rv*I,d=pick(['light bulb','toaster','heater coil','resistor','hair dryer','motor']),k=pick('VIR');
+ if(k=='V')return num(`A ${d} has a resistance of ${f(Rv)} Ω and a current of ${f(I)} A. Find the voltage (potential difference). Use GRASP.`,V,'V',grasp(`R = ${f(Rv)} Ω, I = ${f(I)} A`,'V = ?','V = I × R',`V = (${f(I)} A)(${f(Rv)} Ω) = ${f(V)} V`,`The voltage across the ${d} is ${f(V)} V.`));
+ if(k=='I')return num(`A ${f(V)} V source is connected across a ${f(Rv)} Ω ${d}. Find the current. Use GRASP.`,I,'A',grasp(`V = ${f(V)} V, R = ${f(Rv)} Ω`,'I = ?','I = V ÷ R',`I = ${f(V)} V ÷ ${f(Rv)} Ω = ${f(I)} A`,`The current through the ${d} is ${f(I)} A.`));
+ return num(`A ${d} draws ${f(I)} A when connected to ${f(V)} V. Find its resistance. Use GRASP.`,Rv,'Ω',grasp(`V = ${f(V)} V, I = ${f(I)} A`,'R = ?','R = V ÷ I',`R = ${f(V)} V ÷ ${f(I)} A = ${f(Rv)} Ω`,`The resistance of the ${d} is ${f(Rv)} Ω.`))}],
+table:[()=>{const kind=pick(['series','parallel']),r=shuf([4,5,6,8,10,12,15,20,24,30,40,60]).slice(0,3),VT=pick([6,9,12,18,24,120]),v={};
+ if(kind=='series'){const RT=r[0]+r[1]+r[2],I=VT/RT;Object.assign(v,{VT,IT:I,RT});r.forEach((x,k)=>{v['R'+(k+1)]=x;v['I'+(k+1)]=I;v['V'+(k+1)]=I*x})}
+ else{let IT=0;r.forEach((x,k)=>{v['R'+(k+1)]=x;v['I'+(k+1)]=VT/x;v['V'+(k+1)]=VT;IT+=VT/x});Object.assign(v,{VT,IT,RT:VT/IT})}
+ const G=pick(kind=='series'?[['VT','R1','R2','R3'],['IT','R1','V2','R3'],['VT','V1','V2','R3']]:[['VT','R1','R2','R3'],['VT','I1','R2','IT'],['V2','R1','I2','I3']]);
+ return{type:'table',kind,v,G,q:`Complete the table for this ${kind} circuit. Shaded cells are given. Write answers to 3 significant digits.`,fig:circuit(kind)}}],
+};
+
+/* ---------- recall questions built from the key facts; each explanation carries a memory hook ---------- */
+const FACTS=[
+["charges","What moves when an object gets charged?","Only electrons. Protons stay locked in the nucleus.","Protons are Planted. Electrons Escape."],
+["charges","A NEGATIVE object has…","more electrons than protons (extra electrons).","Negative = extra electrons."],
+["charges","A POSITIVE object has…","fewer electrons than protons. It lost electrons; no protons were added.","Positive = missing electrons."],
+["charges","A NEUTRAL object has…","equal numbers of protons and electrons. Neutral does not mean no charges.",""],
+["charges","The law of electric charges (3 parts)","Opposite charges attract. Like charges repel. Charged objects attract neutral objects.","Opposites attract, likes repel, neutral gets pulled in."],
+["charges","Static vs current electricity","Static: charge builds up and stays on a surface. Current: charge flows steadily around a closed path.","Static stays. Current flows."],
+["charging","Charging by friction","Rub two different materials. Electrons move to the one lower on the electrostatic series, which becomes −.",""],
+["charging","Charging by CONTACT gives…","the SAME charge as the rod.","Contact Copies."],
+["charging","Charging by induction WITH grounding gives…","the OPPOSITE charge to the rod. It is permanent.","Induction Inverts."],
+["charging","Induction WITHOUT grounding","Charges separate while the rod is near. When the rod leaves, the object is neutral again. Temporary.",""],
+["charging","The 4 steps of charging by induction with grounding","1. Rod near. 2. Touch the ball with your finger. 3. Remove your finger. 4. Remove the rod.","Finger off First, then the rod."],
+["charging","Negative (ebonite) rod near, finger touches the ball. Which way do electrons go?","Out of the electroscope, through your finger, into the ground. The electroscope ends up +.","The negative rod pushes electrons away."],
+["charging","Positive (acetate) rod near, finger touches the ball. Which way do electrons go?","Up from the ground, through your finger, into the electroscope. The electroscope ends up −.","The positive rod pulls electrons in."],
+["charging","A charged rod is held NEAR a neutral electroscope (no touching). Ball and leaves?","The ball gets the opposite charge to the rod. The leaves get the same charge as the rod, so they spread.","Like charges get pushed far away (to the leaves)."],
+["charging","How do you check an unknown charge with an electroscope?","Charge the electroscope with a known charge, then bring the rod near. Leaves spread MORE = same charge. Leaves FALL = opposite charge (or neutral).","Spread more = Same."],
+["charging","A charged rod comes near a neutral pith ball. What happens?","It is pulled in (charges separate), touches the rod, takes the rod's charge, then is pushed away.","Attract, touch, repel."],
+["scope","Parts of a metal leaf electroscope, top to bottom","Metal ball (knob) → insulating stopper → metal rod (stem) → metal leaves, all inside a glass flask.","Big Stoppers Rarely Leak: Ball, Stopper, Rod, Leaves."],
+["scope","Which electroscope part is the insulator, and why?","The stopper (rubber or cork). It holds the rod and stops charge leaking away to the case.","The Stopper Stops leaks."],
+["scope","Job of the glass flask","Protects the leaves from air drafts and lets you see them.",""],
+["scope","What are the leaves made of, and why do they spread?","Very thin gold or aluminium foil. Both leaves get the same charge, so they repel.",""],
+["scope","Which electroscope parts are conductors?","The ball, the rod and the leaves, so charge can travel from the top to the leaves.",""],
+["scope","Parts of a pith ball electroscope","Support stand, insulating thread (silk or nylon), and a pith ball coated in metal paint or graphite.",""],
+["scope","Why is a pith ball coated in metal paint or graphite?","So charge can move over it (it conducts).",""],
+["series","Which end of the electrostatic series becomes +?","The top: it holds electrons loosely and gives them away (e.g. acetate, glass, wool).","Top gives, bottom takes."],
+["series","Which end of the electrostatic series becomes −?","The bottom: it holds electrons tightly and takes them (e.g. ebonite, rubber, plastic).","Ebonite Eats Electrons."],
+["series","Ebonite rubbed with fur (or wool)","Ebonite becomes −. The fur becomes +.","Ebonite Eats Electrons."],
+["series","Acetate rubbed with silk (or cotton)","Acetate becomes +. The silk becomes −.","Acetate is near the top, so it gives electrons away."],
+["series","Which pair builds up the most charge?","The two materials farthest apart on the series.",""],
+["series","How to use the series in one line","The lower material takes electrons and becomes −. The higher one becomes +.","Lower takes. Higher gives."],
+["cond","Conductor","Lets electrons move freely: metals, graphite, salt water, your body, the Earth.",""],
+["cond","Insulator","Holds electrons in place: rubber, plastic, glass, dry wood, silk, wool, dry air.",""],
+["cond","Discharging","Removing extra charge so an object becomes neutral: grounding, humid air, sparks, lightning rods.",""],
+["cond","Grounding","Connecting an object to the Earth so electrons can flow to or from it.","The Earth is a giant charge sponge."],
+["cond","Why are static shocks more common in winter?","Dry air cannot carry charge away, so it builds up on you.",""],
+["cond","Charge on an insulator vs on a conductor","Insulator: it stays where it was put. Conductor: it spreads over the whole surface.",""],
+["apps","Lightning rod","A grounded metal rod that gives lightning a safe path into the ground.",""],
+["apps","Electrostatic precipitator","Charges smoke and dust in a smokestack so it sticks to oppositely charged plates.",""],
+["apps","Photocopier / laser printer","Toner sticks to the charged parts of a drum, then goes onto the paper.",""],
+["apps","Electrostatic spray painting","Charged paint drops are attracted to the oppositely charged car, so less paint is wasted.",""],
+["apps","Fuel trucks and anti-static wrist straps","Both use grounding to stop sparks: fuel fumes could ignite, and computer chips could be damaged.",""],
+["apps","Everyday static","Static cling (dryer sheets help), dust on screens, balloons sticking to walls, doorknob shocks, lightning.",""],
+["vir","Potential difference (voltage)","Energy per unit of charge between two points. Variable V, unit volt (V), measured with a voltmeter.",""],
+["vir","Current","The rate that charge flows. Variable I, unit ampere (A), measured with an ammeter.","I is for Intensity (from French: intensité du courant)."],
+["vir","Resistance","How much a material opposes current. Variable R, unit ohm (Ω), measured with an ohmmeter.","R is the variable. Ω is the unit."],
+["vir","How do you connect an ammeter and a voltmeter?","Ammeter in SERIES (in the line). Voltmeter in PARALLEL (across the part).","Ammeter goes IN the line. Voltmeter goes ACROSS, like a bridge."],
+["vir","What makes a wire's resistance bigger?","Longer, thinner or hotter wire, or a poorer conductor (like nichrome).",""],
+["vir","The four basic parts of a circuit","Energy source, conducting wires, load, switch (control).",""],
+["vir","What does a fuse do?","Melts and breaks the circuit if the current gets too high.",""],
+["vir","Reading an analog meter","Work out what one small tick is worth, count ticks past the last number, and always write the unit.",""],
+["circ","Series circuit: current","The same everywhere: I<sub>T</sub> = I<sub>1</sub> = I<sub>2</sub> = I<sub>3</sub>.","Series Shares Voltage. Current stays the same."],
+["circ","Series circuit: voltage","Split between the loads: V<sub>T</sub> = V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub>.","Series Shares Voltage."],
+["circ","Series circuit: resistance","Adds up: R<sub>T</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>.",""],
+["circ","Parallel circuit: voltage","The same across every branch: V<sub>T</sub> = V<sub>1</sub> = V<sub>2</sub> = V<sub>3</sub>.","Parallel Shares Current. Voltage stays the same."],
+["circ","Parallel circuit: current","Split between the branches: I<sub>T</sub> = I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub>.","Parallel Shares Current."],
+["circ","Parallel circuit: total resistance","Less than the smallest branch. Find it with R<sub>T</sub> = V<sub>T</sub> ÷ I<sub>T</sub>.",""],
+["circ","One bulb burns out. What happens to the others?","Series: they all go out. Parallel: the others stay on.",""],
+["circ","You add more bulbs. What happens?","Series: all get dimmer. Parallel: same brightness, but the battery drains faster.",""],
+["circ","Cells in series vs cells in parallel","Series: voltages add. Parallel: same voltage, but they last longer.",""],
+["circ","2 cells, 2 bulbs: make the bulbs last as long as possible","Cells in parallel, bulbs in series.",""],
+["ohm","Ohm's law","V = I × R. Cover what you want: I = V ÷ R and R = V ÷ I.","Triangle: V on top, I × R on the bottom."],
+["ohm","What does GRASP stand for?","Given, Required, Analysis (the formula), Solution (with units), Paraphrase (a sentence).",""],
+["ohm","Significant digits rule","Round the answer to the fewest significant digits in the given values.",""],
+["ohm","A 25.0 Ω bulb uses 10.00 A. What is its voltage?","V = I × R = (10.00 A)(25.0 Ω) = 250 V",""],
+["src","Renewable energy sources","Hydro, wind, solar, biomass, geothermal.",""],
+["src","Non-renewable energy sources","Coal, oil, natural gas, uranium.",""],
+["src","Which sources release CO<sub>2</sub>, and why does it matter?","Fossil fuels (coal, oil, natural gas) when burned. CO<sub>2</sub> is a greenhouse gas that traps heat and adds to climate change.","Fossil fuels Burn → CO<sub>2</sub>."],
+["src","Ontario's biggest source of electricity","Nuclear, then hydro. Ontario closed its last coal plant in 2014.",""],
+["src","How does a nuclear reactor make energy?","A neutron hits a uranium-235 nucleus, which splits (fission), releasing heat and 2 or 3 more neutrons: a chain reaction.",""],
+["src","Uranium-235 vs uranium-238","Both have 92 protons. U-235 has 143 neutrons; U-238 has 146. Most natural uranium is U-238, but U-235 is the one that splits.","235 splits, 238 sits."],
+["src","Nuclear power: one pro, one con","Pro: almost no CO<sub>2</sub>. Con: radioactive waste must be stored safely for a very long time.",""],
+["src","How does a generating station make electricity?","Heat (steam), moving water or wind spins a turbine connected to a generator. Solar panels need no turbine.",""],
+["src","What is 1 megawatt (MW)?","1 000 000 W, which is 1 000 000 J of energy every second.","Mega = Million."],
+["src","Joule vs watt","Joule (J) is energy. Watt (W) is power: 1 J every second.",""]];
+
+const FDECK={charges:'static',charging:'charging',scope:'scope',series:'tribo',cond:'cond',apps:'apps',vir:'vir',circ:'circ',ohm:'ohm',src:'society'};
+function factQ(deck){const pool=FACTS.filter(c=>c[0]==deck),c=pick(pool),q=/[?…]$/.test(c[1])?c[1]:`<b>${c[1]}</b>. Which is right?`;
+ return mc(q,[c[2],...shuf(pool.filter(x=>x!==c)).slice(0,3).map(x=>x[2])],c[3]?`<span class="hook">Memory hook: ${c[3]}</span>`:'')}
+Object.entries(FDECK).forEach(([d,t])=>(GEN[t]=GEN[t]||[]).push(()=>factQ(d)));
+/* coulombs and joules: Q (C), E (J), I = Q ÷ t, V = E ÷ Q */
+BANK.charge=[
+["The coulomb (C) is the unit of:",["electric charge","current","energy","potential difference"],"Charge (Q) is measured in coulombs (C)."],
+["The symbol (variable) for electric charge is:",["Q","C","I","E"],"Q is the variable; C (coulomb) is the unit."],
+["The joule (J) is the unit of:",["energy","charge","current","resistance"],"Electrical energy (E) is measured in joules (J)."],
+["1 ampere (A) is equal to:",["1 coulomb of charge passing each second","1 joule per coulomb","1 joule per second","1 volt per ohm"],"I = Q ÷ t, so 1 A = 1 C/s."],
+["1 volt (V) is equal to:",["1 joule of energy for each coulomb of charge","1 coulomb per second","1 joule per second","1 ohm per ampere"],"V = E ÷ Q, so 1 V = 1 J/C."],
+["Which formula gives current from charge and time?",["I = Q ÷ t","I = Q × t","I = t ÷ Q","I = E ÷ Q"],"Current is how much charge passes each second."],
+["Which formula gives potential difference from energy and charge?",["V = E ÷ Q","V = Q ÷ E","V = E × Q","V = I ÷ R"],"Potential difference is the energy per unit of charge."],
+["A battery is labelled 9 V. This means:",["each coulomb of charge gets 9 J of energy","it pushes 9 C of charge each second","it has 9 Ω of resistance","it stores exactly 9 J"],"9 V = 9 J for every coulomb."],
+["In the same amount of time, the current doubles. The charge that flows:",["doubles","halves","stays the same","becomes zero"],"Q = I × t: double I, double Q."],
+["Which matches the quantity, its symbol and its unit correctly?",["charge: symbol Q, unit coulomb (C)","charge: symbol C, unit coulomb (Q)","energy: symbol J, unit joule (E)","current: symbol A, unit ampere (I)"],"Symbol first, then unit: Q in C, E in J, I in A, V in V, R in Ω."]];
+GEN.charge=[
+()=>{const I=pick([0.5,1.5,2,2.5,4,5]),t=pick([10,20,30,60,120]),Q=I*t;return num(`A current of ${I} A flows through a bulb for ${t} s. How much charge passes through it?`,Q,'C',grasp(`I = ${I} A, t = ${t} s`,'Q = ?','I = Q ÷ t, so Q = I × t',`Q = (${I} A)(${t} s) = ${nice(Q)} C`,`${nice(Q)} C of charge passes through the bulb.`),{show:nice(Q)})},
+()=>{const Q=pick([30,60,90,120,240,600]),t=pick([10,15,20,30,60]),I=Q/t;return num(`${Q} C of charge passes a point in a wire in ${t} s. What is the current?`,I,'A',grasp(`Q = ${Q} C, t = ${t} s`,'I = ?','I = Q ÷ t',`I = ${Q} C ÷ ${t} s = ${f(I)} A`,`The current is ${f(I)} A.`))},
+()=>{const V=pick([1.5,3,6,9,12,120]),Q=pick([2,5,10,20,50]),E=V*Q;return num(`A ${V} V battery moves ${Q} C of charge around a circuit. How much energy does it give the charge?`,E,'J',grasp(`V = ${V} V, Q = ${Q} C`,'E = ?','V = E ÷ Q, so E = V × Q',`E = (${V} V)(${Q} C) = ${nice(E)} J`,`The battery gives ${nice(E)} J of energy to the charge.`),{show:nice(E)})},
+()=>{const V=pick([1.5,3,6,9,12,24]),Q=pick([2,4,5,10,20]),E=V*Q;return num(`${nice(E)} J of energy is given to ${Q} C of charge. What is the potential difference?`,V,'V',grasp(`E = ${nice(E)} J, Q = ${Q} C`,'V = ?','V = E ÷ Q',`V = ${nice(E)} J ÷ ${Q} C = ${nice(V)} V`,`The potential difference is ${nice(V)} V.`),{show:nice(V)})},
+()=>{const V=pick([3,6,9,12]),Q=pick([2,5,10,15,20]),E=V*Q;return num(`A ${V} V battery gives ${nice(E)} J of energy to some charge. How much charge did it move?`,Q,'C',grasp(`V = ${V} V, E = ${nice(E)} J`,'Q = ?','V = E ÷ Q, so Q = E ÷ V',`Q = ${nice(E)} J ÷ ${V} V = ${nice(Q)} C`,`${nice(Q)} C of charge was moved.`),{show:nice(Q)})}];
+/* key terms: definition -> term and term -> definition */
+const GLOSS=[["static electricity","electric charge that builds up and stays on the surface of an object"],["current electricity","a steady flow of electric charge around a closed path (a circuit)"],["electron","a negatively charged particle outside the nucleus; the only particle that moves when objects get charged"],["proton","a positively charged particle in the nucleus; it never moves when objects get charged"],["law of electric charges","opposite charges attract, like charges repel, and charged objects attract neutral objects"],["conductor","a material that lets electrons move through it easily"],["insulator","a material that holds its electrons tightly, so charge cannot move through it easily"],["charging by friction","rubbing two different materials together so electrons move from one to the other"],["charging by contact","touching a neutral object with a charged object, so it gets the same charge"],["charging by induction","bringing a charged object near (not touching) so the charges in another object separate"],["grounding","connecting an object to the Earth so electrons can flow to or from it"],["discharging","removing the extra charge from an object so it becomes neutral"],["electroscope","a device used to detect electric charge"],["electrostatic series","a list of materials in order of how tightly they hold onto electrons"],["electric charge (Q)","the amount of electricity, measured in coulombs (C)"],["electric current (I)","the rate at which charge flows past a point, measured in amperes (A)"],["potential difference (V)","the energy per unit of charge between two points in a circuit, measured in volts (V)"],["resistance (R)","how much a material opposes the flow of current, measured in ohms (Ω)"],["electrical energy (E)","the energy carried by moving charges, measured in joules (J)"],["load","a device that changes electrical energy into another form, like a bulb or a motor"],["series circuit","a circuit with only one path for the current"],["parallel circuit","a circuit with more than one path (branch) for the current"],["ammeter","a meter that measures current; it is connected in series"],["voltmeter","a meter that measures potential difference; it is connected in parallel"],["fuse","a safety device that melts and breaks the circuit when the current is too high"],["renewable energy source","a source that is naturally replaced, like wind, moving water or sunlight"],["non-renewable energy source","a source that gets used up, like coal, oil, natural gas or uranium"],["nuclear fission","the splitting of a large nucleus, like uranium-235, which releases energy"],["greenhouse gas","a gas, like CO<sub>2</sub>, that traps heat in the atmosphere"]];
+GEN.terms=[()=>{const i=Math.floor(Math.random()*GLOSS.length),[t,d]=GLOSS[i],o=shuf(GLOSS.filter((_,j)=>j!=i)).slice(0,3),e=`<b>${cap(t)}</b>: ${d}.`;
+ return Math.random()<.5?mc(`Which term matches this definition?<br><i>${cap(d)}.</i>`,[cap(t),...o.map(x=>cap(x[0]))],e):mc(`What is the definition of <b>${t}</b>?`,[cap(d),...o.map(x=>cap(x[1]))],e)}];
+const GROUPS=[['Static electricity',['static','charging','scope','diagram','tribo','sheet','cond','apps']],['Current electricity',['vir','charge','meter','sym','circ','read','ohm','table']],['Energy sources',['society']],['Key terms',['terms']]];
+const HOOK={static:'Protons are Planted, Electrons Escape. Opposites attract, likes repel, charged pulls neutral.',charging:'Contact Copies. Induction Inverts. Finger off First, then the rod.',scope:'Big Stoppers Rarely Leak: Ball, Stopper, Rod, Leaves (inside a Flask).',diagram:'Contact Copies, Induction Inverts. Rod near: opposite charge on the ball, same charge in the leaves.',tribo:'Ebonite Eats Electrons (−). Acetate near the top gives them away (+).',sheet:'Lower on the list takes electrons (−). Higher gives them away (+).',cond:'Conductors: metals, graphite, salt water, you, the Earth. Discharging = getting rid of extra charge.',vir:'Ammeter IN the line (series). Voltmeter ACROSS the part (parallel). R is the variable, Ω is the unit.',meter:'Work out one small tick first, then count.',circ:'Series Shares Voltage (current stays the same). Parallel Shares Current (voltage stays the same).',read:'A switch or part in the main line affects everything. A part on one branch only affects that branch.',sym:'Long line = + side of a cell. A circle with a letter = meter or motor (A, V, M).',ohm:'V = I × R. Cover what you want in the triangle.',table:'Series: same I everywhere, add V and R. Parallel: same V everywhere, add I.',charge:'Q is the symbol, C is the unit. 1 A = 1 C every second. 1 V = 1 J for every C.',terms:'Say the definition out loud before you look at the options.',society:'235 splits, 238 sits. Fossil fuels burn → CO₂. Mega = Million.'};
+
+
+/* ---------- state ---------- */
+let ST=load('snc1w:stats')||{},SEL=new Set((load('snc1w:sel')||Object.keys(TOP)).filter(k=>TOP[k])),S=null;const Qc={};
+const P=$('#practice');
+function makeQ(t){const b=BANK[t]||[],g=GEN[t]||[];
+ if(g.length&&(!b.length||Math.random()<.6))return{...pick(g)(),t};
+ if(!Qc[t]||!Qc[t].length)Qc[t]=shuf(b.map((_,i)=>i));
+ const[q,o,e,ai,fg]=b[Qc[t].pop()];return{type:'mc',t,q,o,e,a:ai??0,keep:ai!=null,fig:fg=='doc'?docCircuit():null}}
+function wpick(){const ks=Object.keys(TOP),w=ks.map(k=>{const s=ST[k]||{a:0,c:0};return Math.pow(1-(s.c+1)/(s.a+2),2)+(WEAK.includes(k)?.08:0)+.02});let r=Math.random()*w.reduce((a,b)=>a+b),i=0;while((r-=w[i])>0&&i<ks.length-1)i++;return ks[i]}
+function start(m){const tops=m=='test'?Object.keys(TOP):m.startsWith('sec')?GROUPS[+m.slice(3)][1]:[...SEL];if(!tops.length){alert('Pick at least one topic first.');return}
+ const n=m=='test'?25:15;let seq=[];if(m=='weak')for(let i=0;i<n;i++)seq.push(wpick());else{while(seq.length<n)seq.push(...shuf(tops));seq=seq.slice(0,n)}
+ S={queue:seq.map(t=>makeQ(t)),i:0,res:[]};render()}
+const acc=k=>ST[k]&&ST[k].a?Math.round(ST[k].c/ST[k].a*100)+'%':'';
+function tot(){let a=0,c=0;Object.values(ST).forEach(s=>{a+=s.a;c+=s.c});$('#tot').textContent=a?`${a} answered · ${Math.round(c/a*100)}% right`:''}
+function home(){S=null;const ks=Object.keys(TOP).filter(k=>ST[k]&&ST[k].a).sort((a,b)=>ST[a].c/ST[a].a-ST[b].c/ST[b].a);
+ P.innerHTML=`<div class="card"><h2>Pick topics</h2>${GROUPS.map(([g,ks],gi)=>`<div class="grp"><div class="gh"><h3>${g}</h3><button class="lnk" data-go="sec${gi}">Practice this section</button></div><div class="chips">${ks.map(k=>`<button class="chip ${SEL.has(k)?'on':''}" data-t="${k}">${TOP[k]}<small>${acc(k)}</small></button>`).join('')}</div></div>`).join('')}
+ <div class="row mt"><button class="lnk" data-a="all">All</button><button class="lnk" data-a="none">None</button><button class="lnk" data-a="mine">Static, electroscope, joules &amp; megawatts</button></div></div>
+ <div class="card"><div class="row"><button class="btn" data-go="norm">Practice 15</button><button class="btn ghost" data-go="weak">Drill my weak spots</button><button class="btn ghost" data-go="test">Mock test · 25 mixed</button></div><p class="sub mt">Questions with numbers change every time. Drill my weak spots picks the topics you miss most. Scores save on this device.</p></div>
+ ${ks.length?`<div class="card"><h2>Your scores, weakest first</h2><div class="tl">${ks.map(k=>{const p=Math.round(ST[k].c/ST[k].a*100);return`<div class="tr"><span>${TOP[k]}</span><span class="bar"><i style="width:${p}%"></i></span><span>${p}% of ${ST[k].a}</span></div>`}).join('')}</div><button class="lnk mt" id="reset">Reset scores</button></div>`:''}`}
+function tableHTML(q){const rows=[['T','Total'],['1','Load 1'],['2','Load 2'],['3','Load 3']],cols=[['V','V'],['I','A'],['R','Ω']];
+ return`<div class="tw"><table class="ct"><tr><th></th>${cols.map(c=>`<th>${c[0]} (${c[1]})</th>`).join('')}</tr>${rows.map(([r,l])=>`<tr><th>${l}</th>${cols.map(([c])=>{const k=c+r;return q.G.includes(k)?`<td class="g">${f(q.v[k])}</td>`:`<td><input data-k="${k}" inputmode="decimal" autocomplete="off" aria-label="${c} ${l}"></td>`}).join('')}</tr>`).join('')}</table></div><div class="row mt"><button class="btn" id="chk">Check all</button></div>`}
+function render(){const q=S.queue[S.i];S.done=false;let body;
+ if(q.type=='mc'){q.ord=q.ord||(q.keep?q.o.map((_,i)=>i):shuf(q.o.map((_,i)=>i)));body=`<div class="opts ${q.grid?'grid':''}">${q.ord.map((oi,k)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[k]}</span><span>${q.o[oi]}</span></button>`).join('')}</div>`}
+ else if(q.type=='num')body=`<div class="num"><input id="ans" inputmode="decimal" autocomplete="off" placeholder="Your answer" aria-label="Your answer"><span>${q.unit}</span><button class="btn" id="chk">Check</button></div><div class="sub mt">Type a number. 3.6e6 and 3.6x10^6 both work.</div>`;
+ else body=q.type=='draw'?drawHTML(q):q.type=='sheet'?sheetHTML(q):tableHTML(q);
+ P.innerHTML=`<div class="card"><div class="qtop"><span>${TOP[q.t]}</span><span>${S.i+1} / ${S.queue.length} · ${S.res.filter(r=>r.ok).length} right</span></div><div class="bar"><i style="width:${S.i/S.queue.length*100}%"></i></div>${q.fig?`<div class="fig">${q.fig}</div>`:''}<p class="q">${q.q}</p>${body}<div id="fb"></div><div class="row mt" id="nx" hidden><button class="btn" id="next">${S.i+1<S.queue.length?'Next':'See results'}</button><span class="sub">or press Enter</span></div></div><button class="lnk" id="quit">End set</button>`;
+ const inp=P.querySelector('input');if(inp)inp.focus()}
+function finish(ok,html){const q=S.queue[S.i];S.done=true;const s=ST[q.t]||(ST[q.t]={a:0,c:0});s.a++;if(ok)s.c++;save('snc1w:stats',ST);S.res.push({t:q.t,ok,q});tot();
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Correct':'Not quite'}</b>${html}${!ok&&HOOK[q.t]&&!html.includes('Memory hook')?`<div class="hook">Memory hook: ${HOOK[q.t]}</div>`:''}</div>`;$('#nx').hidden=false;if(document.activeElement)document.activeElement.blur()}
+function answerMC(k){if(S.done)return;const q=S.queue[S.i],ok=q.ord[k]===q.a;P.querySelectorAll('.opt').forEach((b,j)=>{if(q.ord[j]===q.a)b.classList.add('ok');else if(j==k)b.classList.add('bad')});finish(ok,q.e?`<p>${q.e}</p>`:'')}
+function check(){const q=S.queue[S.i];if(S.done)return;
+ if(q.type=='num'){const inp=$('#ans'),v=parseNum(inp.value);if(v==null){inp.focus();return}const ok=q.abs!=null?Math.abs(v-q.ans)<=q.abs:close(v,q.ans,q.tol||.02);inp.disabled=true;inp.classList.add(ok?'ok':'bad');finish(ok,`<p>Answer: <b>${q.show||f(q.ans)} ${q.unit}</b></p>${q.sol}`);return}
+ if(q.type=='sheet'){let good=0,n=0;const sgnOf=v=>{v=v.trim().toLowerCase().replace('−','-');return/^(\+|p)/.test(v)?'+':/^(-|n)/.test(v)?'-':null};
+  q.parts.forEach((p,i)=>{const li=P.querySelector(`.wsq li[data-pi="${i}"]`);let ok=true;
+   p.blanks.forEach((b,j)=>{n++;const inp=li.querySelector(`input[data-bi="${j}"]`),v=inp.value.toLowerCase(),r=b.kind=='sign'?sgnOf(v)==b.ans:!!v.trim()&&v.includes(KEY(b.ans))&&!v.includes(KEY(b.other));
+    if(r)good++;else ok=false;inp.classList.add(r?'ok':'bad');inp.disabled=true;if(!r)inp.insertAdjacentHTML('afterend',`<span class="fixi">${b.kind=='sign'?(b.ans=='+'?'+':'−'):cap(b.ans)}</span>`)});
+   li.insertAdjacentHTML('beforeend',`<div class="msg2 ${ok?'ok':'bad'}">${ok?'<b>Correct.</b> ':''}${p.why}</div>`)});
+  finish(good==n,`<p>${good} of ${n} blanks right.</p><p>Going down the list, materials hold onto electrons more tightly, so the lower one becomes − and the higher one becomes +.</p>`);return}
+ if(q.type=='draw'){const W=v=>v>0?'positive (more + than −)':v<0?'negative (more − than +)':'neutral (equal + and −, or no signs)',pb=q.dev=='pith';let good=0,n=0,stray=false;
+  P.querySelectorAll('.epw').forEach((w,i)=>{const p=q.panels[i],e=q.ex[i],st={rod:p.rod?(p.rod.touch?'touch':'near'):'none',rq:Math.sign(netOf(p,'rod')),g:p.gnd},m=[],t=(ok,msg)=>{n++;if(ok)good++;else m.push(msg)};
+   t(st.rod==e.rod,e.rod=='none'?'There should be no rod here.':st.rod=='none'?`Add the rod ${e.rod=='near'?'NEAR the ball (not touching)':'TOUCHING the ball'}.`:e.rod=='near'?'The rod should be near the ball, not touching it.':'The rod should touch the ball.');
+   if(e.rod!='none'&&st.rod!='none')t(st.rq==q.s,`The rod needs ${q.s<0?'−':'+'} signs: ${q.named?`${q.rod} rubbed with ${q.rub} is`:'it is'} ${sg(q.rq)}.`);
+   t(e.gnd?!!(st.g&&st.g.touch):!st.g,e.gnd?'Add a ground (finger) touching the ball.':'There should be no ground here.');
+   if(pb){const I=pinfo(p);if(e.sep){t(Math.sign(I.near)==e.sep[0],`The side near the rod should be ${W(e.sep[0])}.`);t(Math.sign(I.far)==e.sep[1],`The far side should be ${W(e.sep[1])}.`)}else t(Math.sign(I.net)==e.net,`The pith ball should be ${W(e.net)}.`)}
+   else{t(Math.sign(netOf(p,'ball'))==e.ball,`The ball should be ${W(e.ball)}.`);t(Math.sign(netOf(p,'leaves'))==e.leaves,`The leaves should be ${W(e.leaves)}.`)}
+   if(p.items.some(c=>zone(p,c)=='stray'))stray=true;
+   w.querySelector('svg').classList.add(m.length?'bad':'ok');
+   w.insertAdjacentHTML('beforeend',m.length?`<div class="msg bad">${m.join(' ')}<div class="sub">Answer (extra charge only):</div>${ansPanel(e,q.s,i+1,q.dev)}</div>`:'<div class="msg ok">Correct</div>')});
+  finish(good==n,`<p>${good} of ${n} checks right.${stray?` Signs that were not on the ${pb?'ball':'ball, the leaves'} or the rod were not counted.`:''}</p><p><b>Protons (+) never move. Only electrons move.</b> The answer drawings show only the EXTRA charge: a negative object still has all its protons, it just has more electrons than protons. Drawing + and − pairs is fine too. It is marked by which sign there is more of.</p>${drawExpl(q)}`);return}
+ let good=0,n=0;P.querySelectorAll('.ct input').forEach(inp=>{const k=inp.dataset.k,v=parseNum(inp.value),ok=v!=null&&close(v,q.v[k],.02);n++;if(ok)good++;inp.classList.add(ok?'ok':'bad');inp.disabled=true;if(!ok)inp.insertAdjacentHTML('afterend',`<span class="fix">${f(q.v[k])}</span>`)});
+ finish(good==n,`<p>${good} of ${n} cells right.${good<n?' The red numbers under your boxes are the answers.':''}</p><p>${q.kind=='series'?RS:RP}</p>`)}
+function next(){S.i++;S.i<S.queue.length?render():results()}
+function results(){const n=S.res.length,c=S.res.filter(r=>r.ok).length,miss=S.res.filter(r=>!r.ok),by={};S.res.forEach(r=>{(by[r.t]=by[r.t]||[0,0])[0]++;if(r.ok)by[r.t][1]++});S.miss=miss.map(r=>r.q);S.i=S.queue.length;
+ P.innerHTML=`<div class="card"><h2>${c} / ${n} right${n?` · ${Math.round(c/n*100)}%`:''}</h2><div class="tl">${Object.entries(by).map(([t,[a,k]])=>`<div class="tr"><span>${TOP[t]}</span><span></span><span class="${k<a?'bad':''}">${k} / ${a}</span></div>`).join('')}</div>
+ <div class="row mt">${miss.length?`<button class="btn" id="retry">Retry the ${miss.length} I missed</button>`:''}<button class="btn ghost" id="home">Back to topics</button></div></div>
+ ${miss.length?`<div class="card"><h3>Missed</h3><ol class="miss">${miss.map(r=>`<li>${r.q.q}</li>`).join('')}</ol></div>`:''}`}
+P.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.t){SEL.has(d.t)?SEL.delete(d.t):SEL.add(d.t);save('snc1w:sel',[...SEL]);b.classList.toggle('on');return}
+ if(d.a){SEL=new Set(d.a=='all'?Object.keys(TOP):d.a=='mine'?WEAK:[]);save('snc1w:sel',[...SEL]);home();return}
+ if(d.go)return start(d.go);
+ if(d.tool||d.clr!=null){if(S&&!S.done){const q=S.queue[S.i];if(d.tool){q.tool=d.tool;b.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c==b))}else{q.panels[+d.clr]={dev:q.dev,items:[],rod:null,gnd:null};b.closest('.epw').querySelector('svg').outerHTML=epanel(q.panels[+d.clr],+d.clr+1)}}return}
+ if(b.classList.contains('opt'))return answerMC(+d.k);
+ if(b.id=='chk')return check();if(b.id=='next')return next();
+ if(b.id=='quit')return S&&S.res.length?results():home();
+ if(b.id=='retry'){S={queue:shuf(S.miss.map(q=>({...q,ord:null,tool:'charge',panels:q.panels&&q.panels.map(()=>({dev:q.dev,items:[],rod:null,gnd:null}))}))),i:0,res:[]};return render()}
+ if(b.id=='home')return home();
+ if(b.id=='reset'&&confirm('Reset all saved scores?')){ST={};save('snc1w:stats',ST);tot();home()}};
+function svgPt(svg,e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())}
+function edit(e,right){const svg=e.target.closest&&e.target.closest('svg.ep');if(!svg||!S||S.done)return;const q=S.queue[S.i];if(!q||q.type!='draw')return;e.preventDefault();
+ const n=+svg.dataset.n,p=q.panels[n-1],G=p.dev=='pith'?PG:EB,I=p.dev=='pith'?pinfo(p):null,{x,y}=svgPt(svg,e),onR=p.rod&&segD(x,y,p.rod.x,p.rod.y,p.rod.ex,p.rod.ey)<=10,onG=p.gnd&&segD(x,y,p.gnd.x,p.gnd.y,p.gnd.ex,p.gnd.ey)<=10,dropRod=()=>{p.items=p.items.filter(c=>zone(p,c)!='rod')};
+ if(right||q.tool!='charge'){if(onR){dropRod();p.rod=null}else if(onG)p.gnd=null;else if(right?!!p.rod:q.tool=='gnd')p.gnd=place(x,y,34,1,G);else{dropRod();p.rod=place(x,y,110,7,G)}}
+ else{const h=p.items.findIndex(c=>{const[a,b]=I?pos(p,c,I):[c.x,c.y];return dist(a,b,x,y)<=8});
+  if(h<0)p.items.push(I&&dist(x,y,I.cx,I.cy)<=PG.r+4?{k:'+',b:1,lx:x-I.cx,ly:y-I.cy}:{k:'+',x,y});else if(p.items[h].k=='+')p.items[h].k='-';else p.items.splice(h,1)}
+ svg.outerHTML=epanel(p,n)}
+P.addEventListener('click',e=>edit(e,false));P.addEventListener('contextmenu',e=>edit(e,true));
+document.addEventListener('keydown',e=>{if(!S||P.hidden||e.ctrlKey||e.metaKey||e.altKey)return;const q=S.queue[S.i];if(!q)return;
+ if(e.key=='Enter'){if(e.target.tagName=='BUTTON'||e.target.tagName=='SELECT')return;if(!S.done&&q.type=='sheet'&&e.target.tagName=='INPUT'){const ins=[...P.querySelectorAll('input.blank')],k=ins.indexOf(e.target);if(k<ins.length-1){e.preventDefault();ins[k+1].focus();return}}e.preventDefault();S.done?next():q.type!='mc'&&check();return}
+ if(e.target.tagName=='INPUT'||q.type!='mc'||S.done)return;const i=Math.max('1234'.indexOf(e.key),'abcd'.indexOf(e.key.toLowerCase()));if(i>=0&&i<q.o.length)answerMC(i)});
+
+/* ---------- electroscope walkthrough ---------- */
+let SV={m:'contact',q:'-',i:0};
+function steps(m,q){const o=q=='-'?'+':'-',N=q=='-'?'negative':'positive',ON=q=='-'?'positive':'negative',RN=q=='-'?'ebonite rod':'acetate rod',s0={cap:'Start: the electroscope is neutral. It has equal + and − charges, so the leaves hang straight down.'};
+ const near={rod:'near',rq:q,rn:RN,ball:o,leaves:q,spread:1,cap:q=='-'?'Bring the ebonite rod (−, rubbed with fur) NEAR the ball. Do not touch. It repels electrons down into the leaves. The ball becomes +, the leaves become −, so the leaves spread.':'Bring the acetate rod (+, rubbed with silk) NEAR the ball. Do not touch. It attracts electrons up into the ball. The ball becomes −, the leaves become +, so the leaves spread.'};
+ if(m=='contact')return[s0,near,{rod:'touch',rq:q,rn:RN,ball:q,leaves:q,spread:1,cap:q=='-'?'Touch the ball with the ebonite rod. Extra electrons flow from the rod onto the electroscope. Ball and leaves are all −, so the leaves repel.':'Touch the ball with the acetate rod. Electrons flow from the electroscope onto the rod. Ball and leaves are all +, so the leaves repel.'},
+  {ball:q,leaves:q,spread:1,cap:`Take the rod away. The electroscope keeps the charge. It is now <b>${N}</b>, the SAME charge as the rod. The leaves stay apart.`}];
+ if(m=='induction')return[s0,near,{cap:'Move the rod away. The electrons spread back out evenly, so the electroscope is <b>neutral</b> again and the leaves fall. Induction alone is temporary.'}];
+ return[s0,near,{rod:'near',rq:q,rn:RN,finger:1,ball:o,cap:q=='-'?'Keep the rod near and touch the ball with your finger (the ground). Electrons pushed by the rod escape through your finger into the ground. The leaves fall.':'Keep the rod near and touch the ball with your finger (the ground). Electrons are pulled up from the ground through your finger and cancel the + on the leaves. The leaves fall.'},
+  {rod:'near',rq:q,rn:RN,ball:o,cap:'Remove your finger FIRST, while the rod is still near. Now no electrons can get in or out.'},
+  {ball:o,leaves:o,spread:1,bn:2,ln:1,cap:`Now remove the rod. The leftover charge spreads over the ball, rod and leaves. The electroscope is <b>${ON}</b>, the OPPOSITE charge to the rod. The leaves spread.`}]}
+function scopeView(){const st=steps(SV.m,SV.q);SV.i=Math.max(0,Math.min(SV.i,st.length-1));const s=st[SV.i],SUM={contact:'Contact gives the SAME charge as the rod.',induction:'Induction alone leaves no charge. It is temporary.',ground:'Induction + grounding gives the OPPOSITE charge. Remove the ground first, then the rod.'};
+ $('#scopev').innerHTML=`<div class="card"><h2>How an electroscope gets charged</h2><p class="sub">This is the diagram question on the test. Pick a method and a rod, then step through it.</p>
+ <div class="seg">${[['contact','Contact'],['induction','Induction'],['ground','Induction + grounding']].map(([k,l])=>`<button class="chip ${SV.m==k?'on':''}" data-m="${k}">${l}</button>`).join('')}</div>
+ <div class="seg">${[['-','Ebonite rod (−)'],['+','Acetate rod (+)']].map(([k,l])=>`<button class="chip ${SV.q==k?'on':''}" data-q="${k}">${l}</button>`).join('')}</div>
+ <div class="fig">${scope(s)}</div><p class="cap"><b>Step ${SV.i+1} of ${st.length}.</b> ${s.cap}</p>
+ <div class="row"><button class="btn ghost" id="sp" ${SV.i?'':'disabled'}>Back</button><button class="btn" id="sn" ${SV.i<st.length-1?'':'disabled'}>Next step</button></div><p class="key">${SUM[SV.m]}</p></div>
+ <div class="card"><h2>Parts of a metal leaf electroscope</h2><div class="parts"><div class="fig">${scope({nums:1})}</div><ol>${METAL.map(([n,d])=>`<li><b>${n}.</b> ${d}</li>`).join('')}</ol></div></div>
+ <div class="card"><h2>Parts of a pith ball electroscope</h2><div class="parts"><div class="fig">${pithSVG(1)}</div><ol>${PITH.map(([n,d])=>`<li><b>${n}.</b> ${d}</li>`).join('')}</ol></div><p>Contact: the ball takes the rod's charge, then gets pushed away. Near a charged rod, the near side of a neutral ball gets the opposite charge, so it is pulled in.</p></div>`}
+$('#scopev').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){SV.m=b.dataset.m;SV.i=0}else if(b.dataset.q){SV.q=b.dataset.q;SV.i=0}else if(b.id=='sp')SV.i--;else if(b.id=='sn')SV.i++;else return;scopeView()};
+
+/* ---------- learn: tiny steps. Read the rule -> fill in its key words -> use it once. A recap from memory ends each lesson. ---------- */
+/* [[right|wrong|wrong]] marks a blank: the first word is the answer. */
+const triSVG=()=>`<svg class="cc" viewBox="0 0 220 150" width="200" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M110 10L210 140H10Z"/><path d="M52 86H168M110 86V140"/><text x="110" y="60" style="font-size:28px">V</text><text x="76" y="115" style="font-size:26px">I</text><text x="144" y="115" style="font-size:26px">R</text></svg>`;
+const LESSONS=[
+{t:'Charges & the law of charges',r:[
+ {h:'Only electrons move',x:'When objects get charged, only [[electrons|protons|neutrons]] move. [[Protons|Electrons|Neutrons]] stay locked in the nucleus.',k:'Protons are Planted. Electrons Escape.',q:['A rod becomes positive. What happened?',['It lost electrons','It gained protons','It gained electrons']]},
+ {h:'Negative, positive, neutral',x:'Negative = [[extra|missing|no]] electrons. Positive = [[missing|extra|no]] electrons. Neutral = [[equal|no|extra]] + and −.',k:'Neutral does not mean empty. It means balanced.',q:['A balloon has more electrons than protons. It is:',['negative','positive','neutral']]},
+ {h:'The law of electric charges',x:'Opposite charges [[attract|repel|cancel]]. Like charges [[repel|attract|stick]]. Charged objects [[attract|repel|ignore]] neutral objects.',k:'Opposites attract, likes repel, neutral gets pulled in.',q:['Two negatively charged balloons are held close together. They:',['repel','attract','do nothing']]},
+ {h:'Static vs current',x:'Static electricity is charge that [[stays|flows|vanishes]] on a surface. Current electricity is charge that [[flows|stays|sparks]] around a closed circuit.',k:'Static stays. Current flows.',q:['Charge that builds up on a rubbed balloon is:',['static electricity','current electricity','a closed circuit']]}]},
+{t:'Charging methods',r:[
+ {h:'Friction',x:'Rub two different materials: electrons move to the one that holds them [[more tightly|less tightly|the same]]. That one becomes [[negative|positive|neutral]].',k:'Lower on the series takes the electrons.',q:['Ebonite rubbed with fur becomes negative. The fur becomes:',['positive','negative','neutral']]},
+ {h:'Contact',f:()=>scope({rod:'touch',rq:'-',rn:'ebonite rod',ball:'-',leaves:'-',spread:1}),x:'Contact: touch the object with a charged rod. It gets the [[same|opposite|no]] charge as the rod.',k:'Contact Copies.',q:['An acetate rod (+) touches a neutral electroscope. The electroscope becomes:',['positive','negative','neutral']]},
+ {h:'Induction (no grounding)',f:()=>scope({rod:'near',rq:'-',rn:'ebonite rod',ball:'+',leaves:'-',spread:1}),x:'Hold the rod [[near|touching|under]] the object. The near side gets the [[opposite|same|no]] charge. Take the rod away and it is [[neutral|charged|positive]] again.',k:'The rod pulls opposite charge close and pushes the same charge far away.',q:['A negative rod is held near a neutral electroscope. The leaves:',['spread, because electrons are pushed down into them','stay down','spread, because protons move into them']]},
+ {h:'Induction with grounding',f:()=>scope({rod:'near',rq:'-',rn:'ebonite rod',finger:1,ball:'+'}),x:'Rod near → touch the ball with your finger → remove the [[finger|rod|leaves]] first → then remove the rod. The result is the [[opposite|same|no]] charge to the rod.',k:'Induction Inverts. Finger off First.',q:['You use induction with grounding and an ebonite (−) rod. The electroscope ends up:',['positive','negative','neutral']]},
+ {h:'Which way electrons go when grounding',x:'Negative rod near + finger: electrons flow [[out to the ground|in from the ground|into the rod]]. Positive rod near + finger: electrons flow [[in from the ground|out to the ground|into the rod]].',k:'A negative rod pushes electrons away. A positive rod pulls them in.',q:['An acetate rod (+) is near and your finger is on the ball. Electrons move:',['from the ground into the electroscope','from the electroscope into the ground','from the rod into the electroscope']]}]},
+{t:'The electroscope',r:[
+ {h:'Parts, top to bottom',f:()=>scope({nums:1}),x:'1 metal [[ball|leaves|flask]], 2 insulating [[stopper|ball|rod]], 3 metal [[rod|stopper|thread]], 4 glass [[flask|ball|stopper]], 5 metal [[leaves|ball|rod]].',k:'Big Stoppers Rarely Leak: Ball, Stopper, Rod, Leaves (inside a Flask).',q:['Which part MUST be an insulator?',['the stopper','the leaves','the ball']]},
+ {h:'What each part does',x:'The stopper is an [[insulator|conductor|magnet]], so charge cannot leak away. The flask protects the leaves from [[air drafts|charge|light]]. The leaves spread because like charges [[repel|attract|cancel]].',k:'The Stopper Stops leaks.',q:['Why do the leaves spread apart?',['Both leaves have the same charge, so they repel','The leaves become magnetic','Each leaf has the opposite charge']]},
+ {h:'Checking an unknown charge',x:'Charge the electroscope first, then bring the rod near. Leaves spread MORE → [[same|opposite|no]] charge. Leaves FALL → [[opposite|same|more]] charge.',k:'Spread more = Same.',q:["A negative electroscope's leaves spread further when a rod comes near. The rod is:",['negative','positive','neutral']]},
+ {h:'Pith ball electroscope',f:()=>pithSVG(1),x:'Parts: support stand, insulating [[thread|wire|rod]], and a pith ball coated in [[metal paint or graphite|plastic|glue]] so charge can move over it.',q:['Why is the thread an insulator?',["So charge can't leak into the stand",'So the ball spins','So it conducts better']]},
+ {h:'What a pith ball does',x:'A charged rod comes near: the ball is [[attracted|repelled|unaffected]]. It touches, takes the rod\'s charge, then is [[repelled|attracted|stuck]].',k:'Attract, touch, repel.',q:['After touching a negative rod, the pith ball is:',['negative and pushed away','positive and stuck to the rod','neutral']]}]},
+{t:'The electrostatic series',r:[
+ {h:'Which end gets which charge',f:()=>serFig(1),x:'The top holds electrons [[loosely|tightly|not at all]] and becomes [[+|−|neutral]]. The bottom holds electrons [[tightly|loosely|not at all]] and becomes [[−|+|neutral]].',k:'Top gives, bottom takes.',q:['Wood is rubbed with glass. Which becomes negative?',['the wood','the glass','neither']]},
+ {h:'Ebonite and acetate',x:'Ebonite rubbed with fur → ebonite [[−|+|neutral]]. Acetate rubbed with silk → acetate [[+|−|neutral]].',k:'Ebonite Eats Electrons. Acetate gives them away.',q:['An ebonite rod is rubbed with wool. The wool becomes:',['positive','negative','neutral']]},
+ {h:'How much charge',x:'The farther apart two materials are on the series, the [[more|less|same]] charge they build up.',q:['Which pair builds up the most charge?',['human skin and ebonite','silk and cotton','wood and amber']]}]},
+{t:'Conductors, discharging & static in real life',r:[
+ {h:'Conductors and insulators',x:'Conductors let electrons [[move|stop|multiply]]: metals, graphite, salt water, your body. Insulators [[hold|release|create]] electrons: rubber, plastic, glass, dry wood.',q:['Which is a conductor?',['graphite','rubber','glass']]},
+ {h:'Discharging and grounding',x:'Discharging removes extra charge so an object becomes [[neutral|negative|positive]]. Grounding connects it to the [[Earth|rod|battery]].',k:'The Earth is a giant charge sponge.',q:['Why are static shocks worse in winter?',["Dry air doesn't carry charge away",'Cold air makes more electrons','Snow is charged']]},
+ {h:'Where charge goes',x:'On an insulator, charge [[stays where it was put|spreads everywhere|disappears]]. On a conductor, it [[spreads over the whole surface|stays in one spot|disappears]].',q:['You rub one end of a plastic rod. The charge:',['stays on the rubbed end','spreads over the whole rod','flows into your hand']]},
+ {h:'Static in real life',x:'A lightning rod is a [[grounded|charged|plastic]] metal rod that gives lightning a safe path. A precipitator makes charged smoke stick to [[oppositely charged|neutral|same-charged]] plates. In spray painting, charged paint is [[attracted to|repelled by|ignored by]] the car.',q:['Fuel trucks are grounded before pumping to:',['stop a spark from lighting the fumes','pump faster','charge the fuel']]},
+ {h:'More everyday static',x:'Photocopiers and laser printers: toner sticks to the [[charged|wet|hot]] parts of a drum. Dust sticks to a screen because the [[charged|cold|wet]] screen attracts it.',q:['Dust sticks to a TV screen because:',['the charged screen attracts neutral dust','dust is magnetic','the screen is sticky']]}]},
+{t:'V, I, R, charge and energy',r:[
+ {h:'Potential difference (voltage)',x:'Voltage is the energy per unit of [[charge|time|resistance]]. Variable [[V|E|I]], unit volt (V), measured with a [[voltmeter|ammeter|ohmmeter]].',q:['A measure of the energy per unit of charge between two points is called:',['voltage','current','resistance']]},
+ {h:'Current',x:'Current is the [[rate|amount|resistance]] that charge flows. Variable [[I|C|A]], unit ampere (A), measured with an [[ammeter|voltmeter|ohmmeter]].',k:'I is for Intensity (from French: intensité).',q:['The variable for current is:',['I','A','C']]},
+ {h:'Resistance',x:'Resistance is how much a material [[opposes|speeds up|stores]] current. Variable [[R|Ω|O]], unit ohm ([[Ω|R|A]]), measured with an ohmmeter.',k:'R is the variable. Ω is the unit.',q:["Which makes a wire's resistance bigger?",['making it longer','making it thicker','cooling it']]},
+ {h:'Connecting meters',f:()=>`<div class="row">${symSVG(SYM[5][1])}${symSVG(SYM[6][1])}</div>`,x:'An ammeter goes in [[series|parallel|either]] (in the line). A voltmeter goes in [[parallel|series|either]] (across the part).',k:'Ammeter IN the line. Voltmeter ACROSS, like a bridge.',q:["To measure a bulb's voltage, the voltmeter goes:",['across the bulb, in parallel','in line with the bulb, in series','anywhere in the circuit']]},
+ {h:'Charge and energy',x:'Charge Q is measured in [[coulombs (C)|joules (J)|amperes (A)]]. Energy E is measured in [[joules (J)|coulombs (C)|volts (V)]]. I = Q ÷ [[t|V|E]] and V = E ÷ [[Q|t|I]].',k:'1 A = 1 C each second. 1 V = 1 J per coulomb.',q:['A 9 V battery gives each coulomb of charge:',['9 J of energy','9 C of charge','9 A of current']]}]},
+{t:'Series & parallel circuits',r:[
+ {h:'Series',f:()=>circuit('series'),x:'A series circuit has [[one|more than one|no]] path. Current is the [[same|split|zero]] everywhere. Voltage is [[split|the same|doubled]] between the loads. Resistances [[add|cancel|divide]].',k:'Series Shares Voltage.',q:['Three identical bulbs are in series with 12.0 V. The voltage across each is:',['4.00 V','12.0 V','36.0 V']]},
+ {h:'Parallel',f:()=>circuit('parallel'),x:'A parallel circuit has [[more than one|one|no]] path. Voltage is the [[same|split|zero]] across every branch. Current is [[split|the same|zero]] between branches. Total resistance is [[less|more|the same]] than the smallest branch.',k:'Parallel Shares Current.',q:['Three bulbs in parallel each draw 0.50 A. The total current is:',['1.5 A','0.50 A','0.17 A']]},
+ {h:'Bulbs burning out and adding bulbs',x:'One bulb burns out: in series all the others go [[out|brighter|on]]; in parallel the others stay [[on|off|dim]]. Adding bulbs in series makes them [[dimmer|brighter|the same]].',q:['Homes are wired in parallel because:',['each device works on its own','it uses less wire','it makes the lights dimmer']]},
+ {h:'Cells',x:'Cells in series: their voltages [[add|stay the same|cancel]]. Cells in parallel: same voltage, but they last [[longer|shorter|the same]]. For long-lasting bulbs: cells in [[parallel|series|either]], bulbs in series.',q:['Two 1.5 V cells in series give:',['3.0 V','1.5 V','0.75 V']]},
+ {h:'Reading a circuit diagram',f:()=>docCircuit(),x:'A switch in the main line controls [[every load|one branch|nothing]]. A fuse on one branch only affects [[that branch|every load|the voltmeter]].',q:['In this circuit the fuse burns out. The motor:',['keeps running','stops','speeds up']]}]},
+{t:"Ohm's law & GRASP",r:[
+ {h:"Ohm's law",f:()=>triSVG(),x:'V = [[I × R|I ÷ R|R ÷ I]]. Cover what you want: I = V ÷ [[R|I|V]] and R = V ÷ [[I|R|V]].',k:'V on top. I × R on the bottom.',q:['A 10.0 Ω resistor has 2.00 A through it. Its voltage is:',['20.0 V','5.00 V','0.200 V']]},
+ {h:'GRASP',x:'G = [[Given|Guess|Graph]], R = [[Required|Result|Rate]], A = [[Analysis (the formula)|Answer|Amps]], S = Solution with units, P = [[Paraphrase (a sentence)|Proof|Power]].',q:['In GRASP, which step is the formula?',['Analysis','Given','Paraphrase']]},
+ {h:'Significant digits',x:'Round your answer to the [[fewest|most|average]] number of significant digits in the given values.',q:['Given 25.0 Ω and 10.00 A, the answer should have how many significant digits?',['3','4','2']]},
+ {h:'Solving a circuit table',x:'Series table: copy [[I|V|R]] into every row, then add V and R. Parallel table: copy [[V|I|R]] into every row, then add I. Every row: V = I × R.',q:['In a parallel table, V₁ = 12.0 V. V₂ is:',['12.0 V','6.00 V','0 V']]}]},
+{t:'Energy sources',r:[
+ {h:'Renewable vs non-renewable',x:'Renewable: hydro, [[wind|coal|uranium]], solar, biomass, geothermal. Non-renewable: coal, oil, natural gas, [[uranium|wind|sunlight]].',q:['Which is non-renewable?',['uranium','wind','moving water']]},
+ {h:'Fossil fuels and CO₂',x:'Burning [[fossil fuels|uranium|wind]] (coal, oil, natural gas) releases CO₂, a [[greenhouse gas|radioactive gas|fuel]] that traps heat.',k:'Fossil fuels Burn → CO₂.',q:['Which station releases CO₂ while it runs?',['natural gas','nuclear','wind']]},
+ {h:'Nuclear fission',x:'A neutron hits a [[uranium-235|uranium-238|carbon]] nucleus. It [[splits|melts|burns]] (fission), releasing heat and 2 or 3 neutrons, which cause a [[chain reaction|greenhouse gas|current]].',k:'235 splits, 238 sits.',q:['Why does nuclear make almost no CO₂?',['Nothing is burned','Uranium absorbs CO₂','It runs on wind']]},
+ {h:'U-235 vs U-238',x:'Both have [[92|235|146]] protons. U-235 has 143 neutrons; U-238 has [[146|143|92]]. Most natural uranium is [[U-238|U-235|half and half]].',q:['U-235 and U-238 have different numbers of:',['neutrons','protons','electrons']]},
+ {h:'Generating stations and MW',x:'Most stations spin a [[turbine|battery|fuse]] connected to a [[generator|ammeter|resistor]]. 1 MW = [[1 000 000|1000|100]] W.',k:'Mega = Million.',q:['Which makes electricity with NO turbine?',['solar panels','a hydro dam','a nuclear station']]},
+ {h:'Ontario',x:"Ontario's biggest source is [[nuclear|coal|wind]], then hydro. Nuclear's big downside is [[radioactive waste|CO₂|noise]].",q:['Ontario stopped burning coal mainly to cut:',['CO₂ and air pollution','nuclear waste','electricity use']]}]}];
+const LV=$('#learn');let LP=load('snc1w:learn')||{},L=null;
+const lparts=x=>x.split(/\[\[(.*?)\]\]/),lfull=x=>lparts(x).map((p,i)=>i%2?`<b class="kw">${p.split('|')[0]}</b>`:p).join(''),lblanks=x=>lparts(x).filter((_,i)=>i%2);
+const DAY=864e5,GAPS=[1,3,7,14],lp=i=>{const v=LP[i];return v==null?null:typeof v=='number'?{b:v,t:0,n:1}:v},due=i=>{const v=lp(i);return!!v&&Date.now()-v.t>=GAPS[Math.min(v.n-1,3)]*DAY};
+const lrule=()=>L.mix?LESSONS[L.mix[L.ri][0]].r[L.mix[L.ri][1]]:L.st=='recap'?LESSONS[L.li].r[L.rq[L.ri]]:LESSONS[L.li].r[L.ri];
+function lHome(){L=null;const dueL=LESSONS.map((_,i)=>i).filter(due),doneN=LESSONS.filter((_,i)=>lp(i)).length;
+ LV.innerHTML=`<div class="card"><h2>Learn it fast</h2><p>About 3 minutes per lesson. For each rule: <b>read it</b> → <b>fill in the key words</b> → <b>answer one question</b>. Each lesson ends with a recap from memory.</p>
+ ${dueL.length?`<div class="due">Review today: ${dueL.map(i=>`Lesson ${i+1}`).join(', ')}. Redoing a lesson when it is due is what makes it stick.</div>`:''}
+ <div class="row mt"><button class="btn${doneN?'':' ghost'}" id="lmix">Quick review · 2 min</button><span class="sub">${doneN?`Mixed recap from the ${doneN} lesson${doneN>1?'s':''} you've done`:'Mixed recap from every lesson'}</span></div></div>
+ ${LESSONS.map((l,i)=>{const v=lp(i);return`<button class="lesson" data-l="${i}"><span class="ln">${i+1}</span><span class="lt">${l.t}<small>${l.r.length} rules${v?` · best ${v.b}%`:''}</small></span>${due(i)?'<span class="duep">Review due</span>':''}<span class="lgo">${v?'Again':'Start'} →</span></button>`}).join('')}`}
+function lMix(){const done=LESSONS.map((_,i)=>i).filter(i=>lp(i)),from=done.length?done:LESSONS.map((_,i)=>i),pairs=[];from.forEach(li=>LESSONS[li].r.forEach((_,ri)=>pairs.push([li,ri])));
+ L={mix:shuf(pairs).slice(0,8),ri:0,st:'recap',bi:0,right:0,tot:0,miss:false};lRender()}
+function lStart(i){L={li:i,ri:0,st:'see',bi:0,right:0,tot:0,miss:false};lRender()}
+function lRender(){if(L.st=='end')return lEnd();const les=L.mix?{t:'Quick review'}:LESSONS[L.li];
+ const rec=L.st=='recap',r=lrule(),n=L.mix?L.mix.length:rec?L.rq.length:les.r.length,fig=r.f?`<div class="fig">${r.f()}</div>`:'';
+ let body;
+ if(L.st=='see')body=`<h2>${r.h}</h2>${fig}<p class="rule">${lfull(r.x)}</p>${r.k?`<div class="hook">Memory hook: ${r.k}</div>`:''}<div class="row mt"><button class="btn" id="lnext">Got it → fill it in (Enter)</button></div>`;
+ else if(L.st=='use'){const[qq,oo]=r.q;L.ord=L.ord||shuf(oo.map((_,i)=>i));body=`<p class="q">${qq}</p><div class="opts">${L.ord.map((oi,k)=>`<button class="opt" data-u="${oi}"><span class="k">${k+1}</span><span>${oo[oi]}</span></button>`).join('')}</div><div id="lfb"></div>`}
+ else{const B=lblanks(r.x);let j=0;const txt=lparts(r.x).map((p,i)=>{if(i%2==0)return p;const k=j++;return k<L.bi?`<b class="kw ok">${p.split('|')[0]}</b>`:`<span class="slot${k==L.bi?' on':''}">?</span>`}).join('');
+  L.opts=L.opts||shuf(B[L.bi].split('|'));body=`<h2>${r.h}</h2>${fig}<p class="rule">${txt}</p><p class="sub">Pick the missing word (keys 1–3):</p><div class="chips">${L.opts.map((o,i)=>`<button class="chip big" data-o="${o}">${i+1}. ${o}</button>`).join('')}</div>`}
+ const step=L.st=='see'?0:L.st=='use'?2:1;
+ LV.innerHTML=`<div class="card"><div class="qtop"><span>${les.t}${rec?' · recap from memory':''}</span><span>${L.ri+1} / ${n}</span></div><div class="bar"><i style="width:${(L.ri+(rec?0:step/3))/n*100}%"></i></div>${body}</div><button class="lnk" id="lquit">Back to lessons</button>`}
+function lPick(o,btn){const rec=L.st=='recap',r=lrule(),B=lblanks(r.x),ans=B[L.bi].split('|')[0];
+ if(o!==ans){btn.classList.add('bad');btn.disabled=true;L.miss=true;return}
+ L.tot++;if(!L.miss)L.right++;L.miss=false;L.bi++;L.opts=null;
+ if(L.bi<B.length)return lRender();
+ L.bi=0;if(rec){L.ri++;if(L.ri>=(L.mix||L.rq).length)L.st='end'}else L.st='use';lRender()}
+function lUse(oi){const les=LESSONS[L.li],r=les.r[L.ri],ok=oi===0;if(L.done)return;L.done=true;L.tot++;if(ok)L.right++;
+ LV.querySelectorAll('.opt').forEach(b=>{const v=+b.dataset.u;if(v===0)b.classList.add('ok');else if(v===oi)b.classList.add('bad')});
+ $('#lfb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Correct':'Not quite'}</b><p>${lfull(r.x)}</p>${r.k?`<div class="hook">Memory hook: ${r.k}</div>`:''}</div><div class="row mt"><button class="btn" id="lnext">${L.ri+1<les.r.length?'Next rule':'Recap from memory'} (Enter)</button></div>`}
+function lNext(){const les=LESSONS[L.li];if(L.st=='see'){L.st='fill';return lRender()}
+ if(L.st=='use'&&L.done){L.done=false;L.ord=null;L.ri++;if(L.ri<les.r.length){L.st='see'}else{L.st='recap';L.ri=0;L.rq=shuf(les.r.map((_,i)=>i))}lRender()}}
+function lEnd(){const p=Math.round(L.right/Math.max(1,L.tot)*100),i=L.li;
+ if(L.mix){LV.innerHTML=`<div class="card"><h2>Quick review: ${p}%</h2><p>${L.right} of ${L.tot} key words right from memory.</p><div class="row mt"><button class="btn" id="lmix">Another quick review</button><button class="lnk" id="lquit">All lessons</button></div></div>`;L=null;return}
+ const v=lp(i);LP[i]={b:Math.max(v?v.b:0,p),t:Date.now(),n:p>=80?(v?v.n:0)+1:1};save('snc1w:learn',LP);
+ LV.innerHTML=`<div class="card"><h2>${LESSONS[i].t}: ${p}%</h2><p>${L.right} of ${L.tot} right on the first try.</p><p class="sub">${p<80?'Do it once more now. The second time is where it sticks.':`Nice. It will say Review due in ${GAPS[Math.min(LP[i].n-1,3)]} day${GAPS[Math.min(LP[i].n-1,3)]>1?'s':''}. Do it again then so it stays.`}</p><div class="row mt">${i+1<LESSONS.length?`<button class="btn" data-l="${i+1}">Next lesson →</button>`:''}<button class="btn ghost" data-l="${i}">Repeat</button><button class="lnk" id="lquit">All lessons</button></div></div>`;L=null}
+LV.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.l!=null)return lStart(+d.l);if(b.id=='lquit')return lHome();if(b.id=='lmix')return lMix();if(!L)return;
+ if(d.o!=null)return lPick(d.o,b);if(d.u!=null)return lUse(+d.u);if(b.id=='lnext')return lNext()};
+document.addEventListener('keydown',e=>{if(LV.hidden||!L||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key=='Enter'){e.preventDefault();return lNext()}
+ const k='123'.indexOf(e.key);if(k<0)return;
+ if(L.st=='use'&&!L.done){const b=LV.querySelectorAll('.opt')[k];if(b)lUse(+b.dataset.u)}
+ else if(L.st=='fill'||L.st=='recap'){const b=LV.querySelectorAll('.chip.big')[k];if(b&&!b.disabled)lPick(b.dataset.o,b)}});
+
+/* ---------- notes ---------- */
+$('#notes').innerHTML=`
+<div class="card"><h2>Charges</h2><ul><li><b>Protons</b> are +. They are stuck in the nucleus and never move.</li><li><b>Electrons</b> are −. Only electrons move from object to object.</li><li><b>Neutral</b> = equal + and −. <b>Negative</b> = extra electrons. <b>Positive</b> = missing electrons.</li></ul><p><b>Law of electric charges:</b> opposites attract. Likes repel. Charged objects attract neutral objects.</p></div>
+<div class="card"><h2>Four ways to charge</h2><div class="tw"><table class="nt"><tr><th>Method</th><th>What you do</th><th>Result</th></tr><tr><td>Friction</td><td>Rub two different materials</td><td>One gets +, the other −. Use the electrostatic series.</td></tr><tr><td>Contact</td><td>Touch with a charged rod</td><td><b>Same</b> charge as the rod</td></tr><tr><td>Induction</td><td>Hold the rod near. No touching.</td><td>Charges separate. Temporary.</td></tr><tr><td>Induction + grounding</td><td>Rod near → touch with finger → remove finger → remove rod</td><td><b>Opposite</b> charge to the rod. Permanent.</td></tr></table></div><p><b>Ebonite</b> rubbed with cat fur or wool becomes <b>negative</b>. <b>Acetate</b> rubbed with silk or cotton becomes <b>positive</b>.</p><p class="sub">Step through each one on the Electroscope tab.</p></div>
+<div class="card"><h2>Checking the charge on an electroscope</h2><p>Give the electroscope a known charge first. Then bring the unknown rod near.</p><ul><li>Leaves spread <b>further</b> → the rod has the <b>same</b> charge.</li><li>Leaves <b>fall</b> → the rod has the <b>opposite</b> charge, or is neutral.</li></ul><p class="sub">Only extra spreading (repulsion) proves the charge for sure.</p></div>
+<div class="card"><h2>Electrostatic series</h2>${serFig()}<ul><li>Higher on the list loses electrons → becomes +.</li><li>Lower on the list gains electrons → becomes −.</li><li>Farther apart → more charge.</li></ul><p class="sub">Your test gives you its own series. Always use that one.</p></div>
+<div class="card"><h2>Conductors, insulators, discharging</h2><p><b>Conductors</b> let electrons move: metals (copper, aluminium, silver), graphite, salt water, your body, the Earth.</p><p><b>Insulators</b> hold electrons in place: rubber, plastic, glass, dry wood, silk, wool, dry air.</p><p><b>Discharging</b> removes extra charge: grounding (a path to Earth), humid air, sparks, lightning rods.</p></div>
+<div class="card"><h2>Static in real life</h2><ul><li>Lightning, and lightning rods that ground it safely</li><li>Photocopiers and laser printers: toner sticks to a charged drum</li><li>Electrostatic precipitators clean smokestack exhaust</li><li>Electrostatic spray painting of cars</li><li>Fuel trucks ground themselves before pumping</li><li>Anti-static wrist straps, dryer sheets, static cling, dust on screens</li></ul></div>
+<div class="card"><h2>V, I and R</h2><div class="tw"><table class="nt"><tr><th></th><th>Potential difference</th><th>Current</th><th>Resistance</th></tr><tr><td>Means</td><td>Energy per charge</td><td>Rate charge flows</td><td>Opposition to current</td></tr><tr><td>Variable</td><td>V</td><td>I</td><td>R</td></tr><tr><td>Unit</td><td>volt (V)</td><td>ampere (A)</td><td>ohm (Ω)</td></tr><tr><td>Measured with</td><td>voltmeter</td><td>ammeter</td><td>ohmmeter</td></tr><tr><td>Connect it</td><td>in parallel</td><td>in series</td><td>across the part, power off</td></tr></table></div><p class="sub">More resistance: longer, thinner or hotter wire, or a poorer conductor. Circuit parts: source, wires, load, switch.</p></div>
+<div class="card"><h2>Charge, current and energy</h2><p class="big">I = Q ÷ t &nbsp;·&nbsp; V = E ÷ Q</p><ul><li><b>Charge</b> Q is measured in coulombs (C).</li><li><b>Energy</b> E is measured in joules (J).</li><li>1 A = 1 C of charge passing every second.</li><li>1 V = 1 J of energy for every coulomb. A 9 V battery gives each coulomb 9 J.</li></ul></div>
+<div class="card"><h2>Series vs parallel</h2><div class="tw"><table class="nt"><tr><th></th><th>Series</th><th>Parallel</th></tr><tr><td>Paths</td><td>One</td><td>More than one</td></tr><tr><td>Current</td><td>Same everywhere</td><td>I<sub>T</sub> = I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub></td></tr><tr><td>Voltage</td><td>V<sub>T</sub> = V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub></td><td>Same across every branch</td></tr><tr><td>Resistance</td><td>R<sub>T</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub></td><td>R<sub>T</sub> = V<sub>T</sub> ÷ I<sub>T</sub>, less than the smallest</td></tr><tr><td>One bulb burns out</td><td>All go out</td><td>Others stay on</td></tr><tr><td>Add more bulbs</td><td>All get dimmer</td><td>Same brightness, battery drains faster</td></tr><tr><td>Cells</td><td>Voltages add</td><td>Same voltage, lasts longer</td></tr></table></div></div>
+<div class="card"><h2>Ohm's law and GRASP</h2><p class="big">V = I × R &nbsp;·&nbsp; I = V ÷ R &nbsp;·&nbsp; R = V ÷ I</p><p>From the review: a 25.0 Ω bulb uses 10.00 A. Find the voltage.</p>${grasp('R = 25.0 Ω, I = 10.00 A','V = ?','V = I × R','V = (10.00 A)(25.0 Ω) = 250 V','The voltage of the light bulb is 250 V.')}<p class="sub">Significant digits: round to the fewest in the givens. 25.0 has 3, so the answer has 3.</p></div>
+<div class="card"><h2>Energy sources</h2><ul><li><b>Non-renewable:</b> coal, oil, natural gas, uranium. <b>Renewable:</b> hydro, wind, solar, biomass, geothermal.</li><li><b>Fossil fuels</b> (coal, oil, natural gas) are burned and release <b>CO<sub>2</sub></b>, a greenhouse gas that traps heat and adds to climate change. Ontario closed its last coal plant in 2014.</li><li><b>Nuclear:</b> a uranium-235 nucleus splits (fission) when hit by a neutron. It releases heat and 2 or 3 more neutrons, which split more atoms (a chain reaction).</li><li>Most natural uranium is U-238; less than 1% is U-235. Both have 92 protons; U-235 has 143 neutrons and U-238 has 146.</li><li>Nuclear makes almost no CO<sub>2</sub>, but its radioactive waste must be stored safely for a very long time. Nuclear is Ontario's biggest source, then hydro.</li><li>Most stations spin a <b>turbine</b> connected to a <b>generator</b> (steam, water or wind). Solar panels need no turbine.</li><li>Energy is measured in joules (J). Stations are rated in megawatts: 1 MW = 1 000 000 W = 1 000 000 J every second.</li></ul></div>
+<div class="card"><h2>Circuit symbols</h2><div class="syms">${SYM.map(s=>`<div>${symSVG(s[1])}<span>${s[0]}</span></div>`).join('')}</div></div>
+<div class="card"><h2>The circuit from the review</h2><div class="fig">${docCircuit()}</div><p>Voltmeter across a variable source. Two bulbs in parallel, both controlled by one switch. A fuse in series with bulb 1. A motor in series with bulb 2, with an ammeter measuring the current into the motor.</p></div>`;
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));['learn','practice','scopev','notes'].forEach(id=>$('#'+id).hidden=id!==b.dataset.v);if(b.dataset.v=='scopev')scopeView();if(b.dataset.v=='learn'&&!L)lHome();scrollTo(0,0)});
+tot();home();lHome();
+</script>
+</body>
+</html>
