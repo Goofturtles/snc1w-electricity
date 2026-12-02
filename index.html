@@ -112,6 +112,9 @@ svg.epa{max-width:190px}
 .duep{background:var(--badb);color:var(--bad);font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
 .lesson{flex-wrap:wrap}.lt{min-width:150px}.btn.sm{padding:7px 14px;font-size:14px}
 .resume{border-color:var(--acc)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}.four svg{max-width:100%}
+.symrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.symrow div{display:flex;flex-direction:column;align-items:center;font-size:14px;gap:2px}.symrow svg{width:130px}
+@media (max-width:600px){.four{grid-template-columns:1fr 1fr}}
 .lgo{color:var(--acc);font-weight:600;font-size:14px;white-space:nowrap}
 .rule{font-size:19px;line-height:1.65}.kw{color:var(--acc)}.kw.ok{color:var(--ok)}
 .slot{display:inline-block;min-width:64px;border-bottom:2px solid var(--line);text-align:center;color:var(--mute);line-height:1.4}.slot.on{border-color:var(--acc);color:var(--acc)}
@@ -128,6 +131,132 @@ input.blank.wide{width:170px}input.blank:focus{outline:none;border-bottom-color:
 .msg2{font-size:14px;margin-top:6px;padding:6px 10px;border-radius:6px;background:var(--bg)}.msg2.ok b{color:var(--ok)}
 @media (max-width:600px){.wsb{grid-template-columns:1fr}}
 @media (max-width:600px){.parts{grid-template-columns:1fr}.opts.grid{grid-template-columns:1fr}.tr{grid-template-columns:1fr 70px 70px}.q{font-size:17px}}
+/* ===== Brilliant-style theme (reference: Brilliant iOS lesson, feedback and lesson-complete screens on Mobbin) ===== */
+:root{--bg:#ffffff;--bg2:#f4f5f7;--card:#ffffff;--ink:#16171a;--mute:#66686f;--line:#e4e5ea;--acc:#3b5bdb;--acc2:#eef2ff;--ok:#15803d;--okb:#e8f8ee;--bad:#d93f45;--badb:#fdecee;--pur:#6d4cf0;--purb:#f1edff;--grn:#29b866;--btn:#24252a;--btnt:#ffffff;--btnsh:#000000;--pos:#d6393f;--neg:#3150d4}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1013;--bg2:#17181c;--card:#17181c;--ink:#ececee;--mute:#a0a2aa;--line:#2c2e35;--acc:#93a6ff;--acc2:#1e2440;--ok:#4fd08a;--okb:#132a1d;--bad:#ff7b72;--badb:#361b1b;--pur:#a996ff;--purb:#231d3e;--grn:#34c776;--btn:#f1f2f4;--btnt:#111216;--btnsh:#8e9097;--pos:#ff7b72;--neg:#93a6ff}}
+body{background:var(--bg)}
+h1{font-weight:800;letter-spacing:-.02em}h2{font-weight:800;letter-spacing:-.01em}
+.card{border-radius:18px}
+nav{background:var(--bg2);border:0;border-radius:14px;padding:5px}
+nav button{font-weight:600;border-radius:10px}
+nav button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.btn{background:var(--btn);color:var(--btnt);border-radius:14px;padding:13px 22px;font-weight:700;font-size:16px;box-shadow:0 4px 0 var(--btnsh);transition:transform .08s,box-shadow .08s;position:relative}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--btnsh)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.sm{padding:8px 16px;font-size:14px;border-radius:12px;box-shadow:0 3px 0 var(--btnsh)}.btn.ghost.sm{box-shadow:0 3px 0 var(--line)}
+.btn.wide{display:block;width:100%;margin-top:16px}
+.btn.go{background:var(--grn);color:#fff;box-shadow:0 4px 0 #1b8a4b}.btn.no{background:var(--bad);color:#fff;box-shadow:0 4px 0 #a4282d}
+.bar{height:10px;border-radius:99px}.bar i{background:var(--grn);border-radius:99px}
+.opt{border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:13px 16px;font-weight:500;transition:transform .08s,border-color .15s}
+.opt:hover:not(:disabled){border-color:#c9cbd3}.opt:active:not(:disabled){transform:translateY(2px)}
+.opt.ok{border-color:var(--grn);background:var(--okb)}.opt.bad{border-color:var(--bad);background:var(--badb)}.opt:disabled{cursor:default;color:var(--ink)}
+.opt .k{width:26px;height:26px;border-radius:8px;background:var(--bg2);display:grid;place-items:center;font-size:13px;flex:none}
+.fb{border-radius:14px}
+.chip{border-width:2px;font-weight:600}
+/* learn: home */
+.hero{background:var(--card);border:2px solid var(--pur);border-bottom-width:5px;border-radius:22px;padding:22px 20px 18px;margin-bottom:14px;text-align:center}
+.hero .tag{display:inline-block;color:var(--pur);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.hero h2{font-size:25px;margin:0 0 4px;line-height:1.25}.hero .lnk{margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;margin-bottom:22px}
+.stats>div,.qr{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.stats b{font-size:24px;font-weight:800;line-height:1.2}.stats b small{font-size:14px;color:var(--mute);font-weight:600}.stats span{font-size:13px;color:var(--mute)}
+.qr{font:inherit;color:var(--ink);cursor:pointer;border-bottom-width:4px;background:var(--purb);border-color:transparent}.qr b{font-size:16px;color:var(--pur)}
+.qr:active{transform:translateY(2px)}
+.path{list-style:none;margin:0;padding:0;position:relative}
+.path:before{content:'';position:absolute;left:21px;top:24px;bottom:24px;width:3px;background:var(--line);border-radius:2px}
+.pn{position:relative;display:flex;align-items:center;gap:14px;padding:9px 0;flex-wrap:wrap}
+.dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--card);border:3px solid var(--line);z-index:1;flex:none;color:var(--mute)}
+.pn.done .dot{background:var(--grn);border-color:var(--grn);color:#fff}
+.pn.prog .dot{border-color:var(--pur);color:var(--pur);box-shadow:0 0 0 5px var(--purb)}
+.pc2{flex:1;min-width:150px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.35}.pc2 b{font-size:16px}.pc2 small{color:var(--mute);font-size:14px}
+.duep{background:var(--badb);color:var(--bad);font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-top:4px}
+/* learn: player */
+.player{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 20px 20px}
+.lp-top{display:flex;align-items:center;gap:12px}
+.lp-x{width:36px;height:36px;border-radius:50%;border:0;background:var(--bg2);font-size:15px;cursor:pointer;color:var(--ink);flex:none}
+.lp-bar{flex:1;height:12px;background:var(--bg2);border-radius:99px;overflow:hidden}.lp-bar i{display:block;height:100%;background:var(--grn);border-radius:99px;transition:width .6s cubic-bezier(.3,1.25,.5,1)}
+.lp-n{font-size:13px;color:var(--mute);font-weight:700;min-width:34px;text-align:right}
+.lp-sub{font-size:13px;color:var(--mute);margin:12px 0 0}
+.kick{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pur);margin-top:14px}
+.lh{font-size:26px;font-weight:800;letter-spacing:-.015em;line-height:1.25;margin:4px 0 14px}.lh.sm{font-size:21px;line-height:1.35}
+.player .fig{margin:6px 0 16px;display:block;text-align:center}.fig .scene{width:100%}
+.rule{font-size:19px;line-height:1.7;margin:0}
+.kw{color:var(--acc)}.kw.ok{color:var(--ok)}.kw.pop{display:inline-block;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.slot{display:inline-block;min-width:68px;height:1.45em;vertical-align:-.3em;border:2px dashed var(--line);border-radius:8px;text-align:center;color:var(--mute);line-height:1.3;font-weight:700}
+.slot.on{border-color:var(--acc);color:var(--acc);background:var(--acc2)}
+.hook{background:var(--purb);border-radius:14px;padding:12px 14px;margin-top:16px;font-weight:600;line-height:1.45}
+.hook span{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pur);margin-bottom:2px}
+.toks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tok{font:inherit;font-weight:700;font-size:17px;color:var(--acc);background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:10px 16px;cursor:pointer;display:flex;align-items:center;gap:9px;transition:transform .08s}
+.tok small{font-size:12px;color:var(--mute);font-weight:700}
+.tok:active:not(:disabled){transform:translateY(2px)}.tok.bad{border-color:var(--bad);color:var(--bad);background:var(--badb);animation:shake .35s}.tok:disabled{cursor:default}
+.lp-foot{margin-top:18px}
+.sheet{border-radius:18px;padding:16px 16px 18px;animation:up .35s cubic-bezier(.2,1,.3,1)}.sheet.ok{background:var(--okb)}.sheet.bad{background:var(--badb)}.sheet p{margin:8px 0 0;line-height:1.55}
+.sh-h{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800}.sheet.ok .sh-h{color:var(--ok)}.sheet.bad .sh-h{color:var(--bad)}
+.sh-i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px}.sheet.ok .sh-i{background:var(--grn)}.sheet.bad .sh-i{background:var(--bad)}
+.done{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 20px 22px}
+.done h2{font-size:30px;margin:12px 0 4px}.badge svg{width:88px;height:88px;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.dstats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 6px}
+.dstats div{border:2px solid var(--line);border-radius:18px;padding:18px 8px}.dstats .g{background:var(--okb);border-color:transparent}.dstats .pu{background:var(--purb);border-color:transparent}
+.dstats b{font-size:32px;font-weight:800;display:block;line-height:1.2}.dstats span{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--mute)}
+.row.c{justify-content:center;margin-top:12px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes up{from{transform:translateY(16px);opacity:0}}
+@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+/* animated scenes */
+.scene{width:100%;text-align:left}
+.sc-stage{background:var(--bg2);border-radius:18px;padding:6px;display:flex;justify-content:center}
+.scn{width:100%;max-width:360px;height:auto;color:var(--ink);overflow:hidden}
+.scn *{transform-box:view-box}
+.scn.na *{transition:none!important}
+.scn .flask{fill:var(--card);fill-opacity:.55;stroke:currentColor;stroke-opacity:.3;stroke-width:2}
+.scn .stop{fill:var(--stop)}.scn .metal{stroke:var(--metal)}.scn .thread{stroke:currentColor;stroke-opacity:.6;stroke-width:1.5}
+.scn .leaf{stroke:var(--leaf);stroke-width:5;stroke-linecap:round}
+.scn .ballc{fill:var(--metal-l);stroke:var(--metal);stroke-width:2.5}
+.scn .rodr{fill:var(--rod)}.scn .skin{fill:var(--skin)}
+.scn text{font:800 14px Inter,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.scn .pp circle{fill:#ffe5e5;stroke:var(--pos);stroke-width:1.5}.scn .pp text{fill:var(--pos)}
+.scn .e circle{fill:#e6ecff;stroke:var(--neg);stroke-width:1.5;transition:filter .3s}.scn .e.mv circle{filter:drop-shadow(0 0 5px var(--neg))}.scn .e text{fill:var(--neg)}
+.scn .rq{fill:var(--pos);font-size:16px}.scn .lbl{font-size:12px;font-weight:600;fill:var(--mute)}
+.scn .lf,.scn .rodg,.scn .fing,.scn .sw{transition:transform .9s cubic-bezier(.5,0,.2,1),opacity .5s}
+.scn .lf{transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+.sc-cap{min-height:4.8em;font-size:16px;line-height:1.55;margin:12px 2px 10px}
+.sc-ctl{display:flex;align-items:center;gap:10px}
+.sc-b{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:22px;line-height:1;color:var(--ink);cursor:pointer;flex:none}.sc-b:disabled{opacity:.35;cursor:default}
+.sc-dots{display:flex;gap:6px;flex:1;justify-content:center;align-items:center}.sc-dots span{width:8px;height:8px;border-radius:99px;background:var(--line);transition:all .3s}.sc-dots span.on{background:var(--pur);width:22px}
+.sc-play{font:inherit;font-weight:700;font-size:14px;border:0;background:var(--purb);color:var(--pur);border-radius:99px;padding:9px 14px;cursor:pointer;white-space:nowrap}
+.sc-key{font-size:13px;color:var(--mute);margin-top:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sc-key .kp,.sc-key .ke{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font-weight:800;font-size:13px}
+.sc-key .kp{background:#ffe5e5;color:var(--pos);border:1.5px solid var(--pos)}.sc-key .ke{background:#e6ecff;color:var(--neg);border:1.5px solid var(--neg);margin-left:8px}
+.drawit{margin-top:14px}.drawit .kick{margin:0 0 8px}
+@media (prefers-color-scheme:dark){.scn .pp circle{fill:#3a1d1f}.scn .e circle{fill:#1c2448}.sc-key .kp{background:#3a1d1f}.sc-key .ke{background:#1c2448}}
+@media (max-width:600px){.lh{font-size:23px}.rule{font-size:18px}.stats{grid-template-columns:1fr 1fr}.stats .qr{grid-column:1/-1}.player{padding:14px 14px 18px}}
+@media (prefers-reduced-motion:reduce){.scn *,.lp-bar i,.sheet,.kw.pop,.badge svg{transition:none!important;animation:none!important}}
+
+/* focus mode + path tiles (Brilliant lesson and course screens) */
+body.focus header,body.focus nav{display:none}
+body.focus .wrap{padding-top:10px}
+.player{min-height:calc(100vh - 28px);display:flex;flex-direction:column}
+.lp-top{position:sticky;top:0;z-index:3;background:var(--card);padding:8px 0}
+.lp-foot{position:sticky;bottom:0;z-index:3;margin-top:auto;padding:16px 0 2px;background:linear-gradient(to top,var(--card) 78%,rgba(0,0,0,0))}
+.lp-foot .btn{margin-top:0}.lp-foot .sheet{margin-top:0}
+.btn:disabled{opacity:1;background:var(--bg2);color:var(--mute);box-shadow:0 4px 0 var(--line);cursor:default}
+.opt.sel{border-color:var(--acc);background:var(--acc2)}.opt.sel .k{background:var(--acc);color:#fff}
+.opt.ok,.opt.sel.ok{border-color:var(--grn);background:var(--okb)}.opt.ok .k{background:var(--grn);color:#fff}
+.opt.bad,.opt.sel.bad{border-color:var(--bad);background:var(--badb)}.opt.bad .k{background:var(--bad);color:#fff}
+.path:before{left:28px;top:30px;bottom:30px}
+.pn{display:flex;align-items:center;gap:14px;padding:10px 12px;margin:0 -12px;border-radius:18px;cursor:pointer;flex-wrap:nowrap;transition:background .15s}
+.pn:hover,.pn:focus-visible{background:var(--bg2);outline:none}
+.ico{position:relative;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;flex:none;z-index:1;color:var(--ink)}
+.ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico i{position:absolute;bottom:-7px;right:-7px;min-width:22px;height:22px;padding:0 4px;border-radius:99px;background:var(--card);border:2px solid var(--line);font:800 11px Inter,system-ui,sans-serif;display:grid;place-items:center;font-style:normal;color:var(--mute)}
+.pn.done .ico{background:var(--grn);border-color:#1f9a55;color:#fff}.pn.done .ico i{background:var(--grn);color:#fff;border-color:var(--bg)}
+.pn.prog .ico{background:var(--purb);border-color:var(--pur);color:var(--pur)}.pn.prog .ico i{color:var(--pur);border-color:var(--pur)}
+.pc2 .rs{font-size:13px;padding:2px 0;margin-top:2px}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}.pill.due{background:var(--badb);color:var(--bad)}.pill.prog{background:var(--purb);color:var(--pur)}.pill.done{background:var(--okb);color:var(--ok)}
+.chev{font-size:24px;color:var(--mute);flex:none;line-height:1}
+.ico.big{width:76px;height:76px;border-radius:24px;margin:2px auto 12px;background:var(--purb);border-color:var(--pur);color:var(--pur)}.ico.big svg{width:36px;height:36px}
+@media (max-width:600px){.pill{display:none}.pn{gap:12px}}
 </style>
 </head>
 <body>
@@ -211,11 +340,12 @@ function epanel(p,n,cls='ep'){let s=`<svg class="${cls}" data-n="${n}" viewBox="
  s+=`<circle cx="120" cy="62" r="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M120 92V150" stroke="currentColor" stroke-width="2"/><path d="M85 150H155" stroke="currentColor" stroke-width="4"/>`;
  if(show)[[87,-1],[153,1]].forEach(([x,d])=>s+=`<line x1="${x}" y1="152" x2="${x+d*62*Math.sin(a)}" y2="${152+62*Math.cos(a)}" stroke="currentColor" stroke-width="2"/>`);
  return s+p.items.map(c=>chg(c.x,c.y,c.k)).join('')+'</svg>'}
-function drawQ(){const dev=Math.random()<.5?'leaf':'pith',method=pick(['contact','ground']),[rod,rub,rq]=pick(RODS),s=rq=='-'?-1:1,named=Math.random()<.6;
- const ex=dev=='pith'?(method=='contact'?[{rod:'none',gnd:0,net:0},{rod:'near',gnd:0,sep:[-s,s]},{rod:'touch',gnd:0,net:s},{rod:'none',gnd:0,net:s}]
+const exFor=(dev,m,s)=>dev=='pith'?(m=='contact'?[{rod:'none',gnd:0,net:0},{rod:'near',gnd:0,sep:[-s,s]},{rod:'touch',gnd:0,net:s},{rod:'none',gnd:0,net:s}]
    :[{rod:'none',gnd:0,net:0},{rod:'near',gnd:0,sep:[-s,s]},{rod:'near',gnd:1,sep:[-s,0]},{rod:'none',gnd:0,net:-s}])
-  :(method=='contact'?[{rod:'none',gnd:0,ball:0,leaves:0},{rod:'near',gnd:0,ball:-s,leaves:s},{rod:'touch',gnd:0,ball:s,leaves:s},{rod:'none',gnd:0,ball:s,leaves:s}]
+  :(m=='contact'?[{rod:'none',gnd:0,ball:0,leaves:0},{rod:'near',gnd:0,ball:-s,leaves:s},{rod:'touch',gnd:0,ball:s,leaves:s},{rod:'none',gnd:0,ball:s,leaves:s}]
    :[{rod:'none',gnd:0,ball:0,leaves:0},{rod:'near',gnd:0,ball:-s,leaves:s},{rod:'near',gnd:1,ball:-s,leaves:0},{rod:'none',gnd:0,ball:-s,leaves:-s}]);
+function drawQ(){const dev=Math.random()<.5?'leaf':'pith',method=pick(['contact','ground']),[rod,rub,rq]=pick(RODS),s=rq=='-'?-1:1,named=Math.random()<.6;
+ const ex=exFor(dev,method,s);
  return{type:'draw',dev,method,rod,rub,rq,s,named,ex,tool:'charge',panels:ex.map(()=>({dev,items:[],rod:null,gnd:null})),
   q:`Use the diagrams below to show how ${dev=='pith'?'a pith ball electroscope':'an electroscope'} is charged by <b>${method=='contact'?'contact':'induction (grounding)'}</b> using ${named?`an <b>${rod}</b> rod rubbed with ${rub}`:`a <b>${rq=='-'?'negatively':'positively'}</b> charged rod`}.`}}
 function drawHTML(q){return`<div class="rodq"><span><b>Click</b> = + &nbsp;·&nbsp; click a + = − &nbsp;·&nbsp; click a − = erase</span><span><b>Right-click</b> = rod &nbsp;·&nbsp; right-click again = ground (finger) &nbsp;·&nbsp; right-click a rod or ground = remove</span></div>
@@ -685,7 +815,7 @@ document.addEventListener('keydown',e=>{if(!S||P.hidden||e.ctrlKey||e.metaKey||e
  if(e.target.tagName=='INPUT'||q.type!='mc'||S.done)return;const i=Math.max('1234'.indexOf(e.key),'abcd'.indexOf(e.key.toLowerCase()));if(i>=0&&i<q.o.length)answerMC(i)});
 
 /* ---------- electroscope walkthrough ---------- */
-let SV={m:'contact',q:'-',i:0};
+let SV={dev:'leaf',m:'contact',q:'-'};
 function steps(m,q){const o=q=='-'?'+':'-',N=q=='-'?'negative':'positive',ON=q=='-'?'positive':'negative',RN=q=='-'?'ebonite rod':'acetate rod',s0={cap:'Start: the electroscope is neutral. It has equal + and − charges, so the leaves hang straight down.'};
  const near={rod:'near',rq:q,rn:RN,ball:o,leaves:q,spread:1,cap:q=='-'?'Bring the ebonite rod (−, rubbed with fur) NEAR the ball. Do not touch. It repels electrons down into the leaves. The ball becomes +, the leaves become −, so the leaves spread.':'Bring the acetate rod (+, rubbed with silk) NEAR the ball. Do not touch. It attracts electrons up into the ball. The ball becomes −, the leaves become +, so the leaves spread.'};
  if(m=='contact')return[s0,near,{rod:'touch',rq:q,rn:RN,ball:q,leaves:q,spread:1,cap:q=='-'?'Touch the ball with the ebonite rod. Extra electrons flow from the rod onto the electroscope. Ball and leaves are all −, so the leaves repel.':'Touch the ball with the acetate rod. Electrons flow from the electroscope onto the rod. Ball and leaves are all +, so the leaves repel.'},
@@ -694,15 +824,94 @@ function steps(m,q){const o=q=='-'?'+':'-',N=q=='-'?'negative':'positive',ON=q==
  return[s0,near,{rod:'near',rq:q,rn:RN,finger:1,ball:o,cap:q=='-'?'Keep the rod near and touch the ball with your finger (the ground). Electrons pushed by the rod escape through your finger into the ground. The leaves fall.':'Keep the rod near and touch the ball with your finger (the ground). Electrons are pulled up from the ground through your finger and cancel the + on the leaves. The leaves fall.'},
   {rod:'near',rq:q,rn:RN,ball:o,cap:'Remove your finger FIRST, while the rod is still near. Now no electrons can get in or out.'},
   {ball:o,leaves:o,spread:1,bn:2,ln:1,cap:`Now remove the rod. The leftover charge spreads over the ball, rod and leaves. The electroscope is <b>${ON}</b>, the OPPOSITE charge to the rod. The leaves spread.`}]}
-function scopeView(){const st=steps(SV.m,SV.q);SV.i=Math.max(0,Math.min(SV.i,st.length-1));const s=st[SV.i],SUM={contact:'Contact gives the SAME charge as the rod.',induction:'Induction alone leaves no charge. It is temporary.',ground:'Induction + grounding gives the OPPOSITE charge. Remove the ground first, then the rod.'};
- $('#scopev').innerHTML=`<div class="card"><h2>How an electroscope gets charged</h2><p class="sub">This is the diagram question on the test. Pick a method and a rod, then step through it.</p>
- <div class="seg">${[['contact','Contact'],['induction','Induction'],['ground','Induction + grounding']].map(([k,l])=>`<button class="chip ${SV.m==k?'on':''}" data-m="${k}">${l}</button>`).join('')}</div>
- <div class="seg">${[['-','Ebonite rod (−)'],['+','Acetate rod (+)']].map(([k,l])=>`<button class="chip ${SV.q==k?'on':''}" data-q="${k}">${l}</button>`).join('')}</div>
- <div class="fig">${scope(s)}</div><p class="cap"><b>Step ${SV.i+1} of ${st.length}.</b> ${s.cap}</p>
- <div class="row"><button class="btn ghost" id="sp" ${SV.i?'':'disabled'}>Back</button><button class="btn" id="sn" ${SV.i<st.length-1?'':'disabled'}>Next step</button></div><p class="key">${SUM[SV.m]}</p></div>
+function scopeView(){const SUM={contact:'Contact gives the SAME charge as the rod.',induction:'Induction alone leaves no charge. It is temporary.',ground:'Induction + grounding gives the OPPOSITE charge. Remove the ground first, then the rod.'},
+ seg=(k,o)=>`<div class="seg">${o.map(([v,l])=>`<button class="chip ${SV[k]==v?'on':''}" data-${k}="${v}">${l}</button>`).join('')}</div>`;
+ $('#scopev').innerHTML=`<div class="card"><h2>Watch the charges move</h2><p class="sub">Protons (+) never move. Electrons (−) do. Pick a setup, then press play or step through it.</p>
+ ${seg('dev',[['leaf','Metal leaf'],['pith','Pith ball']])}${seg('m',[['contact','Contact'],['induction','Induction'],['ground','Induction + grounding']])}${seg('q',[['-','Ebonite rod (−)'],['+','Acetate rod (+)']])}
+ ${sceneHTML(SV.dev,SV.m,SV.q,1)}<p class="key">${SUM[SV.m]}</p></div>
  <div class="card"><h2>Parts of a metal leaf electroscope</h2><div class="parts"><div class="fig">${scope({nums:1})}</div><ol>${METAL.map(([n,d])=>`<li><b>${n}.</b> ${d}</li>`).join('')}</ol></div></div>
- <div class="card"><h2>Parts of a pith ball electroscope</h2><div class="parts"><div class="fig">${pithSVG(1)}</div><ol>${PITH.map(([n,d])=>`<li><b>${n}.</b> ${d}</li>`).join('')}</ol></div><p>Contact: the ball takes the rod's charge, then gets pushed away. Near a charged rod, the near side of a neutral ball gets the opposite charge, so it is pulled in.</p></div>`}
-$('#scopev').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){SV.m=b.dataset.m;SV.i=0}else if(b.dataset.q){SV.q=b.dataset.q;SV.i=0}else if(b.id=='sp')SV.i--;else if(b.id=='sn')SV.i++;else return;scopeView()};
+ <div class="card"><h2>Parts of a pith ball electroscope</h2><div class="parts"><div class="fig">${pithSVG(1)}</div><ol>${PITH.map(([n,d])=>`<li><b>${n}.</b> ${d}</li>`).join('')}</ol></div></div>`;mountScenes($('#scopev'))}
+$('#scopev').onclick=e=>{const b=e.target.closest('button');if(!b||b.closest('.scene'))return;const d=b.dataset;if(d.dev)SV.dev=d.dev;else if(d.m)SV.m=d.m;else if(d.q)SV.q=d.q;else return;scopeView()};
+
+/* ---------- animated scenes: every proton (+) stays put, each electron (−) is a dot that moves ---------- */
+const deg=Math.PI/180;
+const pr=(x,y)=>`<g class="pp" transform="translate(${x} ${y})"><circle r="8"/><text>+</text></g>`;
+const elDots=n=>Array.from({length:n},(_,i)=>`<g class="e"><circle r="8"/><text>−</text></g>`).join('');
+const scRod=(q,y)=>`<g class="rodg" style="transform:translate(-200px,0)"><rect x="-140" y="${y-10}" width="140" height="20" rx="10" class="rodr"/>${q=='+'?[28,52,76,100].map(d=>`<text class="rq" x="${-d}" y="${y}">+</text>`).join(''):''}<text class="lbl" x="-12" y="${y-22}" style="text-anchor:end">${q=='-'?'ebonite (−)':'acetate (+)'}</text></g>`;
+const scFing=y=>`<g class="fing" style="opacity:0;transform:translate(340px,0)"><rect x="0" y="${y-10}" width="160" height="20" rx="10" class="skin"/><text class="lbl" x="66" y="${y+28}">finger → ground</text></g>`;
+function initLoc(c){const o=[];['ball','L','R','N','F','rod','gnd'].forEach(k=>{for(let j=0;j<(c[k]||0);j++)o.push(k)});return o}
+function reassign(prev,c){const loc=prev.slice(),have={};loc.forEach(l=>have[l]=(have[l]||0)+1);const mv=[],need=[];
+ Object.keys({...have,...c}).forEach(k=>{let d=(have[k]||0)-(c[k]||0);if(d>0){for(let i=loc.length-1;i>=0&&d>0;i--)if(loc[i]==k){mv.push(i);d--}}else if(d<0)need.push([k,-d])});
+ need.forEach(([k,d])=>{while(d-->0&&mv.length)loc[mv.shift()]=k});return loc}
+/* metal leaf electroscope: 8 protons (ball 4, leaves 2 + 2) */
+const ES={rodEnd:{off:-200,near:94,touch:122},
+ svg:(q,n)=>`<svg class="scn" viewBox="0 0 320 300" role="img" aria-label="Animated metal leaf electroscope">
+ <path d="M140 110V132Q66 150 66 216V292H254V216Q254 150 180 132V110" class="flask"/><rect x="136" y="108" width="48" height="26" rx="4" class="stop"/>
+ <line x1="160" y1="104" x2="160" y2="222" class="metal" stroke-width="5"/><line x1="136" y1="222" x2="184" y2="222" class="metal" stroke-width="5" stroke-linecap="round"/>
+ <g class="lf" data-s="L" style="transform-origin:142px 224px"><line x1="142" y1="224" x2="142" y2="288" class="leaf"/>${pr(142,246)}${pr(142,268)}</g>
+ <g class="lf" data-s="R" style="transform-origin:178px 224px"><line x1="178" y1="224" x2="178" y2="288" class="leaf"/>${pr(178,246)}${pr(178,268)}</g>
+ <circle cx="160" cy="70" r="36" class="ballc"/>${[[149,59],[171,59],[149,81],[171,81]].map(([x,y])=>pr(x,y)).join('')}
+ ${scRod(q,70)}${scFing(70)}${elDots(n)}</svg>`,
+ states(m,q){const neg=q=='-',X=neg?{rod:4}:{gnd:4},S0={ball:4,L:2,R:2,...X},nr=neg?{ball:2,L:3,R:3,rod:4}:{ball:6,L:1,R:1,gnd:4};let a;
+  if(m=='contact'){const t=neg?{ball:4,L:3,R:3,rod:2}:{ball:4,L:1,R:1,rod:2,gnd:4};a=[[S0,'off'],[nr,'near'],[t,'touch'],[t,'off']]}
+  else if(m=='induction')a=[[S0,'off'],[nr,'near'],[S0,'off']];
+  else{const g=neg?{ball:2,L:2,R:2,rod:4,gnd:2}:{ball:6,L:2,R:2,gnd:2};a=[[S0,'off'],[nr,'near'],[g,'near',1],[g,'near'],[neg?{ball:4,L:1,R:1,rod:4,gnd:2}:{ball:4,L:3,R:3,gnd:2},'off']]}
+  const caps=steps(m,q).map(s=>s.cap);return a.map(([c,rod,f],i)=>({c,rod,finger:!!f,cap:caps[i]}))},
+ ang:c=>[c.L!=2?26:0,c.R!=2?26:0],
+ update(svg,st){svg.querySelector('.rodg').style.transform=`translate(${this.rodEnd[st.rod]}px,0)`;const f=svg.querySelector('.fing');f.style.transform=`translate(${st.finger?196:340}px,0)`;f.style.opacity=st.finger?1:0;
+  const[aL,aR]=this.ang(st.c);svg.querySelector('[data-s=L]').style.transform=`rotate(${aL}deg)`;svg.querySelector('[data-s=R]').style.transform=`rotate(${-aR}deg)`},
+ slot(l,k,st){const[aL,aR]=this.ang(st.c),D=[18,38,56,28][k%4];
+  if(l=='ball'){const A=[-150,-30,90,-90,150,30][k%6]*deg;return[160+24*Math.cos(A),70+24*Math.sin(A)]}
+  if(l=='L'){const a=aL*deg;return[142-D*Math.sin(a)-12*Math.cos(a),224+D*Math.cos(a)-12*Math.sin(a)]}
+  if(l=='R'){const a=aR*deg;return[178+D*Math.sin(a)+12*Math.cos(a),224+D*Math.cos(a)-12*Math.sin(a)]}
+  if(l=='rod')return[this.rodEnd[st.rod]-[16,40,64,88][k%4],70];return[370,70]},
+ route(f,t,a,b){const H={L:[142,226],R:[178,226]},SB=[160,220],ST=[160,106],BL=[126,70],BR=[194,70],FE=[330,70],lf=x=>x=='L'||x=='R',p=[a];
+  if(lf(f)&&lf(t))p.push(H[f],SB,H[t]);else{if(lf(f))p.push(H[f],SB,ST);if(f=='rod')p.push(BL);if(f=='gnd')p.push(FE,BR);if(lf(t))p.push(ST,SB,H[t]);if(t=='rod')p.push(BL);if(t=='gnd')p.push(BR,FE)}
+  p.push(b);return p}};
+/* pith ball: 4 protons, hangs from a stand and swings */
+const PS={
+ svg:(q,n)=>`<svg class="scn" viewBox="0 0 320 300" role="img" aria-label="Animated pith ball electroscope">
+ <path d="M296 22V286M262 288H318M196 22H298" class="metal" stroke-width="5" stroke-linecap="round" fill="none"/>
+ ${scFing(140)}${scRod(q,140)}
+ <g class="sw" style="transform-origin:200px 22px"><line x1="200" y1="22" x2="200" y2="110" class="thread"/><circle cx="200" cy="140" r="30" class="ballc"/>${[[191,131],[209,131],[191,149],[209,149]].map(([x,y])=>pr(x,y)).join('')}</g>
+ ${elDots(n)}</svg>`,
+ states(m,q){const neg=q=='-',X=neg?{rod:4}:{gnd:4},S0={N:2,F:2,...X},nr=neg?{N:0,F:4,rod:4}:{N:4,F:0,gnd:4},P=neg?'negative':'positive',O=neg?'positive':'negative',R=neg?'ebonite rod (−)':'acetate rod (+)';
+  const start={c:S0,rod:'off',sw:0,cap:'Start: the pith ball is neutral, with equal + and −, so it hangs straight down.'},
+   near={c:nr,rod:'near',sw:-14,cap:neg?`Bring the ${R} near. It pushes the ball's electrons to the far side, so the near side is +. The ball is pulled toward the rod.`:`Bring the ${R} near. It pulls the ball's electrons to the near side, so the ball is pulled toward the rod.`};
+  if(m=='contact'){const t=neg?{N:3,F:3,rod:2}:{N:1,F:1,rod:2,gnd:4},rp=neg?{N:2,F:4,rod:2}:{N:2,F:0,rod:2,gnd:4};
+   return[start,near,{c:t,rod:'touch',sw:-10,cap:neg?'The ball touches the rod. Extra electrons jump from the rod onto the ball.':"The ball touches the rod. Some of the ball's electrons jump onto the rod."},
+    {c:rp,rod:'near',sw:20,cap:`Now the ball is ${P}, like the rod. Like charges repel, so the ball is pushed away.`},
+    {c:t,rod:'off',sw:0,cap:`Take the rod away. The ball stays <b>${P}</b>: the SAME charge as the rod. Its protons never moved.`}]}
+  if(m=='induction')return[start,near,{c:S0,rod:'off',sw:0,cap:'Take the rod away. The electrons spread back out, so the ball is neutral and hangs straight again. Induction alone is temporary.'}];
+  const g=neg?{N:0,F:2,rod:4,gnd:2}:{N:4,F:2,gnd:2};
+  return[start,near,{c:g,rod:'near',sw:-14,finger:1,cap:neg?'Keep the rod near and touch the far side with your finger. The pushed-away electrons escape through you into the ground.':'Keep the rod near and touch the far side with your finger. Electrons come up from the ground into the far side.'},
+   {c:g,rod:'near',sw:-14,cap:'Remove your finger FIRST, while the rod is still near.'},
+   {c:neg?{N:1,F:1,rod:4,gnd:2}:{N:3,F:3,gnd:2},rod:'off',sw:0,cap:`Now take the rod away. The ball is <b>${O}</b>: the OPPOSITE charge to the rod.`}]},
+ ctr:st=>[200+118*Math.sin(st.sw*deg),22+118*Math.cos(st.sw*deg)],
+ rodEnd(st){return st.rod=='off'?-200:st.rod=='touch'?this.ctr(st)[0]-28:112},
+ update(svg,st){svg.querySelector('.rodg').style.transform=`translate(${this.rodEnd(st)}px,0)`;const f=svg.querySelector('.fing');f.style.transform=`translate(${st.finger?this.ctr(st)[0]+30:340}px,0)`;f.style.opacity=st.finger?1:0;
+  svg.querySelector('.sw').style.transform=`rotate(${-st.sw}deg)`},
+ slot(l,k,st){const[cx,cy]=this.ctr(st),N=[[-19,-10],[-19,10],[-8,-21],[-8,21],[-25,0]][k%5];
+  if(l=='N')return[cx+N[0],cy+N[1]];if(l=='F')return[cx-N[0],cy+N[1]];if(l=='rod')return[this.rodEnd(st)-[16,40,64,88][k%4],140];return[380,140]},
+ route(f,t,a,b,st){const[cx,cy]=this.ctr(st),p=[a];if(f=='rod')p.push([cx-30,cy]);if(f=='gnd')p.push([330,140],[cx+30,cy]);if(t=='rod')p.push([cx-30,cy]);if(t=='gnd')p.push([cx+30,cy],[330,140]);p.push(b);return p}};
+const sceneHTML=(dev,m,q,auto)=>`<div class="scene" data-dev="${dev}" data-m="${m}" data-q="${q}"${auto?' data-auto="1"':''}></div>`;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function scApply(el,instant){instant=instant||RM;const s=el._s,st=s.st[s.i],svg=el.querySelector('svg'),prev=s.loc;s.loc=prev?reassign(prev,st.c):initLoc(st.c);s.T.update(svg,st);const cnt={},pos=s.pos||[],ease='cubic-bezier(.5,0,.2,1)';
+ svg.querySelectorAll('.e').forEach((g,i)=>{const l=s.loc[i],k=cnt[l]=cnt[l]||0;cnt[l]++;const b=s.T.slot(l,k,st),f=prev?prev[i]:l,a=pos[i]||b;
+  g.getAnimations().forEach(x=>x.cancel());g.style.transform=`translate(${b[0]}px,${b[1]}px)`;g.style.opacity=l=='gnd'?0:1;
+  if(!instant&&prev&&(a[0]!=b[0]||a[1]!=b[1])){
+   if(f==l)g.animate([{transform:`translate(${a[0]}px,${a[1]}px)`},{transform:`translate(${b[0]}px,${b[1]}px)`}],{duration:900,easing:ease});
+   else{const pts=s.T.route(f,l,a,b,st),cum=[0];let len=0;for(let j=1;j<pts.length;j++){len+=Math.hypot(pts[j][0]-pts[j-1][0],pts[j][1]-pts[j-1][1]);cum.push(len)}
+    const an=g.animate(pts.map((q,j)=>({transform:`translate(${q[0]}px,${q[1]}px)`,opacity:(f=='gnd'&&j==0)||(l=='gnd'&&j==pts.length-1)?0:1,offset:len?cum[j]/len:j/(pts.length-1)})),{duration:Math.min(1900,500+len*2.6),delay:(i%5)*90,easing:'cubic-bezier(.45,0,.3,1)',fill:'backwards'});g.classList.add('mv');an.onfinish=an.oncancel=()=>g.classList.remove('mv')}}
+  pos[i]=b});s.pos=pos;
+ el.querySelector('.sc-cap').innerHTML=`<b>Step ${s.i+1} of ${s.st.length}.</b> ${st.cap}`;el.querySelectorAll('.sc-dots span').forEach((d,i)=>d.classList.toggle('on',i==s.i));
+ el.querySelector('[data-a=prev]').disabled=s.i==0;el.querySelector('[data-a=next]').disabled=s.i==s.st.length-1;el.querySelector('[data-a=play]').textContent=s.i==s.st.length-1?'↺ Replay':'▶ Play'}
+function scPlay(el){const s=el._s;clearInterval(s.tm);if(s.i>=s.st.length-1){s.i=0;scApply(el)}s.tm=setInterval(()=>{if(!el.isConnected||s.i>=s.st.length-1)return clearInterval(s.tm);s.i++;scApply(el)},3000)}
+function mountScenes(root){root.querySelectorAll('.scene:not([data-on])').forEach(el=>{el.dataset.on=1;const T=el.dataset.dev=='pith'?PS:ES,st=T.states(el.dataset.m,el.dataset.q),n=Object.values(st[0].c).reduce((a,b)=>a+b,0);
+ el.innerHTML=`<div class="sc-stage">${T.svg(el.dataset.q,n)}</div><div class="sc-cap" aria-live="polite"></div><div class="sc-ctl"><button class="sc-b" data-a="prev" aria-label="Previous step">‹</button><div class="sc-dots">${st.map(()=>'<span></span>').join('')}</div><button class="sc-b" data-a="next" aria-label="Next step">›</button><button class="sc-play" data-a="play">▶ Play</button></div><div class="sc-key"><span class="kp">+</span>proton, never moves<span class="ke">−</span>electron, moves</div>`;
+ el._s={T,st,i:0,loc:null};const svg=el.querySelector('svg');svg.classList.add('na');scApply(el,true);svg.getBoundingClientRect();requestAnimationFrame(()=>svg.classList.remove('na'));
+ el.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const s=el._s,a=b.dataset.a;clearInterval(s.tm);if(a=='prev'&&s.i>0){s.i--;scApply(el)}else if(a=='next'&&s.i<s.st.length-1){s.i++;scApply(el)}else if(a=='play')scPlay(el)};
+ if(el.dataset.auto)setTimeout(()=>el.isConnected&&scPlay(el),900)})}
 
 /* ---------- learn: tiny steps. Read the rule -> fill in its key words -> use it once. A recap from memory ends each lesson. ---------- */
 /* [[right|wrong|wrong]] marks a blank: the first word is the answer. */
@@ -715,16 +924,16 @@ const LESSONS=[
  {h:'Static vs current',x:'Static electricity is charge that [[stays|flows|vanishes]] on a surface. Current electricity is charge that [[flows|stays|sparks]] around a closed circuit.',k:'Static stays. Current flows.',q:['Charge that builds up on a rubbed balloon is:',['static electricity','current electricity','a closed circuit']]}]},
 {t:'Charging methods',r:[
  {h:'Friction',x:'Rub two different materials: electrons move to the one that holds them [[more tightly|less tightly|the same]]. That one becomes [[negative|positive|neutral]].',k:'Lower on the series takes the electrons.',q:['Ebonite rubbed with fur becomes negative. The fur becomes:',['positive','negative','neutral']]},
- {h:'Contact',f:()=>scope({rod:'touch',rq:'-',rn:'ebonite rod',ball:'-',leaves:'-',spread:1}),x:'Contact: touch the object with a charged rod. It gets the [[same|opposite|no]] charge as the rod.',k:'Contact Copies.',q:['An acetate rod (+) touches a neutral electroscope. The electroscope becomes:',['positive','negative','neutral']]},
- {h:'Induction (no grounding)',f:()=>scope({rod:'near',rq:'-',rn:'ebonite rod',ball:'+',leaves:'-',spread:1}),x:'Hold the rod [[near|touching|under]] the object. The near side gets the [[opposite|same|no]] charge. Take the rod away and it is [[neutral|charged|positive]] again.',k:'The rod pulls opposite charge close and pushes the same charge far away.',q:['A negative rod is held near a neutral electroscope. The leaves:',['spread, because electrons are pushed down into them','stay down','spread, because protons move into them']]},
- {h:'Induction with grounding',f:()=>scope({rod:'near',rq:'-',rn:'ebonite rod',finger:1,ball:'+'}),x:'Rod near → touch the ball with your finger → remove the [[finger|rod|leaves]] first → then remove the rod. The result is the [[opposite|same|no]] charge to the rod.',k:'Induction Inverts. Finger off First.',q:['You use induction with grounding and an ebonite (−) rod. The electroscope ends up:',['positive','negative','neutral']]},
+ {h:'Contact',f:s=>s?sceneHTML('leaf','contact','-',1):'',x:'Contact: touch the object with a charged rod. It gets the [[same|opposite|no]] charge as the rod.',k:'Contact Copies.',q:['An acetate rod (+) touches a neutral electroscope. The electroscope becomes:',['positive','negative','neutral']]},
+ {h:'Induction (no grounding)',f:s=>s?sceneHTML('leaf','induction','-',1):'',x:'Hold the rod [[near|touching|under]] the object. The near side gets the [[opposite|same|no]] charge. Take the rod away and it is [[neutral|charged|positive]] again.',k:'The rod pulls opposite charge close and pushes the same charge far away.',q:['A negative rod is held near a neutral electroscope. The leaves:',['spread, because electrons are pushed down into them','stay down','spread, because protons move into them']]},
+ {h:'Induction with grounding',f:s=>s?sceneHTML('leaf','ground','-',1):'',x:'Rod near → touch the ball with your finger → remove the [[finger|rod|leaves]] first → then remove the rod. The result is the [[opposite|same|no]] charge to the rod.',k:'Induction Inverts. Finger off First.',q:['You use induction with grounding and an ebonite (−) rod. The electroscope ends up:',['positive','negative','neutral']]},
  {h:'Which way electrons go when grounding',x:'Negative rod near + finger: electrons flow [[out to the ground|in from the ground|into the rod]]. Positive rod near + finger: electrons flow [[in from the ground|out to the ground|into the rod]].',k:'A negative rod pushes electrons away. A positive rod pulls them in.',q:['An acetate rod (+) is near and your finger is on the ball. Electrons move:',['from the ground into the electroscope','from the electroscope into the ground','from the rod into the electroscope']]}]},
 {t:'The electroscope',r:[
  {h:'Parts, top to bottom',f:()=>scope({nums:1}),x:'1 metal [[ball|leaves|flask]], 2 insulating [[stopper|ball|rod]], 3 metal [[rod|stopper|thread]], 4 glass [[flask|ball|stopper]], 5 metal [[leaves|ball|rod]].',k:'Big Stoppers Rarely Leak: Ball, Stopper, Rod, Leaves (inside a Flask).',q:['Which part MUST be an insulator?',['the stopper','the leaves','the ball']]},
  {h:'What each part does',x:'The stopper is an [[insulator|conductor|magnet]], so charge cannot leak away. The flask protects the leaves from [[air drafts|charge|light]]. The leaves spread because like charges [[repel|attract|cancel]].',k:'The Stopper Stops leaks.',q:['Why do the leaves spread apart?',['Both leaves have the same charge, so they repel','The leaves become magnetic','Each leaf has the opposite charge']]},
  {h:'Checking an unknown charge',x:'Charge the electroscope first, then bring the rod near. Leaves spread MORE → [[same|opposite|no]] charge. Leaves FALL → [[opposite|same|more]] charge.',k:'Spread more = Same.',q:["A negative electroscope's leaves spread further when a rod comes near. The rod is:",['negative','positive','neutral']]},
  {h:'Pith ball electroscope',f:()=>pithSVG(1),x:'Parts: support stand, insulating [[thread|wire|rod]], and a pith ball coated in [[metal paint or graphite|plastic|glue]] so charge can move over it.',q:['Why is the thread an insulator?',["So charge can't leak into the stand",'So the ball spins','So it conducts better']]},
- {h:'What a pith ball does',x:'A charged rod comes near: the ball is [[attracted|repelled|unaffected]]. It touches, takes the rod\'s charge, then is [[repelled|attracted|stuck]].',k:'Attract, touch, repel.',q:['After touching a negative rod, the pith ball is:',['negative and pushed away','positive and stuck to the rod','neutral']]}]},
+ {h:'What a pith ball does',f:s=>s?sceneHTML('pith','contact','-',1):'',x:'A charged rod comes near: the ball is [[attracted|repelled|unaffected]]. It touches, takes the rod\'s charge, then is [[repelled|attracted|stuck]].',k:'Attract, touch, repel.',q:['After touching a negative rod, the pith ball is:',['negative and pushed away','positive and stuck to the rod','neutral']]}]},
 {t:'The electrostatic series',r:[
  {h:'Which end gets which charge',f:()=>serFig(1),x:'The top holds electrons [[loosely|tightly|not at all]] and becomes [[+|−|neutral]]. The bottom holds electrons [[tightly|loosely|not at all]] and becomes [[−|+|neutral]].',k:'Top gives, bottom takes.',q:['Wood is rubbed with glass. Which becomes negative?',['the wood','the glass','neither']]},
  {h:'Ebonite and acetate',x:'Ebonite rubbed with fur → ebonite [[−|+|neutral]]. Acetate rubbed with silk → acetate [[+|−|neutral]].',k:'Ebonite Eats Electrons. Acetate gives them away.',q:['An ebonite rod is rubbed with wool. The wool becomes:',['positive','negative','neutral']]},
@@ -759,57 +968,117 @@ const LESSONS=[
  {h:'U-235 vs U-238',x:'Both have [[92|235|146]] protons. U-235 has 143 neutrons; U-238 has [[146|143|92]]. Most natural uranium is [[U-238|U-235|half and half]].',q:['U-235 and U-238 have different numbers of:',['neutrons','protons','electrons']]},
  {h:'Generating stations and MW',x:'Most stations spin a [[turbine|battery|fuse]] connected to a [[generator|ammeter|resistor]]. 1 MW = [[1 000 000|1000|100]] W.',k:'Mega = Million.',q:['Which makes electricity with NO turbine?',['solar panels','a hydro dam','a nuclear station']]},
  {h:'Ontario',x:"Ontario's biggest source is [[nuclear|coal|wind]], then hydro. Nuclear's big downside is [[radioactive waste|CO₂|noise]].",q:['Ontario stopped burning coal mainly to cut:',['CO₂ and air pollution','nuclear waste','electricity use']]}]}];
+/* every lesson has a stable id so saved progress survives reordering */
+['charges','charging','scope','series','static','vir','circuits','ohm','energy'].forEach((id,i)=>LESSONS[i].id=id);
+const four=(dev,m,s)=>`<div class="four">${exFor(dev,m,s).map((e,i)=>ansPanel(e,s,i+1,dev)).join('')}</div>`;
+const symRow=(idx,see)=>`<div class="symrow">${idx.map(i=>`<div>${symSVG(SYM[i][1])}${see?`<span>${SYM[i][0]}</span>`:''}</div>`).join('')}</div>`;
+LESSONS.push(
+{id:'diagram',t:'The #7 diagram question',r:[
+ {h:'Contact with an ebonite rod (−)',f:s=>s?sceneHTML('leaf','contact','-',1)+`<div class="drawit"><div class="kick">On the test, draw it like this</div>${four('leaf','contact',-1)}</div>`:'',x:'Diagram 1: neutral, leaves [[down|apart|gone]]. Diagram 2: rod near → ball [[+|−|neutral]], leaves −, so the leaves spread. Diagram 3: rod touches → electrons move [[onto the electroscope|off the electroscope|into the ground]]. Diagram 4: rod removed → the electroscope stays [[−|+|neutral]].',k:'Contact Copies: it ends with the same charge as the rod.',q:['After contact with an ebonite rod, the electroscope is:',['negative','positive','neutral']]},
+ {h:'Contact with an acetate rod (+)',f:s=>s?sceneHTML('leaf','contact','+',1)+`<div class="drawit"><div class="kick">On the test, draw it like this</div>${four('leaf','contact',1)}</div>`:'',x:'Diagram 2: rod near → ball [[−|+|neutral]], leaves +. Diagram 3: rod touches → electrons move [[off the electroscope onto the rod|onto the electroscope|into the ground]]. Diagram 4: rod removed → the electroscope stays [[+|−|neutral]].',k:'Positive means electrons left. Protons never move.',q:['When an acetate rod touches the ball, electrons:',['move from the electroscope to the rod','move from the rod to the electroscope','do not move']]},
+ {h:'Grounding with an ebonite rod (−)',f:s=>s?sceneHTML('leaf','ground','-',1)+`<div class="drawit"><div class="kick">On the test, draw it like this</div>${four('leaf','ground',-1)}</div>`:'',x:'Diagram 2: rod near → ball +, leaves [[−|+|neutral]]. Diagram 3: finger on the ball → electrons go [[out to the ground|in from the ground|into the rod]], so the leaves fall. Diagram 4: remove the finger, then the rod → the electroscope is [[+|−|neutral]].',k:'Induction Inverts. Finger off First.',q:['In diagram 3, why do the leaves fall?',['Their extra electrons escaped to the ground','Protons moved into the leaves','The rod touched them']]},
+ {h:'Grounding with an acetate rod (+)',f:s=>s?sceneHTML('leaf','ground','+',1)+`<div class="drawit"><div class="kick">On the test, draw it like this</div>${four('leaf','ground',1)}</div>`:'',x:'Diagram 2: rod near → ball [[−|+|neutral]], leaves +. Diagram 3: finger on the ball → electrons come [[in from the ground|out to the ground|from the rod]] and cancel the leaves. Diagram 4: remove the finger, then the rod → the electroscope is [[−|+|neutral]].',q:['Grounding with an acetate (+) rod leaves the electroscope:',['negative','positive','neutral']]},
+ {h:'The pith ball version',f:s=>s?sceneHTML('pith','contact','-',1)+`<div class="drawit"><div class="kick">On the test, draw it like this</div>${four('pith','contact',-1)}</div>`:'',x:'Rod near: the side facing the rod gets the [[opposite|same|no]] charge, so the ball is pulled in. After touching, the ball has the [[same|opposite|no]] charge as the rod and is pushed away. For grounding, touch the [[far side|near side|thread]] with your finger.',k:'Attract, touch, repel.',q:['A pith ball touched by an ebonite rod ends up:',['negative','positive','neutral']]},
+ {h:'How to draw it for marks',x:"Always show the rod's charge: ebonite [[−|+|neutral]], acetate [[+|−|neutral]]. Charged leaves are drawn [[apart|together|missing]]; neutral leaves hang down. You can draw only the extra charge, or + and − pairs where the object's sign appears [[more often|less often|equally]].",q:['Neutral leaves are drawn:',['hanging down together','spread apart','with only + signs']]}]},
+{id:'symbols',t:'Circuit symbols & drawing circuits',r:[
+ {h:'Parts of every circuit',x:'Every circuit needs an energy [[source|load|meter]], conducting [[wires|insulators|fuses]], a [[load|ground|magnet]] that uses the energy, and usually a [[switch|fuse|meter]] to control it.',q:['In a circuit, a light bulb is the:',['load','source','control']]},
+ {h:'Cells and batteries',f:s=>symRow([0,1,9],s),x:'In a cell, the long line is [[+|−|ground]] and the short thick line is [[−|+|ground]]. A battery is [[two or more cells|one cell|a resistor]]. A variable power source has an [[arrow|X|M]] through it.',q:['The long line in a cell symbol is the:',['positive (+) terminal','negative (−) terminal','switch']]},
+ {h:'Loads and switches',f:s=>symRow([2,3,7,4],s),x:'Lamp: a circle with an [[X|A|V]]. Resistor: a [[zigzag|circle|rectangle]]. Motor: a circle with an [[M|A|X]]. Open switch: a line [[lifted off|stuck to|crossing]] its contact.',q:['A circle with an M inside is a:',['motor','meter','magnet']]},
+ {h:'Meters and fuses',f:s=>symRow([5,6,8],s),x:'Ammeter: a circle with an [[A|V|M]], connected in series. Voltmeter: a circle with a [[V|A|M]], connected in parallel. Fuse: a [[rectangle with a line through it|zigzag|circle with an X]].',q:['Which meter is connected across a part, in parallel?',['the voltmeter (V)','the ammeter (A)','the fuse']]},
+ {h:'Drawing a circuit from instructions',f:()=>docCircuit(),x:'Use a ruler: straight lines with square [[corners|curves|gaps]]. A switch in the [[main line|branch|ground]] controls everything. A switch or fuse in one branch only affects [[that branch|everything|the battery]].',q:["To control just one bulb in a parallel circuit, put its switch:",["in that bulb's branch",'in the main line','next to the battery']]},
+ {h:'Designing a circuit for a job',x:'Loads that must work on their own go in [[parallel|series|either]]. For the most voltage, put the cells in [[series|parallel|either]]. For cells that last the longest, put them in [[parallel|series|either]].',q:['Two bulbs must stay on even if one burns out. Connect them in:',['parallel','series','either way']]}]},
+{id:'meters',t:'Lab test: reading meters',r:[
+ {h:'What is one small tick worth?',f:()=>meter('V',10,6.4),x:'Take two numbered marks and find the [[difference|sum|product]], then divide by the number of small [[spaces|numbers|needles]] between them.',k:'Work out one tick first, then count.',q:['On this meter the numbers go 0, 2, 4… with 10 small spaces between them. One small tick is worth:',['0.2 V','2 V','0.1 V']],qf:()=>meter('V',10,6.4)},
+ {h:'Reading the needle',f:()=>meter('V',10,6.4),x:'Start at the last number [[before|after|under]] the needle, add on the small ticks, and always write the [[unit|colour|scale]]. Look at the needle [[straight on|from the side|from below]].',q:['What does this voltmeter read?',['6.4 V','6.2 V','7.2 V']],qf:()=>meter('V',10,6.4)},
+ {h:'A different scale',f:()=>meter('A',5,2.7),x:'On a 0 to 5 A scale with 10 small spaces between the numbers, one small tick is worth [[0.1 A|1 A|0.5 A]].',q:['What does this ammeter read?',['2.7 A','2.07 A','3.3 A']],qf:()=>meter('A',5,2.7)},
+ {h:'Lab test rules',x:'Ammeter in [[series|parallel|either]], voltmeter in [[parallel|series|either]]. Write the readings on your sheet, then turn the power source [[off|up|down]]. Do not take the circuit apart or change the [[power knob|paper|meter]].',q:['After writing your readings in the lab test, you should:',['turn off the power and leave the circuit as it is','take the circuit apart','turn up the power knob']]}]});
+const LID=id=>LESSONS.find(l=>l.id==id);
+LID('static').r.push(
+ {h:'Lightning',x:'In a storm cloud, charges separate and the bottom usually becomes [[negative|positive|neutral]]. Lightning is a huge [[discharge|current in a wire|magnet]]. The safest place is inside a [[building or hard-top car|tree|open field]].',q:['Why should you not shelter under a tall tree in a storm?',['It is the easiest path for lightning to the ground','Trees are insulators','Trees attract rain']]},
+ {h:'Grounding for safety',x:'Fuel trucks are grounded so a [[spark|current|magnet]] does not ignite fumes. Anti-static wrist straps keep you [[grounded|charged|insulated]] so computer chips are not damaged. Dryer sheets reduce static [[cling|current|voltage]].',q:['An anti-static wrist strap protects computer parts by:',['keeping you grounded so no spark jumps','charging the computer','insulating your hand']]});
+LID('vir').r.push(
+ {h:'What changes resistance',x:'A wire has more resistance when it is [[longer|shorter|wider]], [[thinner|thicker|colder]] or [[hotter|colder|shinier]], or made of a poorer conductor like nichrome.',q:['Which wire has the LEAST resistance?',['short, thick copper','long, thin copper','long, thin nichrome']]},
+ {h:'Charge and energy: worked examples',x:'2.0 A flows for 30 s: Q = I × t = [[60 C|15 C|0.067 C]]. A 9.0 V battery moves 5.0 C of charge: E = V × Q = [[45 J|1.8 J|14 J]].',k:'1 A = 1 C each second. 1 V = 1 J per coulomb.',q:['24 J of energy is given to 4.0 C of charge. The voltage is:',['6.0 V','96 V','0.17 V']]});
+LID('ohm').r.push(
+ {h:'A worked GRASP example',x:'G: R = 25.0 Ω, I = 10.00 A. R: V = ? A: V = I × R. S: V = (10.00 A)(25.0 Ω) = [[250 V|2.50 V|0.400 V]]. P: the voltage of the bulb is 250 V, written to [[3|4|2]] significant digits.',q:['A 12.0 V source is across a 4.00 Ω resistor. The current is:',['3.00 A','48.0 A','0.333 A']]},
+ {h:'Series table: worked example',f:()=>circuit('series'),x:'V<sub>T</sub> = 12.0 V, R<sub>1</sub> = 10.0 Ω, R<sub>2</sub> = 20.0 Ω, R<sub>3</sub> = 30.0 Ω. R<sub>T</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> = [[60.0 Ω|5.45 Ω|6000 Ω]]. I = V<sub>T</sub> ÷ R<sub>T</sub> = [[0.200 A|5.00 A|720 A]] in every part. V<sub>1</sub> = I × R<sub>1</sub> = [[2.00 V|12.0 V|0.0200 V]].',q:['In that circuit, V<sub>3</sub> = I × R<sub>3</sub> is:',['6.00 V','2.00 V','12.0 V']]},
+ {h:'Parallel table: worked example',f:()=>circuit('parallel'),x:'V<sub>T</sub> = 12.0 V, R<sub>1</sub> = 6.00 Ω, R<sub>2</sub> = 12.0 Ω, R<sub>3</sub> = 4.00 Ω. Every branch gets [[12.0 V|4.00 V|36.0 V]]. I<sub>1</sub> = V ÷ R<sub>1</sub> = [[2.00 A|72.0 A|0.500 A]]. I<sub>T</sub> = 2.00 A + 1.00 A + 3.00 A = [[6.00 A|2.00 A|3.00 A]].',q:['In that circuit, R<sub>T</sub> = V<sub>T</sub> ÷ I<sub>T</sub> is:',['2.00 Ω','22.0 Ω','72.0 Ω']]});
+const LORDER=['charges','charging','scope','diagram','series','static','vir','symbols','circuits','ohm','meters','energy'];
+LESSONS.sort((a,b)=>LORDER.indexOf(a.id)-LORDER.indexOf(b.id));
 const LV=$('#learn');let LP=load('snc1w:learn')||{},L=null;
 const lparts=x=>x.split(/\[\[(.*?)\]\]/),lfull=x=>lparts(x).map((p,i)=>i%2?`<b class="kw">${p.split('|')[0]}</b>`:p).join(''),lblanks=x=>lparts(x).filter((_,i)=>i%2);
-const DAY=864e5,GAPS=[1,3,7,14],lp=i=>{const v=LP[i];return v==null?null:typeof v=='number'?{b:v,t:0,n:1}:v},due=i=>{const v=lp(i);return!!v&&Date.now()-v.t>=GAPS[Math.min(v.n-1,3)]*DAY};
+const DAY=864e5,GAPS=[1,3,7,14],lp=i=>{const v=LP[LESSONS[i].id];return v==null?null:typeof v=='number'?{b:v,t:0,n:1}:v},due=i=>{const v=lp(i);return!!v&&Date.now()-v.t>=GAPS[Math.min(v.n-1,3)]*DAY};
 const lrule=()=>L.mix?LESSONS[L.mix[L.ri][0]].r[L.mix[L.ri][1]]:L.st=='recap'?LESSONS[L.li].r[L.rq[L.ri]]:LESSONS[L.li].r[L.ri];
 /* in-progress lessons, one saved state per lesson (and one for quick review) */
 let CUR=load('snc1w:cur')||{};
-function lSave(){if(!L)return;CUR[L.mix?'mix':String(L.li)]={...L,ts:Date.now()};save('snc1w:cur',CUR)}
+const OLDIDS=['charges','charging','scope','series','static','vir','circuits','ohm','energy'],isIdx=k=>/^\d+$/.test(k);
+if(Object.keys(LP).some(isIdx)){const n={};for(const k in LP)n[isIdx(k)?OLDIDS[k]:k]=LP[k];LP=n;save('snc1w:learn',LP)}
+if(Object.keys(CUR).some(k=>isIdx(k)||k=='mix')){const n={};for(const k in CUR)if(isIdx(k))n[OLDIDS[k]]=CUR[k];CUR=n;save('snc1w:cur',CUR)}
+const lix=k=>LESSONS.findIndex(l=>l.id==k);
+function lSave(){if(!L)return;CUR[L.mix?'mix':LESSONS[L.li].id]={...L,ts:Date.now()};save('snc1w:cur',CUR)}
 function lDrop(k){delete CUR[k];save('snc1w:cur',CUR)}
-function lResume(k){const st=CUR[k];if(!st)return lHome();L={...st};delete L.ts;if(L.st=='use'&&L.done)lNext();else{L.done=false;lRender()}}
+function lResume(k){const st=CUR[k];if(!st)return lHome();L={...st};delete L.ts;if(k!='mix'){L.li=lix(k);if(L.li<0)return lHome()}if(L.st=='use'&&L.done)lNext();else{L.done=false;lRender()}}
 const lProg=st=>{const n=st.mix?st.mix.length:st.st=='recap'?st.rq.length:LESSONS[st.li].r.length;return(st.mix||st.st=='recap'?'recap ':'rule ')+(st.ri+1)+' of '+n};
-const resumeCard=([k,st])=>`<div class="card resume"><h2>Pick up where you left off</h2><p><b>${k=='mix'?'Quick review':`Lesson ${+k+1}: ${LESSONS[k].t}`}</b> · ${lProg(st)}</p><div class="row"><button class="btn" data-res="${k}">Continue</button>${k=='mix'?'<button class="btn ghost" id="lmix">Start a new quick review</button>':`<button class="btn ghost" data-l="${k}">Start this lesson over</button>`}</div></div>`;
-function lHome(){L=null;const recent=Object.entries(CUR).sort((a,b)=>b[1].ts-a[1].ts)[0],dueL=LESSONS.map((_,i)=>i).filter(due),doneN=LESSONS.filter((_,i)=>lp(i)).length;
- LV.innerHTML=`${recent?resumeCard(recent):''}<div class="card"><h2>Learn it fast</h2><p>About 3 minutes per lesson. For each rule: <b>read it</b> → <b>fill in the key words</b> → <b>answer one question</b>. Each lesson ends with a recap from memory.</p>
- ${dueL.length?`<div class="due">Review today: ${dueL.map(i=>`Lesson ${i+1}`).join(', ')}. Redoing a lesson when it is due is what makes it stick.</div>`:''}
- <div class="row mt"><button class="btn${doneN?'':' ghost'}" id="lmix">Quick review · 2 min</button><span class="sub">${doneN?`Mixed recap from the ${doneN} lesson${doneN>1?'s':''} you've done`:'Mixed recap from every lesson'}</span></div></div>
- ${LESSONS.map((l,i)=>{const v=lp(i);if(CUR[i])return`<div class="lesson"><span class="ln">${i+1}</span><span class="lt">${l.t}<small>In progress · ${lProg(CUR[i])}${v?` · best ${v.b}%`:''}</small></span><button class="btn sm" data-res="${i}">Continue</button><button class="lnk" data-l="${i}">Start over</button></div>`;return`<button class="lesson" data-l="${i}"><span class="ln">${i+1}</span><span class="lt">${l.t}<small>${l.r.length} rules${v?` · best ${v.b}%`:''}</small></span>${due(i)?'<span class="duep">Review due</span>':''}<span class="lgo">${v?'Again':'Start'} →</span></button>`}).join('')}`}
+const ICON={charges:'<circle cx="8" cy="12" r="5"/><path d="M6 12h4M8 10v4"/><circle cx="17.5" cy="12" r="3.5"/><path d="M16 12h3"/>',
+ charging:'<path d="M3 21l9-9"/><path d="M12 12l2.5-2.5"/><path d="M17 2l1.2 2.8L21 6l-2.8 1.2L17 10l-1.2-2.8L13 6l2.8-1.2z"/>',
+ scope:'<circle cx="12" cy="5" r="2.6"/><path d="M12 7.6V14M8.5 14h7M10 14l-2.5 7M14 14l2.5 7"/>',
+ diagram:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+ series:'<path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 4v16M2 18l2 2 2-2"/>',
+ static:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ vir:'<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.4"/>',
+ symbols:'<path d="M2 12h4l2-5 3 10 3-10 3 10 2-5h3"/>',
+ circuits:'<path d="M9 6H5v12h14V6h-4"/><circle cx="12" cy="6" r="3"/><path d="M10.5 4.5l3 3M13.5 4.5l-3 3"/><path d="M10 18v-3M13 18v-2"/>',
+ ohm:'<path d="M12 3l9.5 17h-19z"/><path d="M7 13.5h10M12 13.5V20"/>',
+ meters:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-4"/><path d="M6.5 13h1M12 7.5v1M16.5 13h1"/>',
+ energy:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>'};
+const lDaysLeft=i=>{const v=lp(i),d=Math.ceil((GAPS[Math.min(v.n-1,3)]*DAY-(Date.now()-v.t))/DAY);return d<=1?'1 day':d+' days'};
+function lNextUp(){const rec=Object.entries(CUR).filter(([k])=>k=='mix'||lix(k)>=0).sort((a,b)=>b[1].ts-a[1].ts)[0];
+ if(rec){const[k,st]=rec,mx=k=='mix';return{ic:mx?'static':k,btn:`data-res="${k}"`,label:'Continue',tag:'Pick up where you left off',title:mx?'Quick review':LESSONS[lix(k)].t,sub:(mx?'':`Lesson ${lix(k)+1} · `)+lProg(mx?st:{...st,li:lix(k)}),restart:mx?'':`<button class="lnk" data-l="${lix(k)}">Start this lesson over</button>`}}
+ const d=LESSONS.findIndex((_,i)=>due(i));if(d>=0)return{ic:LESSONS[d].id,btn:`data-l="${d}"`,label:'Review now',tag:'Review due',title:LESSONS[d].t,sub:`Lesson ${d+1} · a quick redo locks it in`};
+ const n=LESSONS.findIndex((_,i)=>!lp(i));if(n>=0)return{ic:LESSONS[n].id,btn:`data-l="${n}"`,label:n?'Start':'Start learning',tag:'Up next',title:LESSONS[n].t,sub:`Lesson ${n+1} · ${LESSONS[n].r.length} rules · about 3 min`};
+ return{ic:'static',btn:'data-mix="1"',label:'Quick review',tag:'Every lesson done',title:'Keep it fresh',sub:'A 2-minute mixed recap from memory'}}
+function lHome(){L=null;document.body.classList.remove('focus');const u=lNextUp(),done=LESSONS.filter((_,i)=>lp(i)).length,dueN=LESSONS.filter((_,i)=>due(i)).length;
+ LV.innerHTML=`<section class="hero"><span class="ico big"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[u.ic]||''}</svg></span><div class="tag">${u.tag}</div><h2>${u.title}</h2><p class="sub">${u.sub}</p><button class="btn wide" ${u.btn}>${u.label}</button>${u.restart||''}</section>
+ <div class="stats"><div><b>${done}<small>/${LESSONS.length}</small></b><span>lessons done</span></div><div><b>${dueN}</b><span>reviews due</span></div><button class="qr" data-mix="1"><b>Quick review</b><span>2 min, from memory</span></button></div>
+ <ol class="path">${LESSONS.map((l,i)=>{const v=lp(i),cur=CUR[l.id],du=due(i),cls=cur?'prog':v?'done':'new',pill=du&&!cur?'<span class="pill due">Review due</span>':cur?'<span class="pill prog">In progress</span>':v?`<span class="pill done">${v.b}%</span>`:'';
+  return`<li class="pn ${cls}" role="button" tabindex="0" ${cur?`data-res="${l.id}"`:`data-l="${i}"`} aria-label="${cur?'Continue':v?'Redo':'Start'} lesson ${i+1}: ${l.t}"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[l.id]||''}</svg><i>${v&&!cur?'✓':i+1}</i></span><div class="pc2"><b>${l.t}</b><small>${cur?lProg({...cur,li:i}):v?(du?'Due for a quick review':'Next review in '+lDaysLeft(i)):`${l.r.length} rules · about 3 min`}</small>${cur?`<button class="lnk rs" data-l="${i}">Start over</button>`:''}</div>${pill}<span class="chev" aria-hidden="true">›</span></li>`}).join('')}</ol>`}
 function lMix(){const done=LESSONS.map((_,i)=>i).filter(i=>lp(i)),from=done.length?done:LESSONS.map((_,i)=>i),pairs=[];from.forEach(li=>LESSONS[li].r.forEach((_,ri)=>pairs.push([li,ri])));
  L={mix:shuf(pairs).slice(0,8),ri:0,st:'recap',bi:0,right:0,tot:0,miss:false};lRender()}
 function lStart(i){L={li:i,ri:0,st:'see',bi:0,right:0,tot:0,miss:false};lRender()}
-function lRender(){if(L.st=='end')return lEnd();const les=L.mix?{t:'Quick review'}:LESSONS[L.li];
- const rec=L.st=='recap',r=lrule(),n=L.mix?L.mix.length:rec?L.rq.length:les.r.length,fig=r.f?`<div class="fig">${r.f()}</div>`:'';
- let body;
- if(L.st=='see')body=`<h2>${r.h}</h2>${fig}<p class="rule">${lfull(r.x)}</p>${r.k?`<div class="hook">Memory hook: ${r.k}</div>`:''}<div class="row mt"><button class="btn" id="lnext">Got it → fill it in (Enter)</button></div>`;
- else if(L.st=='use'){const[qq,oo]=r.q;L.ord=L.ord||shuf(oo.map((_,i)=>i));body=`<p class="q">${qq}</p><div class="opts">${L.ord.map((oi,k)=>`<button class="opt" data-u="${oi}"><span class="k">${k+1}</span><span>${oo[oi]}</span></button>`).join('')}</div><div id="lfb"></div>`}
- else{const B=lblanks(r.x);let j=0;const txt=lparts(r.x).map((p,i)=>{if(i%2==0)return p;const k=j++;return k<L.bi?`<b class="kw ok">${p.split('|')[0]}</b>`:`<span class="slot${k==L.bi?' on':''}">?</span>`}).join('');
-  L.opts=L.opts||shuf(B[L.bi].split('|'));body=`<h2>${r.h}</h2>${fig}<p class="rule">${txt}</p><p class="sub">Pick the missing word (keys 1–3):</p><div class="chips">${L.opts.map((o,i)=>`<button class="chip big" data-o="${o}">${i+1}. ${o}</button>`).join('')}</div>`}
- const step=L.st=='see'?0:L.st=='use'?2:1;
- LV.innerHTML=`<div class="card"><div class="qtop"><span>${les.t}${rec?' · recap from memory':''}</span><span>${L.ri+1} / ${n}</span></div><div class="bar"><i style="width:${(L.ri+(rec?0:step/3))/n*100}%"></i></div>${body}</div><button class="lnk" id="lquit">Back to lessons (your place is saved)</button>`;lSave()}
+function lRender(){document.body.classList.add('focus');if(L.st=='end')return lEnd();const les=L.mix?{t:'Quick review'}:LESSONS[L.li],rec=L.st=='recap',r=lrule(),n=L.mix?L.mix.length:rec?L.rq.length:les.r.length,fh=r.f?r.f(L.st=='see'):'',fig=fh?`<div class="fig">${fh}</div>`:'';
+ const step=L.st=='see'?0:L.st=='use'?2:1,pct=(L.ri+(rec?1:step/3+.08))/n*100;let body,foot='';
+ if(L.st=='see'){body=`<div class="kick">Learn</div><h2 class="lh">${r.h}</h2>${fig}<p class="rule">${lfull(r.x)}</p>${r.k?`<div class="hook"><span>Memory hook</span>${r.k}</div>`:''}`;foot='<button class="btn wide" id="lnext">Continue</button>'}
+ else if(L.st=='use'){const[qq,oo]=r.q;L.ord=L.ord||shuf(oo.map((_,i)=>i));body=`<div class="kick">Quick check</div>${r.qf?`<div class="fig">${r.qf()}</div>`:''}<h2 class="lh sm">${qq}</h2><div class="opts">${L.ord.map((oi,k)=>`<button class="opt${L.sel===oi?' sel':''}" data-u="${oi}"><span class="k">${k+1}</span><span>${oo[oi]}</span></button>`).join('')}</div>`;foot=`<button class="btn wide" id="lcheck"${L.sel==null?' disabled':''}>Check</button><div id="lfb"></div>`}
+ else{const B=lblanks(r.x);let j=0;const txt=lparts(r.x).map((p,i)=>{if(i%2==0)return p;const k=j++;return k<L.bi?`<b class="kw ok${k==L.bi-1?' pop':''}">${p.split('|')[0]}</b>`:`<span class="slot${k==L.bi?' on':''}">${k==L.bi?'?':''}</span>`}).join('');
+  L.opts=L.opts||shuf(B[L.bi].split('|'));body=`<div class="kick">${rec?'From memory':'Fill in the missing word'}</div><h2 class="lh">${r.h}</h2>${fig}<p class="rule">${txt}</p><div class="toks">${L.opts.map((o,i)=>`<button class="tok" data-o="${o}"><small>${i+1}</small>${o}</button>`).join('')}</div>`}
+ LV.innerHTML=`<div class="player"><div class="lp-top"><button class="lp-x" id="lquit" aria-label="Back to lessons. Your place is saved." title="Back to lessons (your place is saved)">✕</button><div class="lp-bar" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.min(100,pct)}%"></i></div><span class="lp-n">${L.ri+1}/${n}</span></div><div class="lp-sub">${les.t}${rec?' · recap':''}</div>${body}<div class="lp-foot">${foot}</div></div>`;mountScenes(LV);lSave()}
 function lPick(o,btn){const rec=L.st=='recap',r=lrule(),B=lblanks(r.x),ans=B[L.bi].split('|')[0];
  if(o!==ans){btn.classList.add('bad');btn.disabled=true;L.miss=true;return}
  L.tot++;if(!L.miss)L.right++;L.miss=false;L.bi++;L.opts=null;
  if(L.bi<B.length)return lRender();
  L.bi=0;if(rec){L.ri++;if(L.ri>=(L.mix||L.rq).length)L.st='end'}else L.st='use';lRender()}
-function lUse(oi){const les=LESSONS[L.li],r=les.r[L.ri],ok=oi===0;if(L.done)return;L.done=true;L.tot++;if(ok)L.right++;
- LV.querySelectorAll('.opt').forEach(b=>{const v=+b.dataset.u;if(v===0)b.classList.add('ok');else if(v===oi)b.classList.add('bad')});
- $('#lfb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Correct':'Not quite'}</b><p>${lfull(r.x)}</p>${r.k?`<div class="hook">Memory hook: ${r.k}</div>`:''}</div><div class="row mt"><button class="btn" id="lnext">${L.ri+1<les.r.length?'Next rule':'Recap from memory'} (Enter)</button></div>`;lSave()}
+function lUse(oi){const les=LESSONS[L.li],r=les.r[L.ri],ok=oi===0;if(L.done)return;const ck=$('#lcheck');if(ck)ck.remove();L.done=true;L.tot++;if(ok)L.right++;
+ LV.querySelectorAll('.opt').forEach(b=>{const v=+b.dataset.u;b.disabled=true;if(v===0)b.classList.add('ok');else if(v===oi)b.classList.add('bad')});
+ $('#lfb').innerHTML=`<div class="sheet ${ok?'ok':'bad'}"><div class="sh-h"><span class="sh-i">${ok?'✓':'✕'}</span>${ok?'Correct!':'Not quite'}</div><p>${lfull(r.x)}</p>${r.k?`<div class="hook"><span>Memory hook</span>${r.k}</div>`:''}<button class="btn wide ${ok?'go':'no'}" id="lnext">${L.ri+1<les.r.length?'Continue':'Recap from memory'}</button></div>`;lSave()}
 function lNext(){const les=LESSONS[L.li];if(L.st=='see'){L.st='fill';return lRender()}
- if(L.st=='use'&&L.done){L.done=false;L.ord=null;L.ri++;if(L.ri<les.r.length){L.st='see'}else{L.st='recap';L.ri=0;L.rq=shuf(les.r.map((_,i)=>i))}lRender()}}
-function lEnd(){const p=Math.round(L.right/Math.max(1,L.tot)*100),i=L.li;lDrop(L.mix?'mix':String(i));
- if(L.mix){LV.innerHTML=`<div class="card"><h2>Quick review: ${p}%</h2><p>${L.right} of ${L.tot} key words right from memory.</p><div class="row mt"><button class="btn" id="lmix">Another quick review</button><button class="lnk" id="lquit">All lessons</button></div></div>`;L=null;return}
- const v=lp(i);LP[i]={b:Math.max(v?v.b:0,p),t:Date.now(),n:p>=80?(v?v.n:0)+1:1};save('snc1w:learn',LP);
- LV.innerHTML=`<div class="card"><h2>${LESSONS[i].t}: ${p}%</h2><p>${L.right} of ${L.tot} right on the first try.</p><p class="sub">${p<80?'Do it once more now. The second time is where it sticks.':`Nice. It will say Review due in ${GAPS[Math.min(LP[i].n-1,3)]} day${GAPS[Math.min(LP[i].n-1,3)]>1?'s':''}. Do it again then so it stays.`}</p><div class="row mt">${i+1<LESSONS.length?`<button class="btn" data-l="${i+1}">Next lesson →</button>`:''}<button class="btn ghost" data-l="${i}">Repeat</button><button class="lnk" id="lquit">All lessons</button></div></div>`;L=null}
-LV.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.res!=null)return lResume(d.res);if(d.l!=null)return lStart(+d.l);if(b.id=='lquit')return lHome();if(b.id=='lmix')return lMix();if(!L)return;
- if(d.o!=null)return lPick(d.o,b);if(d.u!=null)return lUse(+d.u);if(b.id=='lnext')return lNext()};
-document.addEventListener('keydown',e=>{if(LV.hidden||!L||e.ctrlKey||e.metaKey||e.altKey)return;
- if(e.key=='Enter'){e.preventDefault();return lNext()}
+ if(L.st=='use'&&L.done){L.done=false;L.ord=null;L.sel=null;L.ri++;if(L.ri<les.r.length){L.st='see'}else{L.st='recap';L.ri=0;L.rq=shuf(les.r.map((_,i)=>i))}lRender()}}
+function lEnd(){const p=Math.round(L.right/Math.max(1,L.tot)*100),i=L.li;lDrop(L.mix?'mix':LESSONS[i].id);
+ const badge=p>=80?'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--grn)"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--pur)"/><path d="M22 34a10 10 0 1 0 3-13M22 14v8h8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const card=(t,sub,btns)=>`<div class="done"><div class="badge">${badge}</div><h2>${t}</h2><p class="sub">${sub}</p><div class="dstats"><div class="g"><b>${p}%</b><span>SCORE</span></div><div class="pu"><b>${L.right}/${L.tot}</b><span>FIRST TRY</span></div></div>${btns}</div>`;
+ if(L.mix){LV.innerHTML=card('Quick review done','Key words recalled from memory','<button class="btn wide" data-mix="1">Another quick review</button><div class="row c"><button class="lnk" id="lquit">All lessons</button></div>');L=null;return}
+ const v=lp(i);LP[LESSONS[i].id]={b:Math.max(v?v.b:0,p),t:Date.now(),n:p>=80?(v?v.n:0)+1:1};save('snc1w:learn',LP);
+ const gap=GAPS[Math.min(lp(i).n-1,3)],msg=p<80?'Do it once more now. The second run is where it sticks.':`It will come back as a review in ${gap} day${gap>1?'s':''}.`;
+ LV.innerHTML=card('Lesson complete!',`${LESSONS[i].t}. ${msg}`,`${i+1<LESSONS.length?`<button class="btn wide" data-l="${i+1}">Next lesson</button>`:''}<div class="row c"><button class="btn ghost sm" data-l="${i}">Repeat</button><button class="lnk" id="lquit">All lessons</button></div>`);L=null}
+LV.onclick=e=>{const b=e.target.closest('button,[role=button]');if(!b||b.closest('.scene'))return;const d=b.dataset;
+ if(d.res!=null)return lResume(d.res);if(d.l!=null)return lStart(+d.l);if(d.mix!=null)return lMix();if(b.id=='lquit')return lHome();if(!L)return;
+ if(d.o!=null)return lPick(d.o,b);if(d.u!=null){if(!L.done){L.sel=+d.u;LV.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o==b));const c=$('#lcheck');if(c)c.disabled=false;lSave()}return}if(b.id=='lcheck'&&L.sel!=null)return lUse(L.sel);if(b.id=='lnext')return lNext()};
+document.addEventListener('keydown',e=>{if(LV.hidden||!L||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('.scene'))return;
+ if(e.key=='Escape'){e.preventDefault();return lHome()}if(e.key=='Enter'){if(e.target.tagName=='BUTTON')return;e.preventDefault();if(L.st=='use'&&!L.done){if(L.sel!=null)lUse(L.sel);return}return lNext()}
  const k='123'.indexOf(e.key);if(k<0)return;
- if(L.st=='use'&&!L.done){const b=LV.querySelectorAll('.opt')[k];if(b)lUse(+b.dataset.u)}
- else if(L.st=='fill'||L.st=='recap'){const b=LV.querySelectorAll('.chip.big')[k];if(b&&!b.disabled)lPick(b.dataset.o,b)}});
+ if(L.st=='use'&&!L.done){const b=LV.querySelectorAll('.opt')[k];if(b)b.click()}
+ else if(L.st=='fill'||L.st=='recap'){const b=LV.querySelectorAll('.tok')[k];if(b&&!b.disabled)lPick(b.dataset.o,b)}});
 
+LV.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
 /* ---------- notes ---------- */
 $('#notes').innerHTML=`
 <div class="card"><h2>Charges</h2><ul><li><b>Protons</b> are +. They are stuck in the nucleus and never move.</li><li><b>Electrons</b> are −. Only electrons move from object to object.</li><li><b>Neutral</b> = equal + and −. <b>Negative</b> = extra electrons. <b>Positive</b> = missing electrons.</li></ul><p><b>Law of electric charges:</b> opposites attract. Likes repel. Charged objects attract neutral objects.</p></div>
