@@ -133,7 +133,7 @@ input.blank.wide{width:170px}input.blank:focus{outline:none;border-bottom-color:
 @media (max-width:600px){.parts{grid-template-columns:1fr}.opts.grid{grid-template-columns:1fr}.tr{grid-template-columns:1fr 70px 70px}.q{font-size:17px}}
 /* ===== Brilliant-style theme (reference: Brilliant iOS lesson, feedback and lesson-complete screens on Mobbin) ===== */
 :root{--bg:#ffffff;--bg2:#f4f5f7;--card:#ffffff;--ink:#16171a;--mute:#66686f;--line:#e4e5ea;--acc:#3b5bdb;--acc2:#eef2ff;--ok:#15803d;--okb:#e8f8ee;--bad:#d93f45;--badb:#fdecee;--pur:#6d4cf0;--purb:#f1edff;--grn:#29b866;--btn:#24252a;--btnt:#ffffff;--btnsh:#000000;--pos:#d6393f;--neg:#3150d4}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1013;--bg2:#17181c;--card:#17181c;--ink:#ececee;--mute:#a0a2aa;--line:#2c2e35;--acc:#93a6ff;--acc2:#1e2440;--ok:#4fd08a;--okb:#132a1d;--bad:#ff7b72;--badb:#361b1b;--pur:#a996ff;--purb:#231d3e;--grn:#34c776;--btn:#f1f2f4;--btnt:#111216;--btnsh:#8e9097;--pos:#ff7b72;--neg:#93a6ff}}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1013;--bg2:#22242b;--card:#17181c;--ink:#ececee;--mute:#a0a2aa;--line:#2c2e35;--acc:#93a6ff;--acc2:#1e2440;--ok:#4fd08a;--okb:#132a1d;--bad:#ff7b72;--badb:#361b1b;--pur:#a996ff;--purb:#231d3e;--grn:#34c776;--btn:#f1f2f4;--btnt:#111216;--btnsh:#8e9097;--pos:#ff7b72;--neg:#93a6ff}}
 body{background:var(--bg)}
 h1{font-weight:800;letter-spacing:-.02em}h2{font-weight:800;letter-spacing:-.01em}
 .card{border-radius:18px}
@@ -298,6 +298,7 @@ header{align-items:center;margin-bottom:14px}
 #scopev .seg .chip{border:0;background:none;border-radius:10px;padding:7px 13px;color:var(--mute)}
 #scopev .seg .chip.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
 .sc-key .sc-spd{margin-left:auto;font:inherit;font-size:13px;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--mute);border-radius:99px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.cta .row .btn{flex:1 1 auto;text-align:center}
 </style>
 </head>
 <body>
@@ -781,9 +782,9 @@ function start(m){const tops=m=='test'?Object.keys(TOP):m.startsWith('sec')?GROU
 const acc=k=>ST[k]&&ST[k].a?Math.round(ST[k].c/ST[k].a*100)+'%':'';
 function tot(){let a=0,c=0;Object.values(ST).forEach(s=>{a+=s.a;c+=s.c});$('#tot').textContent=a?`${a} answered · ${Math.round(c/a*100)}% right`:''}
 function home(){S=null;const ks=Object.keys(TOP).filter(k=>ST[k]&&ST[k].a).sort((a,b)=>ST[a].c/ST[a].a-ST[b].c/ST[b].a);
- P.innerHTML=`<div class="card"><h2>Pick topics</h2>${GROUPS.map(([g,ks],gi)=>`<div class="grp"><div class="gh"><h3><span class="ico sm" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[['static','vir','energy','series'][gi]]}</svg></span>${g}</h3><button class="lnk" data-go="sec${gi}">Practice this section</button></div><div class="chips">${ks.map(k=>`<button class="chip ${SEL.has(k)?'on':''}" data-t="${k}">${TOP[k]}<small>${acc(k)}</small></button>`).join('')}</div></div>`).join('')}
+ P.innerHTML=`<div class="card cta"><h2>Practice</h2><div class="row"><button class="btn" data-go="norm">Practice 15</button><button class="btn ghost" data-go="weak">Drill my weak spots</button><button class="btn ghost" data-go="test">Mock test · 25 mixed</button></div><p class="sub mt">Questions with numbers change every time. Drill my weak spots picks the topics you miss most. Scores save on this device.</p></div>
+ <div class="card"><h2>Pick topics</h2>${GROUPS.map(([g,ks],gi)=>`<div class="grp"><div class="gh"><h3><span class="ico sm" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[['static','vir','energy','series'][gi]]}</svg></span>${g}</h3><button class="lnk" data-go="sec${gi}">Practice this section</button></div><div class="chips">${ks.map(k=>`<button class="chip ${SEL.has(k)?'on':''}" data-t="${k}">${TOP[k]}<small>${acc(k)}</small></button>`).join('')}</div></div>`).join('')}
  <div class="row mt"><button class="lnk" data-a="all">All</button><button class="lnk" data-a="none">None</button><button class="lnk" data-a="mine">Static, electroscope, joules &amp; megawatts</button></div></div>
- <div class="card"><div class="row"><button class="btn" data-go="norm">Practice 15</button><button class="btn ghost" data-go="weak">Drill my weak spots</button><button class="btn ghost" data-go="test">Mock test · 25 mixed</button></div><p class="sub mt">Questions with numbers change every time. Drill my weak spots picks the topics you miss most. Scores save on this device.</p></div>
  ${ks.length?`<div class="card"><h2>Your scores, weakest first</h2><div class="tl">${ks.map(k=>{const p=Math.round(ST[k].c/ST[k].a*100);return`<div class="tr"><span>${TOP[k]}</span><span class="bar"><i style="width:${p}%"></i></span><span>${p}% of ${ST[k].a}</span></div>`}).join('')}</div><button class="lnk mt" id="reset">Reset scores</button></div>`:''}`}
 function tableHTML(q){const rows=[['T','Total'],['1','Load 1'],['2','Load 2'],['3','Load 3']],cols=[['V','V'],['I','A'],['R','Ω']];
  return`<div class="tw"><table class="ct"><tr><th></th>${cols.map(c=>`<th>${c[0]} (${c[1]})</th>`).join('')}</tr>${rows.map(([r,l])=>`<tr><th>${l}</th>${cols.map(([c])=>{const k=c+r;return q.G.includes(k)?`<td class="g">${f(q.v[k])}</td>`:`<td><input data-k="${k}" inputmode="decimal" autocomplete="off" aria-label="${c} ${l}"></td>`}).join('')}</tr>`).join('')}</table></div><div class="row mt"><button class="btn" id="chk">Check all</button></div>`}
